@@ -14,13 +14,13 @@ lista: si
         <a class="boton" href="#lista">Apuntarme a la lista de espera</a>
         <a class="boton claro" href="#como">Ver cómo trabaja</a>
       </div>
-      <p class="hoy">Hoy comprueba cálculos de contabilidad (Administración y Finanzas), Economía de la Empresa, Matemáticas y Física y Química. Está en versión de prueba y todavía no se vende.</p>
+      <p class="hoy">Hoy comprueba cálculos de <a href="administracion-finanzas.html">contabilidad (Administración y Finanzas)</a>, <a href="economia.html">Economía de la Empresa</a>, <a href="matematicas.html">Matemáticas</a> y <a href="fisica-quimica.html">Física y Química</a>. Está en versión de prueba y todavía no se vende.</p>
     </div>
     <div class="hoja-marco">
       <!-- evidencia: PACK.md AyF § 1 (cuadre, IVA = base × tipo, operación escrita); PRODUCTO_SEGMENTOS § 2.1 (IVA mal puesto → código 1, sin archivos); F14 (no decide si el asiento es el correcto). Cifras comprobadas en web/pruebas/comprobar.py -->
       <div class="hoja" role="group" aria-label="Ilustración: un boletín de contabilidad con las comprobaciones anotadas al margen">
         <header><strong>Boletín 3 · Compras con IVA</strong><span>Versión profesor</span></header>
-        <div class="bloque"><p><strong>1.</strong> Distribuciones Arnela, S. L. compra mercaderías por 1.000,00 € más el 21 % de IVA. Paga a 30 días.</p></div>
+        <div class="bloque"><p><strong>1.</strong> Distribuciones Arnela, S. L. compra mercaderías por 1.000,00 € más el 21&nbsp;% de IVA. Paga a 30 días.</p></div>
         <table class="asiento"><caption class="salto">Asiento de la compra</caption>
           <thead><tr><th scope="col" class="n">Debe</th><th scope="col">Cuenta</th><th scope="col" class="n">Haber</th></tr></thead>
           <tbody>
@@ -29,9 +29,9 @@ lista: si
             <tr><td class="n"></td><td>a (400) Proveedores</td><td class="n">1.210,00</td></tr>
           </tbody>
         </table>
-        <span class="nota-v">✓ IVA: 21 % de 1.000,00 = 210,00</span>
+        <span class="nota-v">✓ IVA: 21&nbsp;% de 1.000,00 = 210,00</span>
         <span class="nota-v">✓ Cuadra: 1.210,00 = 1.210,00</span>
-        <div class="bloque"><p>En el borrador ponía <del class="tachado">21 % s/ 1.000,00 = 201,00</del></p></div>
+        <div class="bloque"><p>En el borrador ponía <del class="tachado">21&nbsp;% s/ 1.000,00 = 201,00</del></p></div>
         <span class="nota-r">✕ No da: son 210,00. Con este fallo no se genera el archivo.</span>
         <span class="nota-l">✎ Si el asiento es el adecuado lo decides tú.</span>
       </div>
@@ -45,7 +45,7 @@ lista: si
   <div class="ancho">
     <h2 id="t-puertas" class="salto">Elige tu caso</h2>
     <div class="puertas">
-      <a class="puerta" href="docentes.html">
+      <a class="puerta" href="docentes.html#materias">
         <span class="estado">En versión de prueba</span>
         <h3>Doy clase</h3>
         <p>Tinteru Docentes prepara boletines con solucionario, exámenes, apuntes y presentaciones en Word y PowerPoint que puedes seguir editando.</p>
@@ -70,7 +70,7 @@ lista: si
     <!-- evidencia: F07 (dudas juntas, numeradas, con propuesta); F08; F09 (dos Word); F11 («¿como siempre o cambiamos algo?»); F13 -->
     <ol class="pasos">
       <li><h3>Lo pides con tus palabras</h3><p>«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario, en mi plantilla.» Está hecho para preguntarte en cada encargo: ¿como siempre o cambiamos algo?</p></li>
-      <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta. Está hecho para no dar nada por hecho.</p></li>
+      <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta, para no dar nada por hecho.</p></li>
       <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>Asientos, IVA, préstamos, ecuaciones o unidades, según la materia. Si algo no lo puede comprobar, te lo dice.</p></li>
       <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son tuyos y editables.</p></li>
     </ol>
@@ -107,7 +107,7 @@ lista: si
       <div><dt>comprobaciones automáticas en la {{version_producto}}</dt><dd>{{regresion.pasos}}</dd></div>
       <div><dt>fallos el {{regresion.fecha}}, tras ajustar una prueba</dt><dd>{{regresion.fallos}}</dd></div>
       <div><dt>pasos que no se pudieron ejecutar en ese entorno</dt><dd>{{regresion.omitidos}}</dd></div>
-      <div><dt>docentes que la han usado en clase</dt><dd>0</dd></div>
+      <div><dt>veces que se ha usado en un aula</dt><dd>0</dd></div>
     </dl></div>
     <ol class="cuaderno" reversed>
       <li>
@@ -117,7 +117,7 @@ lista: si
           <li><span class="fallo">Falló:</span> en una simulación pedimos un examen de 50 minutos con 10 ejercicios de asientos completos y la versión anterior lo preparó sin avisar.</li>
           <li><span class="arreglo">Arreglado:</span> ahora un programa hace la cuenta (5 minutos por ejercicio) y te pregunta si te basta antes de generar nada.</li>
           <li><span class="fallo">Falló:</span> al pedir los puntos «a partes iguales», el reparto salió de cabeza y sin comprobar la suma.</li>
-          <li><span class="arreglo">Arreglado:</span> el reparto y la suma los hace un programa. En contabilidad, si los puntos no suman, el boletín no se genera. En las demás materias falta conectarlo.</li>
+          <li><span class="arreglo">Arreglado:</span> el reparto y la suma los hace un programa. En contabilidad, si los puntos no suman, el boletín no se genera. En las materias sin motor propio, ese bloqueo aún no está conectado.</li>
           <li><span class="fallo">Falló:</span> la batería dio 1 fallo que era de la propia prueba, porque dependía de un tipo de letra que no estaba instalado. Ajustada la prueba, 0 fallos.</li>
         </ul>
       </li>

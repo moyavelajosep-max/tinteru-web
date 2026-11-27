@@ -112,6 +112,18 @@ caso("casilla marcada con el atributo delante", "casilla marcada", anadir("index
 caso("alusión a hoja de estilos externa en el CSS", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "css" / "sitio.css").write_text((src / "estatico" / "css" / "sitio.css").read_text(encoding="utf-8") + '@import url("https://example.com/x.css");', encoding="utf-8"))
 caso("el script guarda algo en el navegador", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "js" / "sitio.js").write_text("localStorage.setItem('a','b')", encoding="utf-8"))
 
+caso("promesa en materias.json", "expresión no permitida", cambiar_src=lambda src: (src / "materias.json").write_text((src / "materias.json").read_text(encoding="utf-8").replace("Pides un boletín de compras", "En la mitad de tiempo pides un boletín de compras"), encoding="utf-8"))
+caso("palabra partida por una etiqueta", "expresión no permitida", anadir("index.html", "<p>Aho<b>rra</b> tiempo.</p>"))
+caso("palabra con guion blando", "expresión no permitida", anadir("index.html", "<p>Resultado garan&shy;tizado.</p>"))
+caso("precio", "expresión no permitida", anadir("docentes.html", "<p>Desde 9,90 € al mes.</p>"))
+caso("número de usuarios", "expresión no permitida", anadir("index.html", "<p>Más de 300 profesores ya trabajan con Tinteru.</p>"))
+caso("corregir exámenes del alumnado", "expresión no permitida", anadir("docentes.html", "<p>Corrige los exámenes de tu alumnado y pone la nota.</p>"))
+caso("alusión a la piloto", "expresión no permitida", anadir("index.html", "<p>Lo usa una profesora piloto de un instituto.</p>"))
+caso("norma sin pasar por la lista de permitidas", "expresión no permitida", anadir("privacidad.html", "<p>Según el Real Decreto 999/2026.</p>"))
+caso("plaza asegurada", "expresión no permitida", anadir("opositores.html", "<p>Tu plaza asegurada.</p>"))
+caso("promesa en un atributo value", "expresión no permitida", anadir("index.html", '<input type="text" id="zz" value="Ahorra tiempo">'))
+caso("promesa en un texto de la hoja de estilos", "hoja de estilos", cambiar_src=lambda src: (src / "estatico" / "css" / "sitio.css").write_text((src / "estatico" / "css" / "sitio.css").read_text(encoding="utf-8") + 'h1::after{content:"Ahorra tiempo"}', encoding="utf-8"))
+
 
 def http(c):
     c["formulario"]["action"] = "http://example.com/alta"
@@ -158,6 +170,19 @@ paso("venta: 21 % de 2.000,00 = 420,00 y 2.420,00 = 2.000,00 + 420,00", c(Decima
 paso("umbral: 600 × (50 − 30) = 12.000", 600 * (50 - 30) == 12000)
 paso("discriminante: 25 − 24 = 1 y x = (5 ± 1) / 2 → 3 y 2", 25 - 4 * 6 == 1 and {(5 + 1) / 2, (5 - 1) / 2} == {3, 2})
 paso("cinemática: 20 m/s · 15 s = 300 m", Decimal(72) * 1000 / 3600 * 15 == 300)
+# Las líneas ✓ de cada hoja de materia están fijadas aquí: si se cambia una cifra en materias.json, hay que rehacer la cuenta y cambiarla también aquí.
+HOJAS = {
+    "ayf": ["✓ IVA: 21\u00a0% de 2.000,00 = 420,00", "✓ Cuadra: 2.420,00 = 2.420,00"],
+    "economia": ["✓ 12.000 / (50 − 30) = 600", "✓ 600 × (50 − 30) = 12.000: cubre los costes fijos"],
+    "matematicas": ["✓ 3² − 5·3 + 6 = 0", "✓ 2² − 5·2 + 6 = 0"],
+    "fyq": ["✓ 72 km/h = 20 m/s", "✓ 20 m/s · 15 s = 300 m, y las unidades encajan"],
+}
+materias = json.loads((WEB / "src" / "materias.json").read_text(encoding="utf-8"))
+for m in materias:
+    verdes = [t for c_, t in m["hoja"]["lineas"] if c_ == "v"]
+    paso(f"hoja de {m['id']}: las líneas comprobadas son las recalculadas", verdes == HOJAS[m["id"]], str(verdes))
+paso("3² − 5·3 + 6 = 0 y 2² − 5·2 + 6 = 0", 9 - 15 + 6 == 0 and 4 - 10 + 6 == 0)
+
 for texto in ("210,00", "1.210,00", "600 unidades", "x = 2 y x = 3", "72 km/h = 20 m/s", "5 minutos por ejercicio", "420,00", "2.420,00", "= 300 m", "600 × (50 − 30) = 12.000"):
     paso(f"la web dice «{texto}»", texto in todo)
 

@@ -5,9 +5,9 @@
   "nombre": "Administración y Finanzas",
   "niveles": "FP",
   "titulo": "Boletines de contabilidad con IA para FP · Tinteru Docentes",
-  "descripcion": "Boletines y exámenes de contabilidad para Administración y Finanzas: un programa rehace asientos, IVA y préstamos. Tú decides el criterio. Versión de prueba.",
-  "h1": "Boletines de contabilidad con los asientos <span class=\"resalte\">rehechos por un programa</span>.",
-  "sub": "Pides un boletín de compras y ventas, un examen o unos apuntes. Tinteru los prepara en Word, con tu formato de asientos, y antes de dártelos un programa rehace cada cuenta.",
+  "descripcion": "Boletines y exámenes de contabilidad para Administración y Finanzas: un programa rehace sumas, IVA y préstamos. Tú decides el criterio. Versión de prueba.",
+  "h1": "Boletines de contabilidad con el cuadre y el IVA <span class=\"resalte\">rehechos por un programa</span>.",
+  "sub": "Pides un boletín de compras y ventas, un examen o unos apuntes. Tinteru los prepara en Word, con tu formato de asientos, y antes de dártelos un programa rehace cada cálculo.",
   "h2": "Qué comprueba en contabilidad y qué sigue siendo cosa tuya",
   "intro": "El programa comprueba la aritmética y la coherencia. El criterio contable y fiscal es tuyo: un asiento equivocado, pero cuadrado, pasa.",
   "comprueba": [
@@ -26,18 +26,18 @@
   "fuera": [
    "Recargo de equivalencia",
    "Préstamos con carencia",
-   "Sistemas de amortización que no sean el francés"
+   "Préstamos que no sean de sistema francés (alemán, americano…)"
   ],
   "pides": "«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario, en mi plantilla.»",
-  "pregunta": "Por ejemplo, qué formato de tabla de asientos usas.",
-  "rehace": "Cada asiento, el IVA y los intereses. Si una cuenta no sale, el archivo no se genera hasta corregirla.",
+  "pregunta": "Por ejemplo, si las fechas van como «20X0» o con el año real.",
+  "rehace": "El cuadre de cada asiento, el IVA y los intereses. Si un cálculo no sale, el archivo no se genera hasta corregirlo.",
   "hoja": {
    "titulo": "Boletín 4 · Ventas con IVA",
    "aria": "Ilustración: un ejercicio de contabilidad con las comprobaciones anotadas",
    "lineas": [
     [
      "p",
-     "<strong>2.</strong> Distribuciones Arnela, S. L. vende mercaderías por 2.000,00 € más el 21 % de IVA. Cobra por banco."
+     "<strong>2.</strong> Distribuciones Arnela, S. L. vende mercaderías por 2.000,00 € más el 21 % de IVA. Cobra por banco."
     ],
     [
      "h",
@@ -45,11 +45,15 @@
     ],
     [
      "v",
-     "✓ IVA: 21 % de 2.000,00 = 420,00"
+     "✓ IVA: 21 % de 2.000,00 = 420,00"
     ],
     [
      "v",
      "✓ Cuadra: 2.420,00 = 2.420,00"
+    ],
+    [
+     "r",
+     "✕ Si el IVA no sale, el archivo no se genera."
     ],
     [
      "l",
@@ -68,7 +72,7 @@
   "h1": "Problemas de VAN, umbral y ratios con la solución <span class=\"resalte\">rehecha por un programa</span>.",
   "sub": "Para Empresa y Diseño de Modelos de Negocio, la antigua Economía de la Empresa. Tinteru escribe enunciados nuevos con empresas inventadas y un programa rehace cada resultado.",
   "h2": "Qué comprueba en Economía de la Empresa y qué decides tú",
-  "intro": "Los enunciados son siempre nuevos. No copia ejercicios de editoriales, de academias ni de exámenes de acceso a la universidad.",
+  "intro": "Está hecho para escribir enunciados nuevos, con empresas inventadas. No copia ejercicios de editoriales, de academias ni de exámenes de acceso a la universidad.",
   "comprueba": [
    "Productividad y umbral de rentabilidad",
    "VAN, TIR y plazo de recuperación",
@@ -79,8 +83,8 @@
   ],
   "revisas": [
    "La convención de cada fórmula: si hay dos habituales (360 o 365 días), te pregunta cuál usas",
-   "Los criterios de corrección",
-   "El enfoque y el nivel del grupo"
+   "La teoría, la redacción y cómo clasificas cada partida",
+   "Los criterios de corrección"
   ],
   "fuera": [
    "Leasing",
@@ -97,7 +101,7 @@
    "lineas": [
     [
      "p",
-     "<strong>1.</strong> Talleres Arnela, S. L. tiene unos costes fijos de 12.000 € al año. Vende cada unidad a 50 € y su coste variable unitario es de 30 €. Calcula el umbral de rentabilidad."
+     "<strong>1.</strong> Talleres Arnela, S. L. tiene unos costes fijos anuales de 12.000 €. Vende cada unidad a 50 € y su coste variable unitario es de 30 €. Calcula el umbral de rentabilidad."
     ],
     [
      "p",
@@ -112,11 +116,16 @@
      "✓ 600 × (50 − 30) = 12.000: cubre los costes fijos"
     ],
     [
+     "r",
+     "✕ Si el resultado no coincide, dice qué falla."
+    ],
+    [
      "l",
      "✎ Si la fórmula tiene dos versiones, eliges tú."
     ]
    ]
-  }
+  },
+  "extra": "También puedes pasarle un ejercicio tuyo con tu solución y te dice qué no cuadra. Nunca respuestas de tu alumnado."
  },
  {
   "id": "matematicas",
@@ -128,14 +137,15 @@
   "h1": "Boletines de Matemáticas con cada resultado <span class=\"resalte\">rehecho por un programa</span>.",
   "sub": "Pides un boletín con solucionario paso a paso o un examen. Tinteru lo redacta y un programa rehace el resultado de cada ejercicio de forma exacta, con fracciones y raíces, antes de dártelo.",
   "h2": "Qué comprueba en Matemáticas y qué revisas tú",
-  "intro": "El programa comprueba resultados y pasos de cálculo. El razonamiento escrito con palabras lo revisas tú.",
+  "intro": "El programa comprueba los resultados y los pasos de cálculo marcados como comprobables. El razonamiento escrito con palabras lo revisas tú.",
   "comprueba": [
    "Fracciones, decimales, potencias y raíces exactas",
    "Porcentajes, IVA e interés simple y compuesto",
    "Proporcionalidad y repartos",
    "Ecuaciones de primer y segundo grado",
    "Sistemas lineales de hasta cuatro incógnitas",
-   "Operaciones con polinomios"
+   "Operaciones con polinomios",
+   "Derivadas de polinomios, estadística sin agrupar, probabilidad y combinatoria"
   ],
   "revisas": [
    "El razonamiento escrito con palabras",
@@ -150,7 +160,7 @@
   ],
   "pides": "«Un boletín de diez ecuaciones de segundo grado para 3.º de ESO, con las soluciones paso a paso.»",
   "pregunta": "Por ejemplo, para qué curso es y cuántos ejercicios quieres.",
-  "rehace": "El resultado de cada ejercicio y los pasos de cálculo. Si pides algo que no sabe comprobar, te lo dice antes.",
+  "rehace": "El resultado de cada ejercicio y los pasos de cálculo marcados como comprobables. Si pides algo que no sabe comprobar, te lo dice antes.",
   "hoja": {
    "titulo": "Boletín 5 · Ecuaciones de segundo grado",
    "aria": "Ilustración: una ecuación de segundo grado con las comprobaciones anotadas",
@@ -170,6 +180,10 @@
     [
      "v",
      "✓ 2² − 5·2 + 6 = 0"
+    ],
+    [
+     "r",
+     "✕ Si una solución no cumple la ecuación, no pasa."
     ],
     [
      "l",
@@ -193,18 +207,18 @@
    "Unidades del SI y cambios de unidad",
    "Cifras significativas y redondeo",
    "MRU, MRUA y caída libre",
-   "Fuerzas, trabajo, potencia y energía",
+   "Fuerzas en plano horizontal, trabajo, potencia y energía",
    "Presión, gases y disoluciones",
    "Ajuste de reacciones y estequiometría"
   ],
   "revisas": [
    "Que el modelo sea el que pide el problema",
    "Los valores de g, de R y de las masas atómicas",
-   "Los dibujos y los diagramas de fuerzas"
+   "Los dibujos y diagramas, si los añades tú: no los mira"
   ],
   "fuera": [
    "Tiro parabólico y movimiento circular",
-   "Plano inclinado",
+   "Plano inclinado y encuentro de dos móviles",
    "Electricidad y calorimetría",
    "pH y redox"
   ],
@@ -232,10 +246,15 @@
      "✓ 20 m/s · 15 s = 300 m, y las unidades encajan"
     ],
     [
+     "r",
+     "✕ Si dejas 72 sin pasar a m/s, dice la causa probable."
+    ],
+    [
      "l",
      "✎ Que sea un movimiento uniforme lo decides tú."
     ]
    ]
-  }
+  },
+  "extra": "También puedes pasarle un ejercicio tuyo con tu solución y te dice qué no cuadra. Nunca respuestas de tu alumnado."
  }
 ]

@@ -34,7 +34,9 @@ PROHIBIDAS = [
     r"100 ?%", r"sin errores", r"cero errores", r"sin fallos", r"\boficial\w*", r"\b(el|la|los|las) mejor(es)?\b",
     r"\b[uú]nic[oa]s?\b", r"\baprueb\w+", r"\baprob\w+", r"cumple\w* (con )?el rgpd", r"consigue tu plaza",
     r"docentes (ya )?lo usan", r"testimoni\w+", r"corrige tus", r"\bevalúa\b", r"recomendad\w+",
-    r"autorizad\w+", r"piensa por ti", r"horas (a la|por) semana", r"\bl[ií]der(es)?\b", r"\bn\.?º ?1\b", r"#1\b",
+    r"autorizad\w+", r"piensa por ti", r"mitad de(l)? tiempo", r"más rápido", r"€ ?(al|/) ?mes", r"€ ?(al|por) (año|curso)",
+    r"\d+ (docentes|profesores|profes|centros|opositores)\b", r"corrige (los|tus|sus)", r"\bpone(r)? (la )?nota\b", r"asegurad\w+",
+    r"Real Decreto|\bRD \d|\bDecreto \d|\bLey \d|\bOrden \w+/\d", r"\bpiloto\b", r"\bplaza (segura|fija)\b", r"horas (a la|por) semana", r"\bl[ií]der(es)?\b", r"\bn\.?º ?1\b", r"#1\b",
 ]
 VACIAS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -111,6 +113,8 @@ def formulario(cfg, tipo, raiz):
     elif tipo == "opos":
         p.append(f'<label for="esp">¿Qué especialidad preparas? <span class="opcional">(opcional)</span></label>'
                  f'<input id="esp" name="{e(f["campo_especialidad"])}" type="text" maxlength="60" autocomplete="off">')
+        p.append(f'<label for="cuesta">¿Qué parte de la oposición te cuesta más? <span class="opcional">(opcional)</span></label>'
+                 f'<input id="cuesta" name="{e(f["campo_comentario"])}" type="text" maxlength="200" autocomplete="off">')
     p.append(f'<input type="hidden" name="{e(f["campo_origen"])}" value="" data-origen>')
     p.append('<div class="trampa" aria-hidden="true"><label for="web2">No rellenes este campo</label><input id="web2" name="web2" type="text" tabindex="-1" autocomplete="off"></div>')
     avisos = {
@@ -118,10 +122,11 @@ def formulario(cfg, tipo, raiz):
         "docentes": "Quiero que Tinteru me avise por correo cuando abra la versión de prueba de mi materia y me mande las notas del cuaderno de pruebas.",
         "opos": "Quiero que Tinteru me escriba por correo para contarme qué decide hacer con Tinteru Opos.",
     }
+    segunda = "" if tipo == "opos" else (f'<label class="casilla"><input type="checkbox" name="{e(f["campo_ofertas"])}" value="si"> '
+                                          '<span>Avísame también cuando haya plazas de prueba. <span class="opcional">(opcional)</span></span></label>')
     p.append('<fieldset><legend>Qué quieres recibir</legend>'
              f'<label class="casilla"><input type="checkbox" name="{e(f["campo_consentimiento"])}" value="si" required> <span>{avisos[tipo]} <span class="opcional">(necesaria para apuntarte)</span></span></label>'
-             f'<label class="casilla"><input type="checkbox" name="{e(f["campo_ofertas"])}" value="si"> <span>Avísame también si hay plazas de prueba o una venta anticipada. <span class="opcional">(opcional)</span></span></label>'
-             '</fieldset>')
+             f'{segunda}</fieldset>')
     p.append(f'<button class="boton" type="submit"{"" if activo else " disabled"}>Apuntarme a la lista</button>')
     p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>; si no lo confirmas, no te escribimos. Como mucho, un correo cada dos semanas. Te das de baja desde cualquier correo. No pedimos teléfono.</p>')
     capa = ('<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: {{titular.nombre}} (Tinteru). '
@@ -276,6 +281,7 @@ def pagina_materia(m):
     <div class="col l"><h3>✎ Lo revisas o lo decides tú</h3><ul class="lista l">{li(m["revisas"])}</ul></div>
     <div class="col x"><h3>✕ Fuera de lo que comprueba</h3><ul class="lista x">{li(m["fuera"])}</ul><p class="rotulo">Si pides algo de esta lista, te lo dice antes de prepararlo.</p></div>
   </div>
+  {('<p class="nota">' + m["extra"] + '</p>') if m.get("extra") else ""}
   <p class="nota"><strong>Dónde estamos.</strong> Lo hemos probado nosotros. Ningún docente de {m["nombre"]} lo ha validado todavía en clase.</p>
 </div></section>
 <section aria-labelledby="t-como"><div class="ancho">
@@ -442,13 +448,14 @@ def controles(cfg, paginas, salida, src, problemas):
                 if ancla and destino_nombre in ids_por_pagina and ancla not in ids_por_pagina[destino_nombre]:
                     P(f"ancla inexistente → {href}")
         # 5. palabras que la marca no usa: texto visible, textos alternativos, metaetiquetas y datos estructurados
-        trozos = [" ".join(L.texto), t]
+        trozos = [" ".join(L.texto), "".join(L.texto), t]
         for tg, a in L.etiquetas:
-            trozos += [a[k] for k in ("alt", "title", "aria-label", "placeholder") if k in a]
+            trozos += [v for k, v in a.items() if k in ("alt", "title", "aria-label", "placeholder", "value", "label") or k.startswith("data-")]
             if tg == "meta" and (a.get("name") or a.get("property") or "") not in ("viewport", "robots", "theme-color"):
                 trozos.append(a.get("content", ""))
         trozos += [c for a, c in L.scripts]
-        vis = re.sub(r"\s+", " ", " · ".join(trozos))
+        vis = re.sub(r"[\u00ad\u200b\u200c\u200d\u2060\ufeff]", "", " · ".join(trozos))
+        vis = re.sub(r"\s+", " ", vis.replace("\u00a0", " "))
         for frase in permitidas:
             vis = vis.replace(frase, " ")
         vistos = set()
@@ -469,6 +476,11 @@ def controles(cfg, paginas, salida, src, problemas):
         s = f.read_text(encoding="utf-8")
         if re.search(r"@import|url\(\s*[\"']?\s*(https?:)?//|https?://|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage", s, re.I):
             problemas.append(f"{f.name}: carga algo de fuera o guarda datos en el navegador")
+        escrito = " ".join(re.findall(r"content:\s*[\"']([^\"']*)[\"']", s))
+        for patron in PROHIBIDAS:
+            m = re.search(patron, escrito, flags=re.I)
+            if m:
+                problemas.append(f"{f.name}: expresión no permitida «{m.group(0)}» en un texto de la hoja de estilos")
     # 8. modo publicado: nada a medias
     if not cfg["borrador"]:
         if not cfg["formulario"]["action"]:

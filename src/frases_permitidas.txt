@@ -1,2 +1,3 @@
 # Frases de límite que contienen una palabra vigilada y que SÍ pueden salir en la web.
 # Una por línea, literal, tal como se ve en la página. Todo lo que no esté aquí hace fallar la construcción.
+Ley 34/2002

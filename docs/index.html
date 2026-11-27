@@ -46,13 +46,13 @@
         <a class="boton" href="#lista">Apuntarme a la lista de espera</a>
         <a class="boton claro" href="#como">Ver cómo trabaja</a>
       </div>
-      <p class="hoy">Hoy comprueba cálculos de contabilidad (Administración y Finanzas), Economía de la Empresa, Matemáticas y Física y Química. Está en versión de prueba y todavía no se vende.</p>
+      <p class="hoy">Hoy comprueba cálculos de <a href="administracion-finanzas.html">contabilidad (Administración y Finanzas)</a>, <a href="economia.html">Economía de la Empresa</a>, <a href="matematicas.html">Matemáticas</a> y <a href="fisica-quimica.html">Física y Química</a>. Está en versión de prueba y todavía no se vende.</p>
     </div>
     <div class="hoja-marco">
       
       <div class="hoja" role="group" aria-label="Ilustración: un boletín de contabilidad con las comprobaciones anotadas al margen">
         <header><strong>Boletín 3 · Compras con IVA</strong><span>Versión profesor</span></header>
-        <div class="bloque"><p><strong>1.</strong> Distribuciones Arnela, S. L. compra mercaderías por 1.000,00 € más el 21 % de IVA. Paga a 30 días.</p></div>
+        <div class="bloque"><p><strong>1.</strong> Distribuciones Arnela, S. L. compra mercaderías por 1.000,00 € más el 21&nbsp;% de IVA. Paga a 30 días.</p></div>
         <table class="asiento"><caption class="salto">Asiento de la compra</caption>
           <thead><tr><th scope="col" class="n">Debe</th><th scope="col">Cuenta</th><th scope="col" class="n">Haber</th></tr></thead>
           <tbody>
@@ -61,9 +61,9 @@
             <tr><td class="n"></td><td>a (400) Proveedores</td><td class="n">1.210,00</td></tr>
           </tbody>
         </table>
-        <span class="nota-v">✓ IVA: 21 % de 1.000,00 = 210,00</span>
+        <span class="nota-v">✓ IVA: 21&nbsp;% de 1.000,00 = 210,00</span>
         <span class="nota-v">✓ Cuadra: 1.210,00 = 1.210,00</span>
-        <div class="bloque"><p>En el borrador ponía <del class="tachado">21 % s/ 1.000,00 = 201,00</del></p></div>
+        <div class="bloque"><p>En el borrador ponía <del class="tachado">21&nbsp;% s/ 1.000,00 = 201,00</del></p></div>
         <span class="nota-r">✕ No da: son 210,00. Con este fallo no se genera el archivo.</span>
         <span class="nota-l">✎ Si el asiento es el adecuado lo decides tú.</span>
       </div>
@@ -82,7 +82,7 @@
   <div class="ancho">
     <h2 id="t-puertas" class="salto">Elige tu caso</h2>
     <div class="puertas">
-      <a class="puerta" href="docentes.html">
+      <a class="puerta" href="docentes.html#materias">
         <span class="estado">En versión de prueba</span>
         <h3>Doy clase</h3>
         <p>Tinteru Docentes prepara boletines con solucionario, exámenes, apuntes y presentaciones en Word y PowerPoint que puedes seguir editando.</p>
@@ -107,7 +107,7 @@
     
     <ol class="pasos">
       <li><h3>Lo pides con tus palabras</h3><p>«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario, en mi plantilla.» Está hecho para preguntarte en cada encargo: ¿como siempre o cambiamos algo?</p></li>
-      <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta. Está hecho para no dar nada por hecho.</p></li>
+      <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta, para no dar nada por hecho.</p></li>
       <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>Asientos, IVA, préstamos, ecuaciones o unidades, según la materia. Si algo no lo puede comprobar, te lo dice.</p></li>
       <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son tuyos y editables.</p></li>
     </ol>
@@ -144,7 +144,7 @@
       <div><dt>comprobaciones automáticas en la v0.4.8-alfa</dt><dd>4.886</dd></div>
       <div><dt>fallos el 27/11/2026, tras ajustar una prueba</dt><dd>0</dd></div>
       <div><dt>pasos que no se pudieron ejecutar en ese entorno</dt><dd>44</dd></div>
-      <div><dt>docentes que la han usado en clase</dt><dd>0</dd></div>
+      <div><dt>veces que se ha usado en un aula</dt><dd>0</dd></div>
     </dl></div>
     <ol class="cuaderno" reversed>
       <li>
@@ -154,7 +154,7 @@
           <li><span class="fallo">Falló:</span> en una simulación pedimos un examen de 50 minutos con 10 ejercicios de asientos completos y la versión anterior lo preparó sin avisar.</li>
           <li><span class="arreglo">Arreglado:</span> ahora un programa hace la cuenta (5 minutos por ejercicio) y te pregunta si te basta antes de generar nada.</li>
           <li><span class="fallo">Falló:</span> al pedir los puntos «a partes iguales», el reparto salió de cabeza y sin comprobar la suma.</li>
-          <li><span class="arreglo">Arreglado:</span> el reparto y la suma los hace un programa. En contabilidad, si los puntos no suman, el boletín no se genera. En las demás materias falta conectarlo.</li>
+          <li><span class="arreglo">Arreglado:</span> el reparto y la suma los hace un programa. En contabilidad, si los puntos no suman, el boletín no se genera. En las materias sin motor propio, ese bloqueo aún no está conectado.</li>
           <li><span class="fallo">Falló:</span> la batería dio 1 fallo que era de la propia prueba, porque dependía de un tipo de letra que no estaba instalado. Ajustada la prueba, 0 fallos.</li>
         </ul>
       </li>
@@ -224,7 +224,7 @@
 <label for="interes">¿Qué te interesa?</label><select id="interes" name="fields[interes]" required><option value="">Elige una opción</option><option value="docentes">1 · Doy clase (Tinteru Docentes)</option><option value="opos">2 · Preparo oposiciones (Tinteru Opos)</option><option value="ambos">3 · Las dos cosas</option></select>
 <input type="hidden" name="fields[origen]" value="" data-origen>
 <div class="trampa" aria-hidden="true"><label for="web2">No rellenes este campo</label><input id="web2" name="web2" type="text" tabindex="-1" autocomplete="off"></div>
-<fieldset><legend>Qué quieres recibir</legend><label class="casilla"><input type="checkbox" name="consentimiento" value="si" required> <span>Quiero que Tinteru me avise por correo cuando abra la versión de prueba y me mande las notas del cuaderno de pruebas. <span class="opcional">(necesaria para apuntarte)</span></span></label><label class="casilla"><input type="checkbox" name="fields[ofertas]" value="si"> <span>Avísame también si hay plazas de prueba o una venta anticipada. <span class="opcional">(opcional)</span></span></label></fieldset>
+<fieldset><legend>Qué quieres recibir</legend><label class="casilla"><input type="checkbox" name="consentimiento" value="si" required> <span>Quiero que Tinteru me avise por correo cuando abra la versión de prueba y me mande las notas del cuaderno de pruebas. <span class="opcional">(necesaria para apuntarte)</span></span></label><label class="casilla"><input type="checkbox" name="fields[ofertas]" value="si"> <span>Avísame también cuando haya plazas de prueba. <span class="opcional">(opcional)</span></span></label></fieldset>
 <button class="boton" type="submit" disabled>Apuntarme a la lista</button>
 <p class="micro">Te llegará un correo para <strong>confirmar</strong>; si no lo confirmas, no te escribimos. Como mucho, un correo cada dos semanas. Te das de baja desde cualquier correo. No pedimos teléfono.</p>
 <p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: <span class="pendiente">[Pendiente: nombre y apellidos del titular]</span> (Tinteru). Para qué: escribirte lo que hayas marcado. Base: tu consentimiento, que puedes retirar cuando quieras. Quién más los trata: el proveedor de correo (<span class="pendiente">[Pendiente: proveedor de correo]</span>), por encargo nuestro. Tus derechos (acceso, rectificación, supresión y otros): <span class="pendiente">[Pendiente: correo de contacto]</span>. Más detalle en la <a href="privacidad.html">política de privacidad</a>. <span class="pendiente">[Pendiente: texto de la capa informativa, para el abogado]</span></p></form>

@@ -28,7 +28,8 @@
     "campo_especialidad": "fields[especialidad]",
     "campo_origen": "fields[origen]",
     "campo_ofertas": "fields[ofertas]",
-    "campo_consentimiento": "consentimiento"
+    "campo_consentimiento": "consentimiento",
+    "campo_comentario": "fields[cuesta]"
   },
   "encuestas": {
     "docentes": "",

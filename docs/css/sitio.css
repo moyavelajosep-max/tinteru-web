@@ -1,4 +1,4 @@
-/* Tinteru · hoja de estilos única.
+/* Tinteru · hoja de estilos del sitio.
    Idea: papel de cuaderno y tres tintas con significado. Azul de boli = Tinteru (lo que escribe y pide).
    Verde = lo que ha rehecho un programa. Rojo = lo que el programa ha parado. Lápiz = lo que revisas tú.
    Tipos alojados aquí mismo (licencia OFL): Fraunces (títulos), Atkinson Hyperlegible (texto), Caveat (anotaciones). */
@@ -282,3 +282,9 @@ ul.lista.x li::before{content:"✕";position:absolute;left:0;color:var(--rojo);f
   .cabecera .solo{display:none}
 }
 @media(max-width:22rem){.asiento{font-size:.8rem}.asiento td{padding:.3rem .2rem}.hoja{padding-left:1.5rem}.hoja::before{left:1rem}}
+
+/* ---- Segunda revisión (28/11/2026) ---- */
+.dos.ancha-der .cifras div{min-width:0}
+@media(min-width:48rem){.noes.cuatro{grid-template-columns:1fr 1fr}}
+@media(max-width:44rem){.cabecera .solo{display:block;margin-left:auto;width:auto}.cabecera .solo .boton{padding:.45rem .8rem;font-size:.9rem;min-height:44px}.cabecera:has(.solo) .etiqueta{display:none}}
+.hoy a{color:inherit;font-weight:700}
