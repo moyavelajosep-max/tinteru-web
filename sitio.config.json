@@ -32,8 +32,8 @@
     "campo_comentario": "fields[cuesta]"
   },
   "encuestas": {
-    "docentes": "",
-    "opositores": ""
+    "docentes": "https://docs.google.com/forms/d/e/1FAIpQLSeqQR3ZG0SMeuMr5T7iWXxjZ6yrX8hfmBwVdMrDvi9Slolo4w/viewform",
+    "opositores": "https://docs.google.com/forms/d/e/1FAIpQLSeCPc9DEWF1JyCVkvNr4aJUyNxQmiYNqsRUTVv7cTNycimRTA/viewform"
   },
   "mostrar_redes": false,
   "redes": {
