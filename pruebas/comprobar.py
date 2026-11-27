@@ -185,16 +185,21 @@ paso("cinemática: 20 m/s · 15 s = 300 m", Decimal(72) * 1000 / 3600 * 15 == 30
 HOJAS = {
     "ayf": ["✓ IVA: 21\u00a0% de 2.000,00 = 420,00", "✓ Cuadra: 2.420,00 = 2.420,00"],
     "economia": ["✓ 12.000 / (50 − 30) = 600", "✓ 600 × (50 − 30) = 12.000: cubre los costes fijos"],
-    "matematicas": ["✓ 3² − 5·3 + 6 = 0", "✓ 2² − 5·2 + 6 = 0"],
+    "matematicas": ["✓ 6·(1/2)² + 1/2 − 2 = 0", "✓ 6·(−2/3)² − 2/3 − 2 = 0"],
     "fyq": ["✓ 72 km/h = 20 m/s", "✓ 20 m/s · 15 s = 300 m, y las unidades encajan"],
 }
 materias = json.loads((WEB / "src" / "materias.json").read_text(encoding="utf-8"))
 for m in materias:
     verdes = [t for c_, t in m["hoja"]["lineas"] if c_ == "v"]
     paso(f"hoja de {m['id']}: las líneas comprobadas son las recalculadas", verdes == HOJAS[m["id"]], str(verdes))
-paso("3² − 5·3 + 6 = 0 y 2² − 5·2 + 6 = 0", 9 - 15 + 6 == 0 and 4 - 10 + 6 == 0)
+from fractions import Fraction as Fr
+_f = lambda x: 6 * x * x + x - 2
+paso("6x² + x − 2 se anula en 1/2 y en −2/3, y en 2/3 vale 4/3", _f(Fr(1, 2)) == 0 and _f(Fr(-2, 3)) == 0 and _f(Fr(2, 3)) == Fr(4, 3) and 1 + 48 == 49)
+from decimal import Decimal as _D, ROUND_HALF_UP as _R
+_r = lambda x: x.quantize(_D("0.01"), _R)
+paso("ejemplo de amortización: 1.387,50 · 750,00 · 3.300,00 · IVA 3.885,00", _r(_D(18500) / 10 * 9 / 12) == _D("1387.50") and _r(_D(6000) / 4 * 6 / 12) == _D("750.00") and _r((_D(31400) - 5000) / 8) == _D("3300.00") and _r(_D(18500) * 21 / 100) == _D("3885.00"))
 
-for texto in ("210,00", "1.210,00", "600 unidades", "x = 2 y x = 3", "72 km/h = 20 m/s", "5 minutos por ejercicio", "420,00", "2.420,00", "= 300 m", "600 × (50 − 30) = 12.000"):
+for texto in ("210,00", "1.210,00", "600 unidades", "x = 1/2 y x = −2/3", "72 km/h = 20 m/s", "5 minutos por ejercicio", "420,00", "2.420,00", "= 300 m", "600 × (50 − 30) = 12.000"):
     paso(f"la web dice «{texto}»", texto in todo)
 
 # 4. Contraste (WCAG 2.x)

@@ -168,23 +168,27 @@
       "lineas": [
         [
           "p",
-          "<strong>3.</strong> Resuelve: x² − 5x + 6 = 0"
+          "<strong>3.</strong> Resuelve: 6x² + x − 2 = 0"
         ],
         [
           "p",
-          "<strong>Solución.</strong> Δ = 25 − 24 = 1, así que x = (5 ± 1) / 2. Las soluciones son x = 3 y x = 2."
+          "<strong>Solución.</strong> Δ = 1 + 48 = 49, así que x = (−1 ± 7) / 12. Las soluciones son x = 1/2 y x = −2/3."
         ],
         [
           "v",
-          "✓ 3² − 5·3 + 6 = 0"
+          "✓ 6·(1/2)² + 1/2 − 2 = 0"
         ],
         [
           "v",
-          "✓ 2² − 5·2 + 6 = 0"
+          "✓ 6·(−2/3)² − 2/3 − 2 = 0"
+        ],
+        [
+          "p",
+          "En el borrador ponía <del class=\"tachado\">x = 2/3</del>"
         ],
         [
           "r",
-          "✕ Si una solución no cumple la ecuación, no pasa."
+          "✕ Con x = 2/3 sale 4/3, no 0: no pasa."
         ],
         [
           "l",

@@ -40,6 +40,11 @@
   try {
     var b = document.querySelector("[data-pegado]"), f = document.getElementById("lista");
     if (!b || !f || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(function (e) { b.classList.toggle("fuera", e[0].isIntersecting); }, { threshold: 0.05 }).observe(f);
+    var zonas = [f, document.querySelector(".portada .acciones"), document.querySelector(".pie")].filter(Boolean), dentro = new Set();
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) dentro.add(e.target); else dentro.delete(e.target); });
+      b.classList.toggle("fuera", dentro.size > 0);
+    }, { threshold: 0.05 });
+    zonas.forEach(function (z) { obs.observe(z); });
   } catch (e) { /* sin esto, el botón se queda visible */ }
 })();

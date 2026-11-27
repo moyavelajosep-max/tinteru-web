@@ -215,7 +215,8 @@ def vestir(cfg, meta, cuerpo, raiz):
         f'<link rel="stylesheet" href="{raiz}css/sitio.css">',
         '\x00', '</head>', '<body>', '<a class="salto" href="#contenido">Saltar al contenido</a>', aviso,
         cabecera(cfg, meta, raiz), '<main id="contenido">', cuerpo, '</main>', pie(cfg, raiz),
-        ('<a class="pegado boton" href="#lista" data-pegado>' + ("Avísame de lo que se decida" if meta["archivo"] == "opositores.html" else "Avísame cuando abra la prueba") + '</a>') if 'id="lista"' in cuerpo else "",
+        ((f'<a class="pegado boton" href="{html.escape(cfg["encuestas"]["opositores"])}" rel="noopener" data-pegado>Responder el cuestionario</a>' if cfg.get("encuestas", {}).get("opositores") else '<a class="pegado boton" href="#lista-f" data-pegado>Avísame de lo que se decida</a>')
+         if meta["archivo"] == "opositores.html" else '<a class="pegado boton" href="#lista-f" data-pegado>Avísame cuando abra la prueba</a>') if 'id="lista"' in cuerpo else "",
         f'<script src="{raiz}js/sitio.js" defer></script>', '</body>', '</html>',
     ]
     return "\n".join(x for x in cab if x)
@@ -248,7 +249,7 @@ def prueba_linea(cfg):
     if not (a and b and str(a.get("valor", "")).strip() and str(b.get("valor", "")).strip()):
         return ""
     return (f'<p class="prueba-linea"><a href="./#cuaderno"><strong>{html.escape(a["valor"])}</strong> comprobaciones automáticas en cada versión · '
-            f'<strong>{html.escape(b["valor"])}</strong> fallos en la última pasada, tras ajustar una prueba ({html.escape(b["fecha"])})</a></p>')
+            f'<strong>{html.escape(b["valor"])}</strong> fallos en la última pasada ({html.escape(b["fecha"])}). Lo que falló antes, en el cuaderno</a></p>')
 
 
 def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
@@ -323,16 +324,16 @@ def pagina_materia(m):
 <section aria-labelledby="t-como"><div class="ancho">
   <div class="intro"><p class="sobre">Cómo trabaja</p><h2 id="t-como">Un encargo de {m["nombre"]}, de principio a fin</h2></div>
   <ol class="pasos">
-    <li><h3>Lo pides con tus palabras</h3><p>{m["pides"]}</p></li>
+    <li><h3>Lo pides con tus palabras</h3><p>Se lo escribes en un chat, como un mensaje: {m["pides"]}</p></li>
     <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta. {m["pregunta"]}</p></li>
     <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>{m["rehace"]}</p></li>
-    <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son editables. En la copia del alumnado busca soluciones escondidas en comentarios, propiedades, texto oculto, cabeceras y pies.</p></li>
+    <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son editables y, si le das tu plantilla de Word, salen con ella. En la copia del alumnado busca soluciones escondidas en comentarios, propiedades, texto oculto, cabeceras y pies.</p></li>
   </ol>
   <p class="medio"><span>¿Das {m["nombre"]}? Te avisamos cuando abra la prueba de tu materia.</span> <a class="boton" href="#lista">Avísame cuando abra la prueba</a></p>
 </div></section>
 {"{{PARCIAL:ejemplo-ayf}}" if m["id"] == "ayf" else ""}
 <section class="blanca" aria-labelledby="t-examen"><div class="ancho dos">
-  <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.</p></div>
+  <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.{"" if m["id"] == "ayf" else ' Y hay un <a href="./#ejemplo">boletín de contabilidad de ejemplo</a> para abrir, con sus dos Word.'}</p></div>
   {{{{MARCADOR}}}}
 </div></section>
 {{{{PARCIAL:noes-docentes}}}}
