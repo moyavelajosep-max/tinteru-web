@@ -1,0 +1,45 @@
+{
+  "_ayuda": "Configuración de la web de Tinteru. No pongas aquí claves ni contraseñas: este archivo es público. Tras cambiar algo: python3 construir.py",
+  "borrador": true,
+  "legal_revisado": false,
+  "dominio": "https://tinteru.es",
+  "ruta_base": "/",
+  "marca": "Tinteru",
+  "lema": "Que no se te quede nada en el tintero.",
+  "version_producto": "v0.4.8-alfa",
+  "regresion": {
+    "fecha": "27/11/2026",
+    "pasos": "4.886",
+    "fallos": "0",
+    "omitidos": "44"
+  },
+  "titular": {
+    "nombre": "",
+    "nif": "",
+    "domicilio": "",
+    "correo": ""
+  },
+  "formulario": {
+    "_ayuda": "action = dirección de envío del formulario que da el proveedor de correo (con doble confirmación activada). Los nombres de campo se ajustan a los del proveedor.",
+    "proveedor": "",
+    "action": "",
+    "campo_correo": "fields[email]",
+    "campo_interes": "fields[interes]",
+    "campo_especialidad": "fields[especialidad]",
+    "campo_origen": "fields[origen]",
+    "campo_ofertas": "fields[ofertas]",
+    "campo_consentimiento": "consentimiento"
+  },
+  "encuestas": {
+    "docentes": "",
+    "opositores": ""
+  },
+  "mostrar_redes": false,
+  "redes": {
+    "Instagram": "https://www.instagram.com/tinteru.app/",
+    "TikTok": "https://www.tiktok.com/@tinteru",
+    "YouTube": "https://www.youtube.com/@tinteru"
+  },
+  "quien": "",
+  "_ayuda_quien": "2 o 3 frases en primera persona sobre quién hace Tinteru y por qué. Si se deja vacío, la sección no sale."
+}

@@ -1,0 +1,193 @@
+titulo: Tinteru · Materiales de clase con las cuentas comprobadas
+descripcion: Tinteru prepara boletines, exámenes y apuntes editables en tu cuenta de Claude o ChatGPT. Un programa rehace las cuentas y tú decides. Versión de prueba.
+plantilla: escaparate
+lista: si
+---
+<section class="portada" aria-labelledby="t-portada">
+  <div class="ancho">
+    <div>
+      <p class="sobre">Para profesorado de Secundaria y FP · versión de prueba</p>
+      <!-- evidencia: F01, F02 (frases_evidencia.md); brand-profile.md «Qué es»; PRODUCTO_SEGMENTOS § 1 (AyF, Economía, Matemáticas, FyQ comprobados por programa, ejecución propia) -->
+      <h1 id="t-portada">Boletines, exámenes y apuntes con las cuentas <span class="resalte">comprobadas por un programa</span>.</h1>
+      <p class="sub">Tinteru prepara contigo los materiales de clase dentro de tu cuenta de Claude o ChatGPT. La IA redacta, un programa rehace las cuentas y tú decides qué llega al aula.</p>
+      <p class="hoy">Hoy comprueba cálculos de Administración y Finanzas, Economía, Matemáticas y Física y Química. Todavía no está a la venta.</p>
+      <div class="acciones">
+        <a class="boton" href="#lista">Avísame cuando abra</a>
+        <a class="boton claro" href="#como">Ver cómo trabaja</a>
+      </div>
+    </div>
+    <div class="hoja-marco">
+      <!-- evidencia: PACK.md AyF § 1 (cuadre, IVA = base × tipo, operación escrita); PRODUCTO_SEGMENTOS § 2.1 (IVA mal puesto → código 1, sin archivos); F14 (no decide si el asiento es el correcto). Cifras comprobadas en web/pruebas/comprobar.py -->
+      <div class="hoja" role="group" aria-label="Ilustración: un boletín de contabilidad con las comprobaciones anotadas al margen">
+        <header><strong>Boletín 3 · Compras con IVA</strong><span>Versión profesor</span></header>
+        <div class="bloque"><p><strong>1.</strong> Distribuciones Arnela, S. L. compra mercaderías por 1.000,00 € más el 21 % de IVA. Paga a 30 días.</p></div>
+        <table class="asiento">
+          <thead><tr><th class="n">Debe</th><th>Cuenta</th><th class="n">Haber</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1.000,00</td><td>(600) Compras de mercaderías</td><td class="n"></td></tr>
+            <tr><td class="n">210,00</td><td>(472) H. P., IVA soportado</td><td class="n"></td></tr>
+            <tr><td class="n"></td><td>a (400) Proveedores</td><td class="n">1.210,00</td></tr>
+          </tbody>
+        </table>
+        <span class="nota-v">✓ IVA: 21 % de 1.000,00 = 210,00</span>
+        <span class="nota-v">✓ Cuadra: 1.210,00 = 1.210,00</span>
+        <div class="bloque"><p>En el borrador ponía <span class="tachado">21 % s/ 1.000,00 = 201,00</span></p></div>
+        <span class="nota-r">✕ No da: son 210,00. Con este fallo no se genera el archivo.</span>
+        <span class="nota-l">✎ Si el asiento es el adecuado lo decides tú.</span>
+      </div>
+      <ul class="leyenda" aria-label="Leyenda de las anotaciones">
+        <li style="--c:var(--verde)">Lo rehace un programa</li>
+        <li style="--c:var(--rojo)">Lo para un programa</li>
+        <li style="--c:var(--lapiz)">Lo revisas tú</li>
+      </ul>
+      <p class="rotulo">Ilustración con una empresa y unos datos inventados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blanca" aria-labelledby="t-puertas">
+  <div class="ancho">
+    <h2 id="t-puertas" class="salto">Elige tu caso</h2>
+    <div class="puertas">
+      <a class="puerta" href="docentes.html">
+        <span class="estado">En versión de prueba</span>
+        <h3>Doy clase</h3>
+        <p>Tinteru Docentes prepara boletines con solucionario, exámenes, apuntes y presentaciones en Word y PowerPoint que puedes seguir editando.</p>
+        <span class="ir">Ver qué comprueba en mi materia →</span>
+      </a>
+      <a class="puerta lapiz" href="opositores.html">
+        <span class="estado">Todavía no existe</span>
+        <h3>Preparo oposiciones docentes</h3>
+        <p>Tinteru Opos es una idea en estudio. Antes de construir nada, preguntamos a quien oposita qué necesita.</p>
+        <span class="ir">Ver qué estamos estudiando →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+  <div class="ancho">
+    <div class="intro">
+      <p class="sobre">Cómo trabaja</p>
+      <h2 id="t-como">Un encargo, de principio a fin</h2>
+    </div>
+    <!-- evidencia: F07 (dudas juntas, numeradas, con propuesta); F08; F09 (dos Word); F11 («¿como siempre o cambiamos algo?»); F13 -->
+    <ol class="pasos">
+      <li><h3>Lo pides con tus palabras</h3><p>«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario, en mi plantilla.» Cada vez te pregunta: ¿como siempre o cambiamos algo?</p></li>
+      <li><h3>Te pregunta lo que no sabe</h3><p>Todas las dudas del encargo juntas, numeradas y con una propuesta. No da nada por hecho.</p></li>
+      <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>Asientos, IVA, préstamos, ecuaciones o unidades, según la materia. Si algo no lo puede comprobar, te lo dice.</p></li>
+      <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son tuyos y editables.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="noche" aria-labelledby="t-no">
+  <div class="ancho">
+    <div class="intro">
+      <p class="sobre">Lo que no prometemos</p>
+      <h2 id="t-no">Lo que Tinteru no hace y no te va a decir</h2>
+    </div>
+    <!-- evidencia: F19 (sin medidas de uso real); F18, F38 (no pone notas); F14; F35, F39 (datos del alumnado; el aviso no reconoce todos los nombres); F17 (imágenes); F34, F53 y aviso_independencia.md -->
+    <ul class="noes">
+      <li><strong>No te decimos cuánto tiempo te quita de encima.</strong><span>Todavía no hay medidas de uso real en clase. Cuando las haya, las publicaremos con su fecha y su método.</span></li>
+      <li><strong>No pone notas ni corrige a tu alumnado.</strong><span>Prepara la rúbrica, la clave y una hoja sin nombres. La evaluación es tuya.</span></li>
+      <li><strong>No da por bueno el contenido.</strong><span>Un programa rehace las cuentas. El enfoque, los textos y si el asiento es el adecuado los revisas tú.</span></li>
+      <li><strong>No quiere datos de tu alumnado.</strong><span>No los pide y, si los detecta, se para. El aviso no reconoce todos los nombres: no los subas.</span></li>
+      <li><strong>No lee dentro de las imágenes.</strong><span>Lo que va en una foto o en una fórmula pegada como imagen lo miras tú.</span></li>
+      <li><strong>No tiene el aval de nadie.</strong><span>Es un proyecto independiente de Anthropic y de OpenAI, y no lo respalda ninguna Administración educativa.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="cuaderno" aria-labelledby="t-cuaderno">
+  <div class="ancho">
+    <div class="intro">
+      <p class="sobre">Cuaderno de pruebas</p>
+      <h2 id="t-cuaderno">No tenemos opiniones de docentes que enseñarte. Tenemos las pruebas.</h2>
+      <p>Cada versión pasa una batería automática antes de salir, y aquí apuntamos también lo que falla. Son pruebas nuestras, hechas con casos inventados. Ningún docente la ha usado todavía en clase.</p>
+    </div>
+    <!-- evidencia: docs/ESTADO.md § 1 (rama code/v048) y docs/informes/V048_2026-11-27.md § 1, 2 y 4; ESTADO § 1 para v0.4.5–v0.4.7 -->
+    <dl class="cifras">
+      <div><dd>{{regresion.pasos}}</dd><dt>comprobaciones automáticas en la {{version_producto}}</dt></div>
+      <div><dd>{{regresion.fallos}}</dd><dt>fallos el {{regresion.fecha}}</dt></div>
+      <div><dd>{{regresion.omitidos}}</dd><dt>pasos que no se pudieron ejecutar en ese entorno</dt></div>
+      <div><dd>0</dd><dt>docentes que la han usado en clase</dt></div>
+    </dl>
+    <ol class="cuaderno" reversed>
+      <li>
+        <time datetime="2026-11-27">27/11/2026 · v0.4.8-alfa</time>
+        <h3>Un examen que no cabía en 50 minutos</h3>
+        <ul>
+          <li><span class="fallo">Falló:</span> pedimos un examen de 50 minutos con 10 ejercicios de asientos completos y la versión anterior lo preparó sin avisar.</li>
+          <li><span class="arreglo">Arreglado:</span> ahora un programa hace la cuenta (5 minutos por ejercicio) y te pregunta si te basta antes de generar nada.</li>
+          <li><span class="fallo">Falló:</span> al pedir los puntos «a partes iguales», el reparto salió de cabeza y sin comprobar la suma.</li>
+          <li><span class="arreglo">Arreglado:</span> el reparto y la suma los hace un programa. Si los puntos no suman, el boletín no se genera.</li>
+        </ul>
+      </li>
+      <li>
+        <time datetime="2026-11-26">26/11/2026 · v0.4.5-alfa a v0.4.7-alfa</time>
+        <h3>Prueba desde cero en ChatGPT</h3>
+        <ul>
+          <li>La probó quien la construye, empezando de cero: 0 fallos graves y 10 cosas que mejorar.</li>
+          <li><span class="arreglo">Arreglado:</span> las 10, casi todas con una comprobación por programa en lugar de una instrucción más.</li>
+        </ul>
+      </li>
+      <li>
+        <time>Lo siguiente</time>
+        <h3>Que la use una docente en su día a día</h3>
+        <ul><li>Mediremos los minutos de cada encargo, a mano y con Tinteru. Hasta entonces, aquí no verás cifras de tiempo.</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{{SI:quien}}<section class="blanca" aria-labelledby="t-quien">
+  <div class="ancho"><div class="intro">
+    <p class="sobre">Quién lo hace</p>
+    <h2 id="t-quien">Detrás hay una persona, no una empresa</h2>
+    <p>{{quien}}</p>
+  </div></div>
+</section>{{FIN}}
+
+<section class="blanca" aria-labelledby="t-preguntas">
+  <div class="ancho">
+    <div class="intro">
+      <p class="sobre">Preguntas</p>
+      <h2 id="t-preguntas">Lo que nos preguntaríamos nosotros</h2>
+    </div>
+    <div class="preguntas">
+      <!-- evidencia: F43, F13 -->
+      <details><summary>¿La IA no se inventa cosas?</summary><div><p>Puede. Por eso las cuentas no se las dejamos a la IA: las rehace un programa y, si algo no lo puede comprobar, te lo dice. Los textos, las fechas y el enfoque los revisas tú, como harías con el material de un compañero.</p></div></details>
+      <!-- evidencia: F34; brand-profile «Precio [S, no publicar]»; PRODUCTO_SEGMENTOS § 2 («cuál basta se está midiendo») -->
+      <details><summary>¿Es otra suscripción?</summary><div><p>Tinteru no se vende todavía y aún no tiene precio. Lo estamos decidiendo con entrevistas a docentes y lo diremos aquí antes de pedirte nada. Lo que sí necesitas es tu propia cuenta de Claude o de ChatGPT, que se contrata aparte con esas empresas. Qué plan basta lo estamos midiendo.</p></div></details>
+      <!-- evidencia: F36, F37, F35 -->
+      <details><summary>¿Qué pasa con mis archivos y con los datos de mi alumnado?</summary><div><p>Tinteru funciona dentro de tu cuenta de Claude o ChatGPT. Lo que escribes y subes allí lo tratan esas empresas según sus condiciones; a Tinteru no le llega. No pide datos de tu alumnado y está pensado para trabajar sin ellos.</p></div></details>
+      <!-- evidencia: F49 (guía paso a paso; instalación sin ayuda por un docente: pendiente) -->
+      <details><summary>No me llevo bien con la tecnología. ¿Podré usarlo?</summary><div><p>Está pensado para eso: una pregunta cada vez, opciones numeradas y una guía de instalación paso a paso. Aun así, todavía no hemos visto a un docente instalarlo sin ayuda. Es una de las cosas que toca probar.</p></div></details>
+      <!-- evidencia: F50, F12 (gallego: revisión nativa pendiente); brand-profile «Idiomas» -->
+      <details><summary>¿En qué idiomas prepara los materiales?</summary><div><p>En castellano y en gallego. Los términos en gallego llevan su fuente, pero falta que los revise una persona nativa. El catalán y el valenciano están en desarrollo.</p></div></details>
+      <details><summary>¿Cuándo sale?</summary><div><p>No hay fecha. Abriremos primero plazas de prueba por materia y avisaremos a la lista de espera.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="lista-espera" id="lista" aria-labelledby="t-lista">
+  <div class="ancho dos">
+    <div>
+      <p class="sobre">Lista de espera</p>
+      <h2 id="t-lista">Te avisamos cuando puedas probarlo</h2>
+      <h3>Qué recibes</h3>
+      <ul class="lista v">
+        <li>Un aviso cuando abra la versión de prueba de tu materia.</li>
+        <li>Las notas del cuaderno de pruebas: lo que funciona y lo que ha fallado.</li>
+      </ul>
+      <h3>Qué no recibes</h3>
+      <ul class="lista x">
+        <li>Publicidad de terceros. Tu correo no se cede ni se vende.</li>
+        <li>Llamadas. No pedimos teléfono.</li>
+        <li>Descuentos con cuenta atrás ni plazas que se acaban hoy.</li>
+      </ul>
+    </div>
+    {{FORMULARIO:general}}
+  </div>
+</section>

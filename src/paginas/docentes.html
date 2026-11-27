@@ -1,0 +1,184 @@
+titulo: Tinteru Docentes · Tu boletín con las cuentas rehechas
+descripcion: Boletines con solucionario, exámenes, apuntes y presentaciones editables. Mira qué comprueba un programa en tu materia y qué revisas tú. Versión de prueba.
+plantilla: landing
+producto: Docentes
+---
+<section class="portada" aria-labelledby="t-portada">
+  <div class="ancho">
+    <div>
+      <p class="sobre">Tinteru Docentes · versión de prueba</p>
+      <!-- evidencia: F01, F02, F09, F11; PRODUCTO_SEGMENTOS § 1 («tu plantilla», 103/0 con plantillas ficticias) -->
+      <h1 id="t-portada">Tu boletín de siempre, con las cuentas <span class="resalte">rehechas por un programa</span>.</h1>
+      <p class="sub">Pides un boletín, un examen, unos apuntes o una presentación. Tinteru los prepara con tu plantilla y tu estilo, en Word y PowerPoint que puedes seguir editando. Antes de dártelos, un programa rehace los cálculos.</p>
+      <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Todavía no está a la venta.</p>
+      <div class="acciones">
+        <a class="boton" href="#lista">Quiero probarlo cuando abra</a>
+        <a class="boton claro" href="#materias">Ver mi materia</a>
+      </div>
+    </div>
+    <div class="hoja-marco">
+      <!-- evidencia: F09 (dos Word del mismo original); F10 (busca soluciones en comentarios, propiedades, texto oculto, cabeceras y pies); F17 -->
+      <div class="hoja" role="group" aria-label="Ilustración: la copia del alumnado de un boletín, con lo que se comprueba antes de entregarla">
+        <header><strong>Boletín 3 · Compras con IVA</strong><span>Versión alumnado</span></header>
+        <div class="bloque"><p><strong>1.</strong> Distribuciones Arnela, S. L. compra mercaderías por 1.000,00 € más el 21 % de IVA. Paga a 30 días. Contabiliza la operación.</p></div>
+        <table class="asiento">
+          <thead><tr><th class="n">Debe</th><th>Cuenta</th><th class="n">Haber</th></tr></thead>
+          <tbody><tr><td class="n">&nbsp;</td><td>&nbsp;</td><td class="n">&nbsp;</td></tr><tr><td class="n">&nbsp;</td><td>&nbsp;</td><td class="n">&nbsp;</td></tr><tr><td class="n">&nbsp;</td><td>&nbsp;</td><td class="n">&nbsp;</td></tr></tbody>
+        </table>
+        <span class="nota-v">✓ Sale del mismo original que la tuya</span>
+        <span class="nota-v">✓ Sin soluciones en comentarios, propiedades, texto oculto, cabeceras ni pies</span>
+        <span class="nota-l">✎ Dentro de las imágenes no mira: eso, tú.</span>
+      </div>
+      <p class="rotulo">Ilustración con una empresa y unos datos inventados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blanca" id="materias" aria-labelledby="t-materias">
+  <div class="ancho">
+    <div class="intro">
+      <p class="sobre">Por materia</p>
+      <h2 id="t-materias">Qué comprueba un programa y qué revisas tú</h2>
+      <p>En verde, lo que rehace un programa. A lápiz, lo que sigue siendo cosa tuya. Si pides algo que no sabe comprobar, te lo dice antes de prepararlo.</p>
+    </div>
+    <div class="fichas">
+      <!-- evidencia: docentes/packs/administracion-finanzas/PACK.md § 1 (v0.4.8); F08, F14, F16 -->
+      <article class="ficha">
+        <span class="estado">FP · En pruebas</span>
+        <h3>Administración y Finanzas</h3>
+        <p class="pides">«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario.»</p>
+        <h4 class="v">Lo rehace un programa</h4>
+        <ul class="v"><li>Que cada asiento cuadre</li><li>IVA igual a base por tipo</li><li>Intereses y cuadro del préstamo francés</li><li>Que la operación escrita dé el importe</li></ul>
+        <h4 class="l">Lo revisas tú</h4>
+        <ul class="l"><li>Si el asiento es el adecuado</li><li>El criterio contable y fiscal</li></ul>
+        <p class="rotulo">Fuera por ahora: recargo de equivalencia, préstamos con carencia y sistemas no franceses.</p>
+        <p class="cuenta">21 % de 1.000,00 = 210,00 <b>✓</b></p>
+      </article>
+      <!-- evidencia: docentes/packs/economia-empresa/PACK.md § 1; PRODUCTO_SEGMENTOS § 1 y § 2.2 (código 2: convenciones; fuera: leasing, LIFO, degresiva) -->
+      <article class="ficha">
+        <span class="estado">Bachillerato y FP · En pruebas</span>
+        <h3>Economía de la Empresa</h3>
+        <p class="pides">«Cuatro problemas de umbral de rentabilidad y VAN, con el desarrollo paso a paso.»</p>
+        <h4 class="v">Lo rehace un programa</h4>
+        <ul class="v"><li>Productividad y umbral de rentabilidad</li><li>VAN, TIR y plazo de recuperación</li><li>Ratios y amortización lineal</li><li>Existencias por PMP y FIFO</li></ul>
+        <h4 class="l">Lo decides tú</h4>
+        <ul class="l"><li>La convención de cada fórmula: si hay dos habituales (360 o 365 días), te pregunta cuál usas</li></ul>
+        <p class="rotulo">Fuera por ahora: leasing, LIFO y amortización degresiva.</p>
+        <p class="cuenta">12.000 / (50 − 30) = 600 unidades <b>✓</b></p>
+      </article>
+      <!-- evidencia: docentes/packs/matematicas/PACK.md § 2 («Dentro» y «Fuera») -->
+      <article class="ficha">
+        <span class="estado">ESO y Bachillerato · En pruebas</span>
+        <h3>Matemáticas</h3>
+        <p class="pides">«Un boletín de ecuaciones de segundo grado para 3.º de ESO, con las soluciones.»</p>
+        <h4 class="v">Lo rehace un programa</h4>
+        <ul class="v"><li>Fracciones, potencias y porcentajes</li><li>Ecuaciones de primer y segundo grado</li><li>Sistemas lineales y polinomios</li><li>El resultado de cada ejercicio, de forma exacta</li></ul>
+        <h4 class="l">Lo revisas tú</h4>
+        <ul class="l"><li>El razonamiento escrito con palabras</li><li>Que el nivel encaje con tu curso</li></ul>
+        <p class="rotulo">Fuera por ahora: integrales, límites, geometría, trigonometría, logaritmos e inecuaciones.</p>
+        <p class="cuenta">x² − 5x + 6 = 0 → x = 2 y x = 3 <b>✓</b></p>
+      </article>
+      <!-- evidencia: docentes/packs/fisica-quimica/PACK.md § 2; PRODUCTO_SEGMENTOS § 1 (no supone g, R ni masas atómicas) -->
+      <article class="ficha">
+        <span class="estado">ESO y Bachillerato · En pruebas</span>
+        <h3>Física y Química</h3>
+        <p class="pides">«Una relación de problemas de cinemática para 4.º de ESO, con unidades del SI.»</p>
+        <h4 class="v">Lo rehace un programa</h4>
+        <ul class="v"><li>Unidades y cambios de unidad</li><li>Cifras significativas y redondeo</li><li>MRU, MRUA y caída libre</li><li>Gases, disoluciones y estequiometría</li></ul>
+        <h4 class="l">Lo decides tú</h4>
+        <ul class="l"><li>El valor de g, de R y las masas atómicas: te los pregunta</li><li>Que el modelo sea el que pide el problema</li></ul>
+        <p class="rotulo">Fuera por ahora: tiro parabólico, plano inclinado, electricidad, pH y redox.</p>
+        <p class="cuenta">72 km/h = 20 m/s <b>✓</b></p>
+      </article>
+      <!-- evidencia: F04 (Inglés en pruebas; Tecnología en preparación); packs/ingles/PACK.md § 2 -->
+      <article class="ficha prep">
+        <span class="estado">En preparación</span>
+        <h3>Inglés y Tecnología</h3>
+        <p>En Inglés, el programa mira que la clave cuadre con los ejercicios y las formas de los verbos. La gramática de las frases la revisas tú. Tecnología todavía no está lista.</p>
+      </article>
+      <!-- evidencia: F28 (asistente general: operaciones escritas y sumas de puntos); PRODUCTO_SEGMENTOS § 1 («El contenido lo revisas tú») -->
+      <article class="ficha prep">
+        <span class="estado">Cualquier otra materia</span>
+        <h3>Sin cálculo comprobado</h3>
+        <p>Prepara los dos Word, alumnado y profesor, y busca soluciones escondidas en la copia del alumnado. Aquí un programa solo rehace las operaciones escritas y la suma de los puntos. El contenido lo revisas tú.</p>
+      </article>
+    </div>
+    <p class="nota"><strong>Dónde estamos.</strong> Todo esto está probado por nosotros con casos inventados. Ningún docente de estas materias lo ha validado todavía en clase.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t-falla">
+  <div class="ancho dos">
+    <div>
+      <p class="sobre">Cuando algo no cuadra</p>
+      <h2 id="t-falla">Si las cuentas no salen, te enteras antes que tu alumnado</h2>
+      <!-- evidencia: landing_ayf.html (salida literal de revisar.py, revision-docente v0.1.10-alfa, 25/11/2026; reproducible con docs/lanzamiento/ejemplo_landing_ayf.py) -->
+      <p>Preparamos un boletín con dos fallos puestos a propósito: un IVA mal escrito y el archivo guardado con el título «Solucionario». A la derecha tienes dos líneas del informe, tal cual salieron.</p>
+      <p>Cada aviso lo confirmas tú en tu documento. El informe dice también lo que no ha podido leer.</p>
+      <p class="rotulo">Salida de la revisión, versión 0.1.10-alfa, sobre un boletín inventado. Prueba nuestra del 25/11/2026.</p>
+    </div>
+    <pre class="salida" role="group" aria-label="Fragmento del informe de la revisión"><b>ERRORES</b> (comprobados por cálculo; confírmalos en el documento)
+  - Apartado 1: Está escrito «21 % s/ 1.000,00 = 201,00», pero 21 % de 1.000,00 da 210.
+
+<b>ARCHIVO</b>
+  - El título guardado en las propiedades delata que es la versión con soluciones: «Solucionario boletín 3».</pre>
+  </div>
+</section>
+
+<section class="blanca" aria-labelledby="t-tuyo">
+  <div class="ancho">
+    <div class="intro">
+      <p class="sobre">Con lo tuyo</p>
+      <h2 id="t-tuyo">Se adapta a cómo trabajas, no al revés</h2>
+    </div>
+    <!-- evidencia: F11, F30 (usa tu Word o PowerPoint como plantilla); F07; F52; F54 no usada; F38 (rúbrica, clave) -->
+    <ol class="pasos">
+      <li><h3>Tu plantilla</h3><p>Subes un Word o un PowerPoint tuyo o de tu centro y los materiales salen con ese formato.</p></li>
+      <li><h3>Tu estilo, confirmado</h3><p>Guarda cómo te gustan los enunciados y en cada encargo te pregunta: ¿como siempre o cambiamos algo?</p></li>
+      <li><h3>Archivos tuyos</h3><p>Word y PowerPoint que abres y cambias cuando quieras. Sin formatos cerrados.</p></li>
+      <li class="decides"><h3>La evaluación, tuya</h3><p>Prepara la rúbrica y la clave de corrección. No pone notas ni mira respuestas de tu alumnado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="t-necesitas">
+  <div class="ancho dos">
+    <div>
+      <p class="sobre">Qué necesitas</p>
+      <h2 id="t-necesitas">Una cuenta de Claude o de ChatGPT, y nada de tu alumnado</h2>
+      <!-- evidencia: F34 (cuenta aparte; sin relación con esas empresas); F29 (guía de instalación); PRODUCTO_SEGMENTOS § 2 («cuál basta se está midiendo») -->
+      <ul class="lista v">
+        <li>Tu propia cuenta de Claude o de ChatGPT. Se contrata aparte con esas empresas y no es de Tinteru.</li>
+        <li>Una guía de instalación paso a paso, que te mandaremos con la versión de prueba.</li>
+      </ul>
+      <p>Qué plan de Claude o de ChatGPT basta para el día a día lo estamos midiendo. Te lo diremos con cifras antes de que decidas nada.</p>
+    </div>
+    <div>
+      <p class="sobre">Qué cuesta hoy</p>
+      <h2>Nada, porque todavía no se vende</h2>
+      <!-- evidencia: brand-profile «Fase: no se vende»; precio [S, no publicar] -->
+      <p>Tinteru Docentes no tiene precio todavía. Lo estamos decidiendo con entrevistas a docentes. Cuando lo haya, lo verás aquí con lo que incluye, y el coste de tu cuenta de IA aparte.</p>
+      <p>Primero abriremos plazas de prueba por materia para quien esté en la lista.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lista-espera" id="lista" aria-labelledby="t-lista">
+  <div class="ancho dos">
+    <div>
+      <p class="sobre">Lista de espera</p>
+      <h2 id="t-lista">Dinos tu materia y te avisamos cuando abra</h2>
+      <h3>Qué recibes</h3>
+      <ul class="lista v">
+        <li>Un aviso cuando abra la versión de prueba de tu materia.</li>
+        <li>Las notas del <a href="index.html#cuaderno">cuaderno de pruebas</a>: lo que funciona y lo que ha fallado.</li>
+      </ul>
+      <h3>Qué no recibes</h3>
+      <ul class="lista x">
+        <li>Publicidad de terceros. Tu correo no se cede ni se vende.</li>
+        <li>Llamadas. No pedimos teléfono.</li>
+      </ul>
+    </div>
+    {{FORMULARIO:docentes}}
+  </div>
+</section>
