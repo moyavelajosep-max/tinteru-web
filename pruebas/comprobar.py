@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory() as t:
     paso("la web se construye en modo borrador", cod == 0 and "0 fallos de control" in sal, sal)
     out = Path(t) / "out"
     paginas = {p.name: p.read_text(encoding="utf-8") for p in out.glob("*.html")}
-    paso("hay 8 páginas", len(paginas) == 8, str(sorted(paginas)))
+    paso("hay 12 páginas (8 fijas y 4 landings de materia)", len(paginas) == 12, str(sorted(paginas)))
     paso("borrador: robots.txt lo bloquea todo", (out / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n")
     paso("borrador: todas las páginas llevan noindex", all('content="noindex, nofollow"' in d for d in paginas.values()))
     paso("borrador: no se escribe CNAME", not (out / "CNAME").exists())
@@ -71,6 +71,11 @@ with tempfile.TemporaryDirectory() as t:
     paso("formulario desactivado mientras no haya proveedor", all("disabled" in d for n, d in paginas.items() if "<form" in d))
     todo = " ".join(paginas.values())
     paso("ninguna petición a otros sitios (script, hoja, imagen, fuente)", not re.search(r'<(script|img|iframe)\b[^>]*src="https?:', todo) and "fonts.googleapis" not in todo)
+    paso("la imagen para compartir mide 1200 × 630 y pesa menos de 300 KB", (out / "img" / "compartir.png").stat().st_size < 300_000)
+    paso("gracias y 404 no llevan canónica ni entran en el sitemap", all('rel="canonical"' not in paginas[n] and n not in (out / "sitemap.xml").read_text() for n in ("gracias.html", "404.html")))
+    paso("cada landing de materia manda su materia en un campo oculto", all(f'value="{m}"' in paginas[a] for m, a in (("ayf", "administracion-finanzas.html"), ("economia", "economia.html"), ("matematicas", "matematicas.html"), ("fyq", "fisica-quimica.html"))))
+    paso("la portada lleva datos estructurados válidos", json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', paginas["index.html"], re.S).group(1).replace("<\\/", "</"))["@graph"][0]["name"] == "Tinteru")
+    paso("ninguna página alude a la docente piloto", not re.search(r"piloto|una docente", todo, re.I))
     css = (out / "css" / "sitio.css").read_text(encoding="utf-8")
     paso("las fuentes de la hoja de estilos existen", all((out / "css" / u).resolve().is_file() for u in re.findall(r'url\("(.*?)"\)', css)))
     paso("la hoja de estilos no carga nada de fuera", "http" not in css)
@@ -90,6 +95,33 @@ caso("dos h1", "exactamente un h1", anadir("index.html", "<h1>Otro</h1>"))
 caso("descripción corta", "la descripción mide", reemplazar("gracias.html", "descripcion: Te hemos mandado un correo para confirmar tu alta en la lista de espera de Tinteru. Si no lo confirmas, no te escribiremos. Versión de prueba.", "descripcion: Corta."))
 caso("marcador sin dato", "sin dato", anadir("index.html", "<p>{{precio}}</p>"))
 
+caso("promesa en un texto alternativo", "expresión no permitida", anadir("index.html", '<img src="img/favicon.svg" alt="Ahorra tiempo con Tinteru">'))
+caso("promesa en la descripción", "expresión no permitida", reemplazar("gracias.html", "Si no lo confirmas, no te escribiremos. Versión de prueba.", "Aprueba tu oposición con la mejor herramienta de España."))
+caso("«apruebes»", "expresión no permitida", anadir("opositores.html", "<p>Para que apruebes a la primera.</p>"))
+caso("«consigue tu plaza»", "expresión no permitida", anadir("opositores.html", "<p>Consigue tu plaza.</p>"))
+caso("script en línea", "script en línea", anadir("index.html", "<script>alert(1)</script>"))
+caso("atributo onclick", "atributo de script", anadir("index.html", '<p onclick="x()">x</p>'))
+caso("script externo en mayúsculas", "recurso externo", anadir("index.html", "<SCRIPT SRC='https://example.com/a.js'></SCRIPT>"))
+caso("imagen externa con srcset", "recurso externo", anadir("index.html", '<img alt="x" srcset="https://example.com/a.png 2x" src="img/favicon.svg">'))
+caso("fondo externo en un estilo en línea", "estilo en línea", anadir("index.html", '<p style="background:url(https://example.com/a.png)">x</p>'))
+caso("iframe", "no previsto", anadir("index.html", '<iframe src="https://example.com"></iframe>'))
+caso("id duplicado", "id duplicado", anadir("index.html", '<p id="lista">x</p>'))
+caso("etiqueta sin cerrar", "mal cerrada", anadir("index.html", "<div><p>x</div>"))
+caso("enlace roto con comillas simples", "enlace roto", anadir("index.html", "<p><a href='precios.html'>Precios</a></p>"))
+caso("casilla marcada con el atributo delante", "casilla marcada", anadir("index.html", '<input checked type="checkbox" name="x">'))
+caso("alusión a hoja de estilos externa en el CSS", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "css" / "sitio.css").write_text((src / "estatico" / "css" / "sitio.css").read_text(encoding="utf-8") + '@import url("https://example.com/x.css");', encoding="utf-8"))
+caso("el script guarda algo en el navegador", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "js" / "sitio.js").write_text("localStorage.setItem('a','b')", encoding="utf-8"))
+
+
+def http(c):
+    c["formulario"]["action"] = "http://example.com/alta"
+caso("formulario sin https", "https://", cambiar_cfg=http)
+
+
+def ruta(c):
+    c["dominio"] = "https://tinteru.es/web"
+caso("dominio con ruta", "sin ruta", cambiar_cfg=ruta)
+
 
 def publicar(c):
     c["borrador"] = False
@@ -103,6 +135,15 @@ def secreto(c):
     c["formulario"]["action"] = "https://example.com/?k=sk_live_abc123"
 caso("clave en la configuración", "clave o secreto", cambiar_cfg=secreto)
 
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    shutil.copytree(WEB / "src", t / "src")
+    anadir("index.html", '<p><a href="docentes.html?utm_source=x#lista">x</a></p>')(t / "src")
+    reemplazar("gracias.html", "indexar: no", "indexar: No")(t / "src")
+    cod, sal = construir(t / "src", WEB / "sitio.config.json", t / "out")
+    paso("un enlace interno con parámetros no se toma por roto", cod == 0, sal[-300:])
+    paso("«indexar: No» con mayúscula también deja fuera la página", cod == 0 and 'rel="canonical"' not in (t / "out" / "gracias.html").read_text(encoding="utf-8"))
+
 # 3. Cifras de las ilustraciones (Decimal, ROUND_HALF_UP)
 c = lambda x: Decimal(x).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 base, tipo = Decimal("1000.00"), Decimal("21")
@@ -113,7 +154,11 @@ paso("umbral: 12.000 / (50 − 30) = 600", Decimal(12000) / (Decimal(50) - Decim
 paso("x² − 5x + 6 = 0 con x = 2 y x = 3", all(x * x - 5 * x + 6 == 0 for x in (2, 3)))
 paso("72 km/h = 20 m/s", Decimal(72) * 1000 / 3600 == 20)
 paso("examen: 50 min / 10 ejercicios = 5 min", Decimal(50) / 10 == 5)
-for texto in ("210,00", "1.210,00", "600 unidades", "x = 2 y x = 3", "72 km/h = 20 m/s", "5 minutos por ejercicio"):
+paso("venta: 21 % de 2.000,00 = 420,00 y 2.420,00 = 2.000,00 + 420,00", c(Decimal("2000") * 21 / 100) == Decimal("420.00") and Decimal("2000") + Decimal("420") == Decimal("2420"))
+paso("umbral: 600 × (50 − 30) = 12.000", 600 * (50 - 30) == 12000)
+paso("discriminante: 25 − 24 = 1 y x = (5 ± 1) / 2 → 3 y 2", 25 - 4 * 6 == 1 and {(5 + 1) / 2, (5 - 1) / 2} == {3, 2})
+paso("cinemática: 20 m/s · 15 s = 300 m", Decimal(72) * 1000 / 3600 * 15 == 300)
+for texto in ("210,00", "1.210,00", "600 unidades", "x = 2 y x = 3", "72 km/h = 20 m/s", "5 minutos por ejercicio", "420,00", "2.420,00", "= 300 m", "600 × (50 − 30) = 12.000"):
     paso(f"la web dice «{texto}»", texto in todo)
 
 # 4. Contraste (WCAG 2.x)

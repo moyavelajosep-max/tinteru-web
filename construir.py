@@ -3,15 +3,18 @@
 
 Uso:  python3 construir.py [--src src] [--config sitio.config.json] [--out docs]
 
-Lee las páginas de src/paginas/*.html (cabecera «clave: valor» hasta una línea «---»),
-las viste con la plantilla, copia src/estatico/ y pasa los CONTROLES. Si un control
-falla, termina con código 1 y no deja la carpeta de salida a medias.
+Lee las páginas de src/paginas/*.html (cabecera «clave: valor» hasta una línea «---») y las
+landings por materia de src/materias.json, las viste con la plantilla, copia src/estatico/
+y pasa los CONTROLES. Si un control falla, termina con código 1 y no toca la carpeta de salida.
 
 Marcadores en las páginas:
-  {{clave}}            dato de sitio.config.json (p. ej. {{marca}}, {{titular.correo}})
-  {{FORMULARIO:tipo}}  formulario de lista de espera (general | docentes | opos)
-  [[P: texto]]         pendiente visible en modo borrador; en modo publicado, error
-  <!-- ... -->         comentarios de evidencia: no salen en la web
+  {{clave}}                 dato de sitio.config.json (p. ej. {{lema}}, {{titular.correo}})
+  {{SI:clave}}…{{FIN}}      el bloque solo sale si el dato tiene valor
+  {{NO:clave}}…{{FIN}}      el bloque solo sale si el dato está vacío
+  {{PARCIAL:nombre}}        incluye src/parciales/nombre.html
+  {{FORMULARIO:tipo}}       formulario de lista (general | docentes | opos | materia:<id>)
+  [[P: texto]]              pendiente visible en modo borrador; en modo publicado, error
+  <!-- ... -->              comentarios de evidencia: no salen en la web
 """
 import argparse
 import html
@@ -20,27 +23,24 @@ import re
 import shutil
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 
-# --- Palabras que la marca no usa (brand-profile.md, «Palabras prohibidas») -------------
+# Palabras que la marca no usa (brand-profile.md, «Palabras prohibidas»), y promesas del sector.
 PROHIBIDAS = [
-    r"ahorr\w+", r"en segundos", r"revolucionari\w+", r"m[aá]gic\w+", r"garantiz\w+", r"garant[ií]a\w*",
-    r"100 ?%", r"sin errores", r"cero errores", r"sin fallos", r"\boficial\w*", r"el mejor", r"la mejor",
-    r"\b[uú]nic[oa]s?\b", r"\baprueba\w*", r"\baprobad\w+", r"\baprobar\w*", r"cumple\w* (con )?el rgpd",
+    r"ahorr\w+", r"en segundos", r"en minutos", r"revolucionari\w+", r"m[aá]gic\w+", r"garanti[zc]\w+", r"garant[ií]a\w*",
+    r"100 ?%", r"sin errores", r"cero errores", r"sin fallos", r"\boficial\w*", r"\b(el|la|los|las) mejor(es)?\b",
+    r"\b[uú]nic[oa]s?\b", r"\baprueb\w+", r"\baprob\w+", r"cumple\w* (con )?el rgpd", r"consigue tu plaza",
     r"docentes (ya )?lo usan", r"testimoni\w+", r"corrige tus", r"\bevalúa\b", r"recomendad\w+",
-    r"autorizad\w+", r"piensa por ti", r"horas (a la|por) semana",
+    r"autorizad\w+", r"piensa por ti", r"horas (a la|por) semana", r"\bl[ií]der(es)?\b", r"\bn\.?º ?1\b", r"#1\b",
 ]
+VACIAS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
 class Fallo(Exception):
     pass
-
-
-def leer_config(ruta):
-    cfg = json.loads(Path(ruta).read_text(encoding="utf-8"))
-    return cfg
 
 
 def dato(cfg, clave):
@@ -61,8 +61,7 @@ PENDIENTES_TITULAR = {
 }
 
 
-def leer_pagina(ruta):
-    texto = ruta.read_text(encoding="utf-8")
+def leer_pagina(nombre, texto):
     cab, _, cuerpo = texto.partition("\n---\n")
     meta = {}
     for linea in cab.splitlines():
@@ -71,8 +70,8 @@ def leer_pagina(ruta):
             meta[k.strip()] = v.strip()
     for k in ("titulo", "descripcion", "plantilla"):
         if k not in meta:
-            raise Fallo(f"{ruta.name}: falta «{k}» en la cabecera")
-    meta["archivo"] = ruta.name
+            raise Fallo(f"{nombre}: falta «{k}» en la cabecera")
+    meta["archivo"] = nombre
     return meta, cuerpo
 
 
@@ -80,18 +79,20 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect wid
         '<path d="M32 11c7 10 13 17 13 25a13 13 0 0 1-26 0c0-8 6-15 13-25z" fill="#fff"/>'
         '<path d="M25.5 37.5l4.6 4.6 8.6-9.6" fill="none" stroke="#0a7350" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
+MATERIAS_FORM = [("ayf", "Administración y Finanzas (FP)"), ("economia", "Economía de la Empresa"), ("matematicas", "Matemáticas"),
+                 ("fyq", "Física y Química"), ("ingles", "Inglés"), ("tecnologia", "Tecnología"), ("otra", "Otra materia")]
+
 
 def formulario(cfg, tipo, raiz):
     f = cfg["formulario"]
     activo = bool(f["action"])
     e = html.escape
-    titulos = {
-        "general": "Apúntate a la lista de espera",
-        "docentes": "Apúntate a la lista de docentes",
-        "opos": "Apúntate a la lista de opositores",
-    }
-    p = [f'<form class="alta" action="{e(f["action"]) if activo else "#"}" method="post" aria-labelledby="lista-t">',
-         f'<h3 id="lista-t">{titulos[tipo]}</h3>']
+    materia = None
+    if tipo.startswith("materia:"):
+        materia, tipo = tipo.split(":", 1)[1], "docentes"
+    titulos = {"general": "Apúntate a la lista de espera", "docentes": "Apúntate a la lista de docentes", "opos": "Apúntate a la lista de opositores"}
+    p = [f'<form class="alta" action="{e(f["action"]) if activo else "#"}" method="post" aria-labelledby="lista-f">',
+         f'<h3 id="lista-f">{titulos[tipo]}</h3>']
     if not activo:
         p.append('<p class="rotulo">[[P: el formulario todavía no envía nada; falta conectar el proveedor de correo]]</p>')
     p.append(f'<label for="correo">Tu correo</label><input id="correo" name="{e(f["campo_correo"])}" type="email" autocomplete="email" required>')
@@ -101,12 +102,12 @@ def formulario(cfg, tipo, raiz):
                  '<option value="opos">2 · Preparo oposiciones (Tinteru Opos)</option><option value="ambos">3 · Las dos cosas</option></select>')
     else:
         p.append(f'<input type="hidden" name="{e(f["campo_interes"])}" value="{tipo}">')
-    if tipo == "docentes":
+    if materia:
+        p.append(f'<input type="hidden" name="{e(f["campo_especialidad"])}" value="{e(materia)}">')
+    elif tipo == "docentes":
+        ops = "".join(f'<option value="{k}">{i} · {t}</option>' for i, (k, t) in enumerate(MATERIAS_FORM, 1))
         p.append(f'<label for="esp">¿Qué materia das?</label><select id="esp" name="{e(f["campo_especialidad"])}" required>'
-                 '<option value="">Elige una opción</option><option value="ayf">1 · Administración y Finanzas (FP)</option>'
-                 '<option value="economia">2 · Economía</option><option value="matematicas">3 · Matemáticas</option>'
-                 '<option value="fyq">4 · Física y Química</option><option value="ingles">5 · Inglés</option>'
-                 '<option value="tecnologia">6 · Tecnología</option><option value="otra">7 · Otra materia</option></select>')
+                 f'<option value="">Elige una opción</option>{ops}</select>')
     elif tipo == "opos":
         p.append(f'<label for="esp">¿Qué especialidad preparas? <span class="opcional">(opcional)</span></label>'
                  f'<input id="esp" name="{e(f["campo_especialidad"])}" type="text" maxlength="60" autocomplete="off">')
@@ -115,122 +116,236 @@ def formulario(cfg, tipo, raiz):
     avisos = {
         "general": "Quiero que Tinteru me avise por correo cuando abra la versión de prueba y me mande las notas del cuaderno de pruebas.",
         "docentes": "Quiero que Tinteru me avise por correo cuando abra la versión de prueba de mi materia y me mande las notas del cuaderno de pruebas.",
-        "opos": "Quiero que Tinteru me escriba por correo para contarme qué sale del cuestionario y qué decide hacer con Tinteru Opos.",
+        "opos": "Quiero que Tinteru me escriba por correo para contarme qué decide hacer con Tinteru Opos.",
     }
     p.append('<fieldset><legend>Qué quieres recibir</legend>'
-             f'<label class="casilla"><input type="checkbox" name="{e(f["campo_consentimiento"])}" value="si" required> <span>{avisos[tipo]}</span></label>'
-             f'<label class="casilla"><input type="checkbox" name="{e(f["campo_ofertas"])}" value="si"> <span>Avísame también si hay plazas de prueba o una preventa. <span class="opcional">(Opcional)</span></span></label>'
+             f'<label class="casilla"><input type="checkbox" name="{e(f["campo_consentimiento"])}" value="si" required> <span>{avisos[tipo]} <span class="opcional">(necesaria para apuntarte)</span></span></label>'
+             f'<label class="casilla"><input type="checkbox" name="{e(f["campo_ofertas"])}" value="si"> <span>Avísame también si hay plazas de prueba o una venta anticipada. <span class="opcional">(opcional)</span></span></label>'
              '</fieldset>')
-    p.append(f'<button class="boton" type="submit"{"" if activo else " disabled"}>Apuntarme</button>')
-    p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>; si no lo confirmas, no te escribimos. Como mucho, un correo cada dos semanas. Baja con un clic en cada correo. No pedimos teléfono.</p>')
-    p.append('<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: {{titular.nombre}} (Tinteru). '
-             'Para qué: escribirte lo que hayas marcado. Base: tu consentimiento, que puedes retirar cuando quieras. '
-             'Quién más los trata: el proveedor de correo ({{formulario.proveedor}}), por encargo nuestro. '
-             f'Tus derechos (acceso, rectificación, supresión y otros): {{{{titular.correo}}}}. Más detalle en la <a href="{raiz}privacidad.html">política de privacidad</a>. '
-             '[[P: texto de la capa informativa, para el abogado]]</p>')
-    p.append('</form>')
+    p.append(f'<button class="boton" type="submit"{"" if activo else " disabled"}>Apuntarme a la lista</button>')
+    p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>; si no lo confirmas, no te escribimos. Como mucho, un correo cada dos semanas. Te das de baja desde cualquier correo. No pedimos teléfono.</p>')
+    capa = ('<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: {{titular.nombre}} (Tinteru). '
+            'Para qué: escribirte lo que hayas marcado. Base: tu consentimiento, que puedes retirar cuando quieras. '
+            'Quién más los trata: el proveedor de correo ({{formulario.proveedor}}), por encargo nuestro. '
+            f'Tus derechos (acceso, rectificación, supresión y otros): {{{{titular.correo}}}}. Más detalle en la <a href="{raiz}privacidad.html">política de privacidad</a>.')
+    if not cfg.get("legal_revisado"):
+        capa += ' [[P: texto de la capa informativa, para el abogado]]'
+    p.append(capa + '</p></form>')
     return "\n".join(p)
 
 
 def cabecera(cfg, meta, raiz):
-    etiqueta = '<span class="etiqueta">Versión de prueba</span>'
+    inicio = raiz or "./"
+    etiqueta = f'<span class="etiqueta">{html.escape(meta.get("etiqueta", "Versión de prueba"))}</span>'
     sub = meta.get("producto", "")
-    marca = (f'<a class="marca" href="{raiz}index.html" aria-label="Tinteru, inicio">{LOGO}<span>Tinteru</span>'
+    marca = (f'<a class="marca" href="{inicio}" aria-label="Tinteru, inicio">{LOGO}<span>Tinteru</span>'
              f'{("<em>" + sub + "</em>") if sub else ""}</a>')
     if meta["plantilla"] == "landing":
         return (f'<header class="cabecera"><div class="ancho">{marca}{etiqueta}'
                 f'<nav class="solo" aria-label="Principal"><ul class="menu"><li><a class="boton" href="#lista">Lista de espera</a></li></ul></nav></div></header>')
-    enlaces = [("docentes.html", "Docentes"), ("opositores.html", "Opositores"), ("index.html#cuaderno", "Cuaderno de pruebas")]
+    enlaces = [("docentes.html", "Docentes"), ("opositores.html", "Opositores"), (f"{inicio}#cuaderno", "Cuaderno<span class=\"largo\"> de pruebas</span>")]
     actual = ' aria-current="page"'
-    items = "".join(f'<li><a href="{raiz}{h}"{actual if h == meta["archivo"] else ""}>{t}</a></li>' for h, t in enlaces)
-    destino = "#lista" if meta.get("lista", "no") == "si" else f"{raiz}index.html#lista"
-    items += f'<li><a class="boton" href="{destino}">Lista de espera</a></li>'
+    items = "".join(f'<li><a href="{h if h.startswith(inicio) else raiz + h}"{actual if h == meta["archivo"] else ""}>{t}</a></li>' for h, t in enlaces)
+    destino = "#lista" if meta.get("lista", "no") == "si" else f"{inicio}#lista"
+    items += f'<li class="final"><a class="boton" href="{destino}">Lista de espera</a></li>'
     return (f'<header class="cabecera"><div class="ancho">{marca}{etiqueta}'
-            f'<nav aria-label="Principal"><ul class="menu escaparate-menu">{items}</ul></nav></div></header>')
+            f'<nav aria-label="Principal"><ul class="menu">{items}</ul></nav></div></header>')
 
 
 def pie(cfg, raiz):
+    inicio = raiz or "./"
     redes = ""
     if cfg.get("mostrar_redes"):
-        redes = "<ul>" + "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(n)}</a></li>' for n, u in cfg["redes"].items()) + "</ul>"
+        redes = '<ul aria-label="Redes">' + "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(n)}</a></li>' for n, u in cfg["redes"].items()) + "</ul>"
     return (f'<footer class="pie"><div class="ancho">'
-            f'<p class="lema">{{{{lema}}}}</p>'
-            f'<p><strong>Tinteru</strong> está en versión de prueba y todavía no se vende. '
-            f'Es un proyecto independiente: no pertenece a Anthropic ni a OpenAI. '
-            f'El contenido lo revisas tú antes de usarlo en clase. No subas datos de tu alumnado.</p>'
-            f'<ul><li><a href="{raiz}docentes.html">Docentes</a></li><li><a href="{raiz}opositores.html">Opositores</a></li>'
+            f'<div class="pie-arriba"><a class="marca" href="{inicio}" aria-label="Tinteru, inicio">{LOGO}<span>Tinteru</span></a>'
+            f'<p class="lema">{{{{lema}}}}</p></div>'
+            f'<div class="pie-cols"><div><p><strong>Qué es Tinteru.</strong> {{{{definicion}}}}</p></div>'
+            f'<nav aria-label="Pie"><ul><li><a href="{raiz}docentes.html">Docentes</a></li><li><a href="{raiz}opositores.html">Opositores</a></li>'
+            f'<li><a href="{inicio}#cuaderno">Cuaderno de pruebas</a></li>'
             f'<li><a href="{raiz}aviso-legal.html">Aviso legal</a></li><li><a href="{raiz}privacidad.html">Privacidad</a></li>'
-            f'<li><a href="{raiz}independencia.html">Aviso de independencia</a></li></ul>{redes}'
-            f'<p>Responsable: {{{{titular.nombre}}}} · {{{{titular.correo}}}} · Esta web no usa cookies ni analítica y no carga nada de otros sitios.</p>'
+            f'<li><a href="{raiz}independencia.html">Aviso de independencia</a></li></ul>{redes}</nav></div>'
+            f'<p class="pie-fin">Proyecto independiente: no pertenece a Anthropic ni a OpenAI. El contenido lo revisas tú antes de usarlo en clase. No subas datos de tu alumnado.<br>'
+            f'Responsable: {{{{titular.nombre}}}} · {{{{titular.correo}}}} · Esta web no usa cookies ni analítica. · Actualizada el {{{{actualizado}}}}.</p>'
             f'</div></footer>')
 
 
 def vestir(cfg, meta, cuerpo, raiz):
     borr = cfg["borrador"]
-    canon = cfg["dominio"].rstrip("/") + "/" + ("" if meta["archivo"] == "index.html" else meta["archivo"])
-    noindex = borr or meta.get("indexar", "si") == "no"
+    dominio = cfg["dominio"].rstrip("/")
+    canon = dominio + "/" + ("" if meta["archivo"] == "index.html" else meta["archivo"])
+    no_index = meta.get("indexar", "si").strip().lower() == "no"
     aviso = '<div class="borrador" role="note">BORRADOR · sin publicar · textos legales pendientes de revisión</div>' if borr else ""
     if meta["plantilla"] == "legal" and not cfg.get("legal_revisado"):
-        cuerpo = '<p class="nota"><strong>Texto pendiente de revisión legal.</strong> Este texto todavía no lo ha revisado un abogado.</p>' + cuerpo
-    clase = ""
+        cuerpo = '<p class="nota"><strong>Texto pendiente de revisión legal.</strong> Todavía no lo ha revisado un abogado.</p>' + cuerpo
     if meta["plantilla"] in ("legal", "corta"):
         cuerpo = f'<div class="ancho {meta["plantilla"]}"><div class="medida">{cuerpo}</div></div>'
+    t, d = html.escape(meta["titulo"]), html.escape(meta["descripcion"])
     cab = [
         '<!DOCTYPE html>', '<html lang="es">', '<head>', '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f'<title>{html.escape(meta["titulo"])}</title>',
-        f'<meta name="description" content="{html.escape(meta["descripcion"])}">',
-        f'<meta name="robots" content="{"noindex, nofollow" if noindex else "index, follow"}">',
-        f'<link rel="canonical" href="{canon}">',
-        f'<meta property="og:title" content="{html.escape(meta["titulo"])}">',
-        f'<meta property="og:description" content="{html.escape(meta["descripcion"])}">',
-        f'<meta property="og:type" content="website">', f'<meta property="og:url" content="{canon}">',
-        f'<meta property="og:locale" content="es_ES">', f'<meta property="og:site_name" content="Tinteru">',
+        f'<title>{t}</title>', f'<meta name="description" content="{d}">',
+        f'<meta name="robots" content="{"noindex, nofollow" if (borr or no_index) else "index, follow"}">',
+        '<meta name="theme-color" content="#1c3fc0">',
+    ]
+    if not no_index:
+        cab += [f'<link rel="canonical" href="{canon}">', f'<meta property="og:url" content="{canon}">']
+    cab += [
+        f'<meta property="og:title" content="{t}">', f'<meta property="og:description" content="{d}">',
+        '<meta property="og:type" content="website">', '<meta property="og:locale" content="es_ES">', '<meta property="og:site_name" content="Tinteru">',
+        f'<meta property="og:image" content="{dominio}/img/compartir.png">', '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="Tinteru: materiales de clase con las cuentas comprobadas por un programa">',
+        '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{t}">',
+        f'<meta name="twitter:description" content="{d}">', f'<meta name="twitter:image" content="{dominio}/img/compartir.png">',
         f'<link rel="icon" href="{raiz}img/favicon.svg" type="image/svg+xml">',
+        f'<link rel="apple-touch-icon" href="{raiz}img/icono-180.png">',
         f'<link rel="preload" href="{raiz}fuentes/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
         f'<link rel="preload" href="{raiz}fuentes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
+        f'<link rel="preload" href="{raiz}fuentes/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>',
         f'<link rel="stylesheet" href="{raiz}css/sitio.css">',
-        '{{CABEZA_EXTRA}}',
-        '</head>', '<body>', '<a class="salto" href="#contenido">Saltar al contenido</a>', aviso,
-        cabecera(cfg, meta, raiz), f'<main id="contenido"{clase}>', cuerpo, '</main>', pie(cfg, raiz),
+        '\x00', '</head>', '<body>', '<a class="salto" href="#contenido">Saltar al contenido</a>', aviso,
+        cabecera(cfg, meta, raiz), '<main id="contenido">', cuerpo, '</main>', pie(cfg, raiz),
         f'<script src="{raiz}js/sitio.js" defer></script>', '</body>', '</html>',
     ]
     return "\n".join(x for x in cab if x)
 
 
-def sustituir(cfg, texto, raiz, problemas, nombre):
+def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
     texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
-    def _si(m):
+
+    def _parcial(m):
+        ruta = src / "parciales" / (m.group(1) + ".html")
+        if not ruta.is_file():
+            raise Fallo(f"{nombre}: no existe el parcial «{m.group(1)}»")
+        return re.sub(r"<!--.*?-->", "", ruta.read_text(encoding="utf-8"), flags=re.S)
+    texto = re.sub(r"\{\{PARCIAL:([a-z0-9_-]+)\}\}", _parcial, texto)
+
+    def _cond(m):
         try:
-            return m.group(2) if dato(cfg, m.group(1)) else ""
+            hay = bool(dato(cfg, m.group(2)))
         except Fallo:
-            return ""
-    texto = re.sub(r"\{\{SI:([a-z_.]+)\}\}(.*?)\{\{FIN\}\}", _si, texto, flags=re.S)
-    texto = re.sub(r"\{\{FORMULARIO:(\w+)\}\}", lambda m: formulario(cfg, m.group(1), raiz), texto)
+            hay = False
+        return m.group(3) if hay == (m.group(1) == "SI") else ""
+    texto = re.sub(r"\{\{(SI|NO):([a-z_.]+)\}\}(.*?)\{\{FIN\}\}", _cond, texto, flags=re.S)
+    texto = re.sub(r"\{\{FORMULARIO:([\w:-]+)\}\}", lambda m: formulario(cfg, m.group(1), raiz), texto)
     texto = texto.replace("{{raiz}}", raiz)
 
     def _dato(m):
         clave = m.group(1)
         v = dato(cfg, clave)
-        if v == "" and clave in PENDIENTES_TITULAR:
-            return f"[[P: {PENDIENTES_TITULAR[clave]}]]"
         if v == "":
-            return f"[[P: {clave}]]"
-        return html.escape(str(v))
+            return f"[[P: {PENDIENTES_TITULAR.get(clave, clave)}]]"
+        return escapar(str(v))
     texto = re.sub(r"\{\{([a-z_]+(?:\.[a-z_]+)*)\}\}", _dato, texto)
 
     pendientes = re.findall(r"\[\[P: (.*?)\]\]", texto)
     if pendientes and not cfg["borrador"]:
         for x in sorted(set(pendientes)):
             problemas.append(f"{nombre}: pendiente sin resolver en modo publicado: «{x}»")
-    texto = re.sub(r"\[\[P: (.*?)\]\]", r'<span class="pendiente">[Pendiente: \1]</span>', texto)
-    return texto
+    return re.sub(r"\[\[P: (.*?)\]\]", r'<span class="pendiente">[Pendiente: \1]</span>', texto)
 
 
-def texto_visible(doc):
-    t = re.sub(r"<(script|style)\b.*?</\1>", " ", doc, flags=re.S)
-    t = re.sub(r"<[^>]+>", " ", t)
-    return re.sub(r"\s+", " ", html.unescape(t))
+# ---------------------------------------------------------------------------------------------
+# Landings por materia
+def hoja_html(m):
+    filas = "".join(f'<span class="nota-{c}">{t}</span>' if c in "vrl" else (t if c == "h" else f'<div class="bloque"><p>{t}</p></div>') for c, t in m["hoja"]["lineas"])
+    return (f'<div class="hoja" role="group" aria-label="{html.escape(m["hoja"]["aria"])}">'
+            f'<header><strong>{m["hoja"]["titulo"]}</strong><span>Versión profesor</span></header>{filas}</div>'
+            '{{PARCIAL:leyenda}}<p class="rotulo">Ilustración con datos inventados.</p>')
+
+
+def pagina_materia(m):
+    li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+    cab = (f'titulo: {m["titulo"]}\ndescripcion: {m["descripcion"]}\nplantilla: landing\nproducto: Docentes\n---\n')
+    cuerpo = f'''
+<section class="portada" aria-labelledby="t-portada"><div class="ancho">
+  <div>
+    <p class="sobre">Para profesorado de {m["nombre"]} · {m["niveles"]}</p>
+    <h1 id="t-portada">{m["h1"]}</h1>
+    <p class="sub">{m["sub"]}</p>
+    <div class="acciones"><a class="boton" href="#lista">Apuntarme a la lista de espera</a><a class="boton claro" href="#comprueba">Ver qué comprueba</a></div>
+    <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Está en versión de prueba y todavía no se vende.</p>
+  </div>
+  <div class="hoja-marco">{hoja_html(m)}</div>
+</div></section>
+<section class="blanca" id="comprueba" aria-labelledby="t-comprueba"><div class="ancho">
+  <div class="intro"><p class="sobre">{m["nombre"]}</p><h2 id="t-comprueba">{m["h2"]}</h2><p>{m["intro"]}</p></div>
+  <div class="tres">
+    <div class="col v"><h3>✓ Lo rehace un programa</h3><ul class="lista v">{li(m["comprueba"])}</ul></div>
+    <div class="col l"><h3>✎ Lo revisas o lo decides tú</h3><ul class="lista l">{li(m["revisas"])}</ul></div>
+    <div class="col x"><h3>✕ Fuera de lo que comprueba</h3><ul class="lista x">{li(m["fuera"])}</ul><p class="rotulo">Si pides algo de esta lista, te lo dice antes de prepararlo.</p></div>
+  </div>
+  <p class="nota"><strong>Dónde estamos.</strong> Lo hemos probado nosotros. Ningún docente de {m["nombre"]} lo ha validado todavía en clase.</p>
+</div></section>
+<section aria-labelledby="t-como"><div class="ancho">
+  <div class="intro"><p class="sobre">Cómo trabaja</p><h2 id="t-como">Un encargo de {m["nombre"]}, de principio a fin</h2></div>
+  <ol class="pasos">
+    <li><h3>Lo pides con tus palabras</h3><p>{m["pides"]}</p></li>
+    <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta. {m["pregunta"]}</p></li>
+    <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>{m["rehace"]}</p></li>
+    <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son editables.</p></li>
+  </ol>
+</div></section>
+{{{{PARCIAL:noes-docentes}}}}
+{{{{PARCIAL:necesitas}}}}
+<section class="lista-espera" id="lista" aria-labelledby="t-lista"><div class="ancho dos">
+  <div><p class="sobre">Lista de espera · {m["nombre"]}</p><h2 id="t-lista">Te avisamos cuando abra la prueba de {m["nombre"]}</h2>{{{{PARCIAL:recibes-docentes}}}}
+  <p><a href="docentes.html">Ver las demás materias</a></p></div>
+  {{{{FORMULARIO:materia:{m["id"]}}}}}
+</div></section>
+'''
+    return cab + cuerpo
+
+
+# ---------------------------------------------------------------------------------------------
+# Controles
+class Lector(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.etiquetas, self.texto, self.pila, self.errores = [], [], [], []
+        self.en_script = self.en_style = False
+        self.scripts = []
+
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        self.etiquetas.append((tag, a))
+        if tag not in VACIAS:
+            self.pila.append(tag)
+        if tag == "script":
+            self.en_script = True
+            self.scripts.append([a, ""])
+        if tag == "style":
+            self.en_style = True
+
+    def handle_startendtag(self, tag, attrs):
+        self.etiquetas.append((tag, {k.lower(): (v or "") for k, v in attrs}))
+
+    def handle_endtag(self, tag):
+        if tag in VACIAS:
+            return
+        if not self.pila or self.pila[-1] != tag:
+            self.errores.append(f"etiqueta mal cerrada: </{tag}> (abierta: {self.pila[-1] if self.pila else 'ninguna'})")
+            if tag in self.pila:
+                while self.pila and self.pila.pop() != tag:
+                    pass
+        else:
+            self.pila.pop()
+        if tag == "script":
+            self.en_script = False
+        if tag == "style":
+            self.en_style = False
+
+    def handle_data(self, data):
+        if self.en_script:
+            self.scripts[-1][1] += data
+        elif self.en_style:
+            self.errores.append("hoja de estilos en línea no prevista")
+        else:
+            self.texto.append(data)
+
+
+EXTERNO = re.compile(r"^\s*(https?:)?//", re.I)
 
 
 def controles(cfg, paginas, salida, src, problemas):
@@ -239,72 +354,122 @@ def controles(cfg, paginas, salida, src, problemas):
     if fp.exists():
         permitidas = [l.strip() for l in fp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
     descripciones, titulos = {}, {}
+    ids_por_pagina = {}
+    lectores = {}
     for nombre, doc in paginas.items():
+        L = Lector()
+        L.feed(doc)
+        L.close()
+        lectores[nombre] = L
+        ids_por_pagina[nombre] = [a["id"] for _, a in L.etiquetas if "id" in a]
+    for nombre, doc in paginas.items():
+        L = lectores[nombre]
+        P = lambda msg: problemas.append(f"{nombre}: {msg}")
+        for e in L.errores:
+            P(e)
+        if L.pila:
+            P(f"etiquetas sin cerrar: {', '.join(L.pila)}")
+        ids = ids_por_pagina[nombre]
+        for i in sorted({x for x in ids if ids.count(x) > 1}):
+            P(f"id duplicado «{i}»")
         # 1. título, descripción y un solo h1
-        m = re.search(r'<meta name="description" content="(.*?)">', doc)
-        d = html.unescape(m.group(1)) if m else ""
+        metas = {a.get("name") or a.get("property"): a.get("content", "") for t, a in L.etiquetas if t == "meta"}
+        d = metas.get("description", "")
         if not 50 <= len(d) <= 165:
-            problemas.append(f"{nombre}: la descripción mide {len(d)} caracteres (debe medir entre 50 y 165)")
+            P(f"la descripción mide {len(d)} caracteres (debe medir entre 50 y 165)")
         if d in descripciones:
-            problemas.append(f"{nombre}: descripción repetida con {descripciones[d]}")
+            P(f"descripción repetida con {descripciones[d]}")
         descripciones[d] = nombre
-        t = re.search(r"<title>(.*?)</title>", doc).group(1)
+        m = re.search(r"<title>(.*?)</title>", doc, flags=re.S | re.I)
+        t = html.unescape(m.group(1)).strip() if m else ""
+        if not t:
+            P("título vacío")
         if t in titulos:
-            problemas.append(f"{nombre}: título repetido con {titulos[t]}")
+            P(f"título repetido con {titulos[t]}")
         titulos[t] = nombre
-        if len(html.unescape(t)) > 65:
-            problemas.append(f"{nombre}: el título mide {len(html.unescape(t))} caracteres (máximo 65)")
-        if len(re.findall(r"<h1\b", doc)) != 1:
-            problemas.append(f"{nombre}: debe haber exactamente un h1")
+        if len(t) > 65:
+            P(f"el título mide {len(t)} caracteres (máximo 65)")
+        if sum(1 for tg, _ in L.etiquetas if tg == "h1") != 1:
+            P("debe haber exactamente un h1")
         # 2. marcadores sin sustituir
         for resto in set(re.findall(r"\{\{.*?\}\}|\[\[.*?\]\]", doc)):
-            problemas.append(f"{nombre}: marcador sin sustituir {resto}")
-        # 3. nada externo salvo enlaces <a> y la acción del formulario
-        for etiqueta, url in re.findall(r"<(script|link|img|iframe|source|video|audio)\b[^>]*?(?:src|href)=\"(https?:)?//", doc):
-            if etiqueta == "link" and re.search(r'<link rel="canonical"', doc):
-                continue
-            problemas.append(f"{nombre}: recurso externo en <{etiqueta}> (la web no carga nada de fuera)")
-        for l in re.findall(r"<link\b[^>]*>", doc):
-            if re.search(r'href="(https?:)?//', l) and 'rel="canonical"' not in l:
-                problemas.append(f"{nombre}: hoja o recurso externo: {l[:80]}")
-        if re.search(r"<script(?![^>]*\bsrc=)[^>]*>(?!\s*</script>)", doc) and 'type="application/ld+json"' not in doc:
-            problemas.append(f"{nombre}: script en línea no previsto")
+            P(f"marcador sin sustituir {resto}")
+        # 3. nada externo salvo enlaces <a>, la acción del formulario y las metaetiquetas de dirección
+        for tg, a in L.etiquetas:
+            for attr, val in a.items():
+                if attr.startswith("on"):
+                    P(f"atributo de script en línea «{attr}» en <{tg}>")
+                if attr == "style" and re.search(r"url\(|@import", val, re.I):
+                    P(f"recurso en un estilo en línea de <{tg}>")
+                if attr in ("src", "srcset", "data", "poster") and EXTERNO.match(val):
+                    P(f"recurso externo en <{tg}> (la web no carga nada de fuera): {val[:60]}")
+            if tg == "link" and EXTERNO.match(a.get("href", "")) and a.get("rel", "").lower() != "canonical":
+                P(f"recurso externo en <link>: {a.get('href', '')[:60]}")
+            if tg in ("object", "embed", "iframe"):
+                P(f"<{tg}> no previsto")
+            if tg == "meta" and a.get("http-equiv", "").lower() == "refresh":
+                P("redirección por meta refresh no prevista")
+            if tg == "form" and a.get("action", "#") != "#" and not a["action"].lower().startswith("https://"):
+                P("la dirección de envío del formulario debe empezar por https://")
+            if tg == "img" and "alt" not in a:
+                P("imagen sin texto alternativo")
+            if tg == "input" and a.get("type", "").lower() in ("checkbox", "radio") and "checked" in a:
+                P("hay una casilla marcada de antemano")
+        for a, contenido in L.scripts:
+            if a.get("type", "").lower() == "application/ld+json":
+                try:
+                    json.loads(contenido)
+                except ValueError as ex:
+                    P(f"datos estructurados (JSON-LD) no válidos: {ex}")
+            elif "src" not in a or contenido.strip():
+                P("script en línea no previsto")
         # 4. enlaces internos y anclas
-        for href in re.findall(r'(?:href|src)="([^"]+)"', doc):
-            if re.match(r"(https?:|mailto:|#$)", href):
-                continue
-            ruta, _, ancla = href.partition("#")
-            if href.startswith("#"):
-                destino = doc
-            else:
-                ruta_rel = ruta.lstrip("/") if nombre == "404.html" else ruta
-                fichero = salida / ruta_rel
-                if not fichero.is_file():
-                    problemas.append(f"{nombre}: enlace roto → {href}")
+        for tg, a in L.etiquetas:
+            for attr in ("href", "src"):
+                href = a.get(attr)
+                if href is None or tg == "meta" or re.match(r"(https?:|mailto:|tel:)", href, re.I) or EXTERNO.match(href):
                     continue
-                destino = paginas.get(ruta_rel, "")
-            if ancla and destino and not re.search(rf'id="{re.escape(ancla)}"', destino):
-                problemas.append(f"{nombre}: ancla inexistente → {href}")
-        # 5. imágenes con texto alternativo
-        for img in re.findall(r"<img\b[^>]*>", doc):
-            if "alt=" not in img:
-                problemas.append(f"{nombre}: imagen sin texto alternativo")
-        # 6. palabras que la marca no usa
-        vis = texto_visible(doc)
+                ruta, _, ancla = href.partition("#")
+                ruta = ruta.split("?", 1)[0]
+                if ruta in ("", "./", "/"):
+                    destino_nombre = nombre if ruta == "" else "index.html"
+                else:
+                    rel = ruta.lstrip("/") if nombre == "404.html" else ruta
+                    if not (salida / rel).is_file():
+                        P(f"enlace roto → {href}")
+                        continue
+                    destino_nombre = rel
+                if ancla and destino_nombre in ids_por_pagina and ancla not in ids_por_pagina[destino_nombre]:
+                    P(f"ancla inexistente → {href}")
+        # 5. palabras que la marca no usa: texto visible, textos alternativos, metaetiquetas y datos estructurados
+        trozos = [" ".join(L.texto), t]
+        for tg, a in L.etiquetas:
+            trozos += [a[k] for k in ("alt", "title", "aria-label", "placeholder") if k in a]
+            if tg == "meta" and (a.get("name") or a.get("property") or "") not in ("viewport", "robots", "theme-color"):
+                trozos.append(a.get("content", ""))
+        trozos += [c for a, c in L.scripts]
+        vis = re.sub(r"\s+", " ", " · ".join(trozos))
         for frase in permitidas:
             vis = vis.replace(frase, " ")
+        vistos = set()
         for patron in PROHIBIDAS:
             for m in re.finditer(patron, vis, flags=re.I):
                 ini = max(0, m.start() - 40)
-                problemas.append(f"{nombre}: expresión no permitida «{m.group(0)}» en «…{vis[ini:m.end() + 30].strip()}…» "
-                                 f"(si es una frase de límite, añádela a src/frases_permitidas.txt)")
-        # 7. «versión de prueba» visible en todas las páginas
-        if "ersión de prueba" not in vis:
-            problemas.append(f"{nombre}: falta «versión de prueba» visible")
-        # 8. casillas de consentimiento sin marcar
-        if re.search(r'<input type="checkbox"[^>]*\bchecked', doc):
-            problemas.append(f"{nombre}: hay una casilla marcada de antemano")
-    # 9. modo publicado: nada a medias
+                clave = (m.group(0).lower(), vis[ini:m.end() + 30])
+                if clave in vistos:
+                    continue
+                vistos.add(clave)
+                P(f"expresión no permitida «{m.group(0)}» en «…{vis[ini:m.end() + 30].strip()}…» "
+                  f"(si es una frase de límite, añádela a src/frases_permitidas.txt)")
+        # 6. «versión de prueba» visible en todas las páginas
+        if "ersión de prueba" not in " ".join(L.texto):
+            P("falta «versión de prueba» visible")
+    # 7. hojas de estilo y scripts propios: nada de fuera
+    for f in list(salida.rglob("*.css")) + list(salida.rglob("*.js")):
+        s = f.read_text(encoding="utf-8")
+        if re.search(r"@import|url\(\s*[\"']?\s*(https?:)?//|https?://|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage", s, re.I):
+            problemas.append(f"{f.name}: carga algo de fuera o guarda datos en el navegador")
+    # 8. modo publicado: nada a medias
     if not cfg["borrador"]:
         if not cfg["formulario"]["action"]:
             problemas.append("configuración: modo publicado sin dirección de envío del formulario")
@@ -313,7 +478,10 @@ def controles(cfg, paginas, salida, src, problemas):
         for k in ("nombre", "nif", "domicilio", "correo"):
             if not cfg["titular"][k]:
                 problemas.append(f"configuración: modo publicado sin titular.{k} (LSSI art. 10.1)")
-    # 10. ningún secreto en la configuración
+    if not re.fullmatch(r"https://[a-z0-9.-]+", cfg["dominio"].rstrip("/")):
+        problemas.append("configuración: «dominio» debe ser https://dominio, sin ruta")
+
+    # 9. ningún secreto en la configuración
     def _valores(x):
         if isinstance(x, dict):
             for k, v in x.items():
@@ -327,33 +495,42 @@ def controles(cfg, paginas, salida, src, problemas):
 
 
 def construir(src, config, out):
-    cfg = leer_config(config)
+    cfg = json.loads(Path(config).read_text(encoding="utf-8"))
     problemas = []
     tmp = Path(tempfile.mkdtemp(prefix="tinteru_web_"))
     try:
         shutil.copytree(src / "estatico", tmp, dirs_exist_ok=True)
+        fuentes = {r.name: r.read_text(encoding="utf-8") for r in sorted((src / "paginas").glob("*.html"))}
+        fm = src / "materias.json"
+        if fm.is_file():
+            for m in json.loads(fm.read_text(encoding="utf-8")):
+                fuentes[m["archivo"]] = pagina_materia(m)
         paginas = {}
-        for ruta in sorted((src / "paginas").glob("*.html")):
-            meta, cuerpo = leer_pagina(ruta)
-            raiz = cfg.get("ruta_base", "/") if ruta.name == "404.html" else ""
-            doc = vestir(cfg, meta, cuerpo, raiz)
+        for nombre, texto in fuentes.items():
+            meta, cuerpo = leer_pagina(nombre, texto)
+            raiz = cfg.get("ruta_base", "/") if nombre == "404.html" else ""
+            doc = sustituir(cfg, vestir(cfg, meta, cuerpo, raiz), raiz, problemas, nombre, src)
             extra = ""
-            ld = src / "datos_estructurados" / (ruta.stem + ".json")
+            ld = src / "datos_estructurados" / (Path(nombre).stem + ".json")
             if ld.exists():
-                datos = json.loads(sustituir(cfg, ld.read_text(encoding="utf-8"), raiz, [], ruta.name).replace('<span class="pendiente">', "").replace("</span>", ""))
-                extra = '<script type="application/ld+json">' + json.dumps(datos, ensure_ascii=False) + "</script>"
-            doc = doc.replace("{{CABEZA_EXTRA}}", "{{CABEZA_EXTRA_OK}}")
-            doc = sustituir(cfg, doc.replace("{{CABEZA_EXTRA_OK}}", "\x00"), raiz, problemas, ruta.name).replace("\x00", extra)
-            paginas[ruta.name] = doc
-            (tmp / ruta.name).write_text(doc, encoding="utf-8")
+                crudo = sustituir(cfg, ld.read_text(encoding="utf-8"), raiz, [], nombre, src, escapar=lambda s: json.dumps(s, ensure_ascii=False)[1:-1])
+                crudo = re.sub(r'<span class="pendiente">\[Pendiente: (.*?)\]</span>', r"\1", crudo)
+                try:
+                    datos = json.loads(crudo)
+                    extra = '<script type="application/ld+json">' + json.dumps(datos, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+                except ValueError as ex:
+                    problemas.append(f"{nombre}: datos estructurados no válidos en {ld.name}: {ex}")
+            paginas[nombre] = doc.replace("\x00", extra)
+            (tmp / nombre).write_text(paginas[nombre], encoding="utf-8")
         dominio = cfg["dominio"].rstrip("/")
         if cfg["borrador"]:
             (tmp / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         else:
-            (tmp / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /gracias.html\nSitemap: {dominio}/sitemap.xml\n", encoding="utf-8")
-            (tmp / "CNAME").write_text(dominio.split("//", 1)[1] + "\n", encoding="utf-8")
-        urls = [n for n, d in paginas.items() if 'content="index, follow"' in d or (cfg["borrador"] and n not in ("404.html", "gracias.html"))]
-        mapa = "".join(f"<url><loc>{dominio}/{'' if n == 'index.html' else n}</loc></url>" for n in urls)
+            (tmp / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {dominio}/sitemap.xml\n", encoding="utf-8")
+            (tmp / "CNAME").write_text(dominio.split("//", 1)[1].split("/")[0] + "\n", encoding="utf-8")
+        fecha = "-".join(reversed(cfg["actualizado"].split("/")))
+        urls = [n for n, d in paginas.items() if 'rel="canonical"' in d]
+        mapa = "".join(f"<url><loc>{dominio}/{'' if n == 'index.html' else n}</loc><lastmod>{fecha}</lastmod></url>" for n in urls)
         (tmp / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{mapa}</urlset>\n', encoding="utf-8")
         (tmp / ".nojekyll").write_text("", encoding="utf-8")
         controles(cfg, paginas, tmp, src, problemas)

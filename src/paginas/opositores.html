@@ -1,20 +1,21 @@
-titulo: Tinteru Opos · Todavía no existe y antes te preguntamos
-descripcion: Tinteru Opos es una idea en estudio para quien prepara oposiciones docentes. Sin promesas de plaza. Mira qué estudiamos y apúntate. Versión de prueba.
+titulo: Tinteru Opos · Supuestos prácticos de oposiciones docentes
+descripcion: Tinteru Opos es una idea en estudio sobre supuestos prácticos para oposiciones de Secundaria y FP. Aún no hay producto ni fecha: mira qué estudiamos.
 plantilla: escaparate
 lista: si
+etiqueta: En estudio
 ---
 <section class="portada" aria-labelledby="t-portada">
   <div class="ancho">
     <div>
       <p class="sobre">Tinteru Opos · todavía no existe</p>
       <!-- evidencia: docs/ESTADO.md § 5 (solo papel hasta tener respuestas; hipótesis); brand-profile «Opos: ninguna oferta hasta que exista el producto» -->
-      <h1 id="t-portada">Antes de construir nada para tus oposiciones, <span class="resalte">queremos preguntarte</span>.</h1>
+      <h1 id="t-portada">Antes de construir un producto para tus oposiciones, <span class="resalte">queremos preguntarte</span>.</h1>
       <p class="sub">Tinteru Opos es, hoy, una idea en estudio para quien prepara oposiciones docentes en cualquier comunidad. No hay producto, no hay fecha y no hay precio.</p>
-      <p class="hoy">Lo que sí hay es un cuestionario para opositores y esta lista, para contarte qué sale de él.</p>
       <div class="acciones">
-        {{SI:encuestas.opositores}}<a class="boton" href="{{encuestas.opositores}}" rel="noopener">Responder el cuestionario</a>{{FIN}}
-        <a class="boton claro" href="#lista">Apuntarme a la lista</a>
+        {{SI:encuestas.opositores}}<a class="boton" href="{{encuestas.opositores}}" rel="noopener">Responder el cuestionario</a>
+        <a class="boton claro" href="#lista">Apuntarme a la lista</a>{{FIN}}{{NO:encuestas.opositores}}<a class="boton" href="#lista">Apuntarme a la lista</a>{{FIN}}
       </div>
+      {{SI:encuestas.opositores}}<p class="hoy">Lo que sí hay es un cuestionario para opositores y esta lista, para contarte qué sale de él.</p>{{FIN}}{{NO:encuestas.opositores}}<p class="hoy">Lo que sí hay es esta lista, para contarte qué decidimos.</p>{{FIN}}
     </div>
     <div class="hoja-marco">
       <div class="hoja" role="group" aria-label="Ilustración: una hoja de notas con las tres ideas que estamos estudiando">
@@ -27,6 +28,7 @@ lista: si
         <span class="nota-l">✎ Hipótesis. Sin probar.</span>
         <span class="nota-r">✕ Prometer plaza: no.</span>
       </div>
+      {{PARCIAL:leyenda}}
       <p class="rotulo">Son ideas, no compromisos. Puede que ninguna salga adelante.</p>
     </div>
   </div>
@@ -36,7 +38,7 @@ lista: si
   <div class="ancho">
     <div class="intro">
       <p class="sobre">En qué punto está</p>
-      <h2 id="t-estudio">Lo que estamos estudiando y lo que todavía no sabemos</h2>
+      <h2 id="t-estudio">Supuestos prácticos de oposiciones de Secundaria y FP: qué estudiamos y qué no sabemos</h2>
     </div>
     <div class="dos">
       <div>
@@ -45,7 +47,7 @@ lista: si
         <ul class="lista l">
           <li>Si un entrenador del supuesto práctico, con las cuentas de la solución rehechas por un programa, te serviría de verdad.</li>
           <li>Si un plan de estudio hecho a tu medida te ayudaría o ya lo tienes resuelto.</li>
-          <li>Si te vendría bien que alguien leyera tu convocatoria y te avisara de lo que cambia.</li>
+          <li>Si te vendría bien que un programa leyera tu convocatoria y te avisara de lo que cambia.</li>
         </ul>
       </div>
       <div>
@@ -71,7 +73,7 @@ lista: si
       <li><strong>Prometerte la plaza.</strong><span>La plaza depende de ti, del tribunal y de las plazas que salgan. Una herramienta no la puede prometer.</span></li>
       <li><strong>Cifras de opositores con plaza.</strong><span>No hay producto, así que no hay resultados. Si algún día los hay, irán con su fecha y su método.</span></li>
       <li><strong>Temarios o supuestos de academias y editoriales.</strong><span>No usamos material de terceros sin permiso.</span></li>
-      <li><strong>Pedirte el teléfono.</strong><span>Solo tu correo, y solo si quieres que te escribamos.</span></li>
+      <li><strong>Pedirte el teléfono.</strong><span>Solo tu correo y, si quieres, tu especialidad. Y solo si quieres que te escribamos.</span></li>
     </ul>
   </div>
 </section>
@@ -80,17 +82,17 @@ lista: si
   <div class="ancho dos">
     <div>
       <p class="sobre">Por qué con un programa</p>
-      <h2 id="t-programa">En un supuesto práctico, una cifra mal te cuesta el ejercicio</h2>
+      <h2 id="t-programa">En un supuesto práctico con cálculo, un número mal se arrastra hasta el final</h2>
       <!-- evidencia: brand-profile «Positioning»; F08, F13 (Tinteru Docentes); para Opos es intención, no producto -->
       <p>La IA redacta bien y a veces se equivoca con los números. En Tinteru Docentes ya trabajamos así: la IA escribe y un programa rehace las cuentas. Si construimos algo para opositores, las soluciones de los supuestos con cálculo irán comprobadas de la misma manera.</p>
-      <p><a href="docentes.html">Ver cómo lo hace Tinteru Docentes →</a></p>
+      <p><a class="boton claro" href="docentes.html">Ver cómo lo hace Tinteru Docentes</a></p>
     </div>
     <div>
       <p class="sobre">Cómo ayudar</p>
       <h2>Cuéntanos cómo preparas la oposición</h2>
       {{SI:encuestas.opositores}}<p>El cuestionario no pide tu nombre. Con las respuestas decidimos si Tinteru Opos se construye y por dónde empieza.</p>
       <p><a class="boton" href="{{encuestas.opositores}}" rel="noopener">Responder el cuestionario</a></p>{{FIN}}
-      <p>Si te apuntas a la lista, te escribiremos para contarte qué hemos aprendido y qué decidimos.</p>
+      <p>Si te apuntas a la lista, te escribiremos para contarte qué hemos aprendido y qué decidimos. Tinteru Docentes, el producto hermano, está en versión de prueba.</p>
     </div>
   </div>
 </section>
@@ -102,7 +104,7 @@ lista: si
       <h2 id="t-lista">Te contamos qué sale de todo esto</h2>
       <h3>Qué recibes</h3>
       <ul class="lista v">
-        <li>Un resumen de lo que nos digan los opositores en el cuestionario.</li>
+        <li>Un resumen de lo que nos digan los opositores.</li>
         <li>La decisión: si se construye, qué y para qué especialidades.</li>
       </ul>
       <h3>Qué no recibes</h3>

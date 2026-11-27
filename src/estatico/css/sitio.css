@@ -3,7 +3,7 @@
    Verde = lo que ha rehecho un programa. Rojo = lo que el programa ha parado. Lápiz = lo que revisas tú.
    Tipos alojados aquí mismo (licencia OFL): Fraunces (títulos), Atkinson Hyperlegible (texto), Caveat (anotaciones). */
 @font-face{font-family:"Fraunces";src:url("../fuentes/fraunces-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Fraunces";src:url("../fuentes/fraunces-latin-wght-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../fuentes/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../fuentes/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url("../fuentes/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
@@ -207,8 +207,8 @@ form.alta .micro{font-size:.85rem;color:var(--lapiz);margin:.6rem 0 0}
   .cabecera nav{margin-left:0;width:100%}
   .menu{gap:0 1.1rem;font-size:.9rem}
   .menu a{padding:.35rem 0}
-  .escaparate-menu .boton{display:none}
-  .cabecera .solo{margin-left:auto;width:auto}
+  
+  
   .hoja{padding:1.1rem .9rem 1rem 1.9rem;font-size:.86rem;transform:none}
   .hoja::before{left:1.3rem}
   .nota-v,.nota-r,.nota-l{font-size:1.2rem}
@@ -216,3 +216,69 @@ form.alta .micro{font-size:.85rem;color:var(--lapiz);margin:.6rem 0 0}
   .portada{padding:2.2rem 0 2.6rem}
   .cifras dd{font-size:1.9rem}
 }
+
+/* ---- Ajustes tras la revisión de diseño y accesibilidad (28/11/2026) ---- */
+h1{font-size:clamp(2rem,3.9vw,2.8rem)}
+.portada{padding-top:2.4rem}
+@media(min-width:62rem){.portada .ancho{grid-template-columns:1.08fr 1fr}}
+.portada .hoy{margin-top:1.3rem}
+.intro p:not(.sobre){font-size:1.08rem}
+.intro p.sobre{font-size:.78rem}
+.legal,.corta{padding:2.6rem 1.25rem 3.5rem}
+.corta h2{font-size:1.3rem;margin-top:1.6em}
+.pie :focus-visible,section.noche :focus-visible,.salida:focus-visible{outline-color:var(--resalte)}
+.noes{grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+.pasos{grid-template-columns:repeat(auto-fit,minmax(min(14.5rem,100%),1fr))}
+.pasos.sin-num li::before{content:none}
+.hoja,.asiento,.cuenta,.cifras dd,.cuaderno,.salida{font-feature-settings:"zero" 0}
+.asiento td,.hoja .bloque,.tachado{font-family:var(--titulos);font-variant-numeric:lining-nums tabular-nums;font-size:1.02em}
+.hoja header span,.asiento th{font-size:.8rem}
+.leyenda{gap:.2rem 1.3rem;font-size:.9rem;font-weight:700}
+.leyenda li::before{content:none}
+.leyenda .v{color:var(--verde)} .leyenda .r{color:var(--rojo)} .leyenda .l{color:var(--lapiz)}
+del.tachado{color:inherit}
+.cifras div{flex-direction:column-reverse}
+.cuaderno .cuando{font-family:var(--mono);font-size:.82rem;color:var(--lapiz);display:block}
+.dos.ancha-der{align-items:start}
+@media(min-width:56rem){.dos.ancha-der{grid-template-columns:.8fr 1.2fr}.fija{position:sticky;top:1.5rem}.lista-espera .dos>div:first-child{position:sticky;top:1.5rem}}
+.dos.ancha-der .cifras{gap:1.1rem 1.6rem;display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}
+.dos.ancha-der .intro{margin-bottom:1.4rem}
+.tres{display:grid;gap:1.6rem 2.2rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.tres .col{border-top:3px solid var(--c);padding-top:1rem}
+.tres .col.v{--c:var(--verde)} .tres .col.l{--c:var(--lapiz)} .tres .col.x{--c:var(--rojo)}
+.tres .col h3{color:var(--c);font-family:var(--texto);font-size:.95rem;font-weight:700;letter-spacing:.02em}
+ul.lista.v li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+ul.lista.l li::before{content:"✎";position:absolute;left:0;color:var(--lapiz)}
+ul.lista.x li::before{content:"✕";position:absolute;left:0;color:var(--rojo);font-weight:700}
+.fichas.tres-col{margin-top:1.2rem}
+@media(min-width:52rem){.fichas.tres-col{grid-template-columns:1fr 1fr 1fr}}
+.ficha .mas{font-weight:700;text-decoration:none;padding:.5rem 0;display:inline-block}
+.ficha .mas:hover{text-decoration:underline}
+.cuenta{margin-top:auto}
+.marca{min-height:44px}
+.menu .largo{display:inline}
+.pie{padding:2.8rem 0 2.2rem}
+.pie .marca{color:#fff}
+.pie-arriba{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1.3rem;margin-bottom:1.5rem}
+.pie .lema{margin:0;font-style:normal;font-weight:500}
+.pie-cols{display:grid;gap:1.2rem 3rem}
+@media(min-width:52rem){.pie-cols{grid-template-columns:1.3fr 1fr}}
+.pie nav ul{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem}
+.pie ul a{padding:.65rem 0}
+.pie-fin{border-top:1px solid rgba(255,255,255,.2);padding-top:1.2rem;margin:1.5rem 0 0;font-size:.82rem;color:#b9c0da}
+@media(prefers-reduced-motion:no-preference){
+  .boton,.puerta,a,.ficha{transition:background-color .15s,border-color .15s,color .15s,box-shadow .2s,transform .2s}
+  .puerta:hover{transform:translateY(-2px)}
+}
+.puerta:hover .ir{text-decoration:underline}
+@media(max-width:44rem){
+  .cabecera .ancho{gap:.2rem .8rem;padding-top:.55rem;padding-bottom:.55rem}
+  .menu{flex-wrap:nowrap;font-size:.9rem;gap:0 1.1rem}
+  .menu a{padding:.7rem 0}
+  .menu .largo{display:none}
+  .menu .final{display:none}
+  .solo .menu .final,.cabecera .solo li{display:block}
+  .cabecera .etiqueta{margin-left:auto}
+  .cabecera .solo{display:none}
+}
+@media(max-width:22rem){.asiento{font-size:.8rem}.asiento td{padding:.3rem .2rem}.hoja{padding-left:1.5rem}.hoja::before{left:1rem}}
