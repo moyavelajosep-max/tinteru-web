@@ -112,7 +112,7 @@ caso("casilla marcada con el atributo delante", "casilla marcada", anadir("index
 caso("alusión a hoja de estilos externa en el CSS", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "css" / "sitio.css").write_text((src / "estatico" / "css" / "sitio.css").read_text(encoding="utf-8") + '@import url("https://example.com/x.css");', encoding="utf-8"))
 caso("el script guarda algo en el navegador", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "js" / "sitio.js").write_text("localStorage.setItem('a','b')", encoding="utf-8"))
 
-caso("promesa en materias.json", "expresión no permitida", cambiar_src=lambda src: (src / "materias.json").write_text((src / "materias.json").read_text(encoding="utf-8").replace("Pides un boletín de compras", "En la mitad de tiempo pides un boletín de compras"), encoding="utf-8"))
+caso("promesa en materias.json", "expresión no permitida", cambiar_src=lambda src: (src / "materias.json").write_text((src / "materias.json").read_text(encoding="utf-8").replace("Sale en Word, con tu formato", "En la mitad de tiempo sale en Word, con tu formato"), encoding="utf-8"))
 caso("palabra partida por una etiqueta", "expresión no permitida", anadir("index.html", "<p>Aho<b>rra</b> tiempo.</p>"))
 caso("palabra con guion blando", "expresión no permitida", anadir("index.html", "<p>Resultado garan&shy;tizado.</p>"))
 caso("precio", "expresión no permitida", anadir("docentes.html", "<p>Desde 9,90 € al mes.</p>"))

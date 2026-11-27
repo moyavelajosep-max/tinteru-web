@@ -8,13 +8,14 @@ producto: Docentes
     <div>
       <p class="sobre">Tinteru Docentes · para profesores de Secundaria y FP</p>
       <!-- evidencia: F01, F02, F09, F11; PRODUCTO_SEGMENTOS § 1 («tu plantilla», 103/0 con plantillas ficticias) -->
-      <h1 id="t-portada">Tu boletín de siempre, con las cuentas <span class="resalte">rehechas por un programa</span>.</h1>
+      <h1 id="t-portada">Tu boletín de siempre, redactado con IA y con las cuentas <span class="resalte">rehechas por un programa</span>.</h1>
       <p class="sub">Pides un boletín, un examen, unos apuntes o una presentación. Tinteru los prepara con tu plantilla y tu estilo, en Word y PowerPoint que puedes seguir editando. Antes de dártelos, un programa rehace los cálculos.</p>
       <div class="acciones">
-        <a class="boton" href="#lista">Apuntarme a la lista de espera</a>
+        <a class="boton" href="#lista">Avísame cuando abra la prueba</a>
         <a class="boton claro" href="#materias">Ver mi materia</a>
       </div>
-      <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Está en versión de prueba y todavía no se vende.</p>
+      <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Versión de prueba: te avisamos cuando abra la de tu materia.</p>
+      {{PRUEBA_LINEA}}
     </div>
     <div class="hoja-marco">
       <!-- evidencia: F09 (dos Word del mismo original); F10 (busca soluciones en comentarios, propiedades, texto oculto, cabeceras y pies); F17 -->
@@ -110,12 +111,12 @@ producto: Docentes
       </article>
       <!-- evidencia: F28 (asistente general: operaciones escritas y sumas de puntos); PRODUCTO_SEGMENTOS § 1 («El contenido lo revisas tú») -->
       <article class="ficha prep">
-        <span class="estado">Cualquier otra materia</span>
-        <h3>Sin cálculo comprobado</h3>
+        <span class="estado">Sin cálculo comprobado</span>
+        <h3>Otras materias</h3>
         <p>Prepara los dos Word, alumnado y profesor, y busca soluciones escondidas en la copia del alumnado. Aquí un programa solo rehace las operaciones escritas y la suma de los puntos. El contenido lo revisas tú.</p>
       </article>
     </div>
-    <p class="nota"><strong>Dónde estamos.</strong> Todo esto lo hemos probado nosotros. Ningún docente de estas materias lo ha validado todavía en clase.</p>
+    <p class="medio"><span>Todo esto lo hemos probado nosotros. Todavía no lo ha usado en clase ningún docente de estas materias: es lo que toca ahora, y por eso la prueba se abre por materia.</span> <a class="boton" href="#lista">Avísame cuando abra la prueba</a></p>
   </div>
 </section>
 
@@ -127,7 +128,7 @@ producto: Docentes
       <!-- evidencia: landing_ayf.html (salida literal de revisar.py, revision-docente v0.1.10-alfa, 25/11/2026; reproducible con docs/lanzamiento/ejemplo_landing_ayf.py) -->
       <p>Tinteru tiene también una herramienta aparte que solo revisa un Word o un PDF que ya tienes. Le pasamos un boletín con dos fallos puestos a propósito: un IVA mal escrito y el archivo guardado con el título «Solucionario». Estas son dos líneas de su informe, tal cual salieron.</p>
       <p>Cada aviso lo confirmas tú en tu documento. El informe dice también lo que no ha podido leer.</p>
-      <p class="rotulo">Salida de la herramienta de revisión (que lleva su propia numeración: versión 0.1.10-alfa) sobre un boletín inventado. Prueba nuestra del 25/11/2026.</p>
+      <p class="rotulo">Salida de la herramienta de revisión (versión 0.1.10-alfa) sobre un boletín inventado. Prueba nuestra del 25/11/2026.</p>
     </div>
     <pre class="salida" role="group" aria-label="Fragmento del informe de la revisión"><b>ERRORES</b> (comprobados por cálculo; confírmalos en el documento)
   - Apartado 1: Está escrito «21&nbsp;% s/ 1.000,00 = 201,00», pero 21&nbsp;% de 1.000,00 da 210.
@@ -155,7 +156,7 @@ producto: Docentes
 
 {{PARCIAL:noes-docentes}}
 
-{{PARCIAL:necesitas}}
+{{PARCIAL:preguntas-docentes}}
 
 <section class="lista-espera" id="lista" aria-labelledby="t-lista">
   <div class="ancho dos">

@@ -1,260 +1,261 @@
 [
- {
-  "id": "ayf",
-  "archivo": "administracion-finanzas.html",
-  "nombre": "Administración y Finanzas",
-  "niveles": "FP",
-  "titulo": "Boletines de contabilidad con IA para FP · Tinteru Docentes",
-  "descripcion": "Boletines y exámenes de contabilidad para Administración y Finanzas: un programa rehace sumas, IVA y préstamos. Tú decides el criterio. Versión de prueba.",
-  "h1": "Boletines de contabilidad con el cuadre y el IVA <span class=\"resalte\">rehechos por un programa</span>.",
-  "sub": "Pides un boletín de compras y ventas, un examen o unos apuntes. Tinteru los prepara en Word, con tu formato de asientos, y antes de dártelos un programa rehace cada cálculo.",
-  "h2": "Qué comprueba en contabilidad y qué sigue siendo cosa tuya",
-  "intro": "El programa comprueba la aritmética y la coherencia. El criterio contable y fiscal es tuyo: un asiento equivocado, pero cuadrado, pasa.",
-  "comprueba": [
-   "Que cada asiento cuadre, y el conjunto",
-   "IVA igual a base por tipo",
-   "Intereses y cuadro del préstamo francés",
-   "Que la operación escrita dé el importe",
-   "Que las fechas existan"
-  ],
-  "revisas": [
-   "Si el asiento es el adecuado",
-   "El criterio contable y fiscal",
-   "Que los importes coincidan con el enunciado",
-   "Los saldos que pasan de un asiento a otro"
-  ],
-  "fuera": [
-   "Recargo de equivalencia",
-   "Préstamos con carencia",
-   "Préstamos que no sean de sistema francés (alemán, americano…)"
-  ],
-  "pides": "«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario, en mi plantilla.»",
-  "pregunta": "Por ejemplo, si las fechas van como «20X0» o con el año real.",
-  "rehace": "El cuadre de cada asiento, el IVA y los intereses. Si un cálculo no sale, el archivo no se genera hasta corregirlo.",
-  "hoja": {
-   "titulo": "Boletín 4 · Ventas con IVA",
-   "aria": "Ilustración: un ejercicio de contabilidad con las comprobaciones anotadas",
-   "lineas": [
-    [
-     "p",
-     "<strong>2.</strong> Distribuciones Arnela, S. L. vende mercaderías por 2.000,00 € más el 21 % de IVA. Cobra por banco."
+  {
+    "id": "ayf",
+    "archivo": "administracion-finanzas.html",
+    "nombre": "Administración y Finanzas",
+    "niveles": "FP",
+    "titulo": "Boletines de contabilidad con IA para FP · Tinteru Docentes",
+    "descripcion": "Boletines y exámenes de contabilidad para Administración y Finanzas: un programa rehace sumas, IVA y préstamos. Tú decides el criterio. Versión de prueba.",
+    "h1": "Boletines de contabilidad con IA. El cuadre y el IVA <span class=\"resalte\">los rehace un programa</span>.",
+    "sub": "Sale en Word, con tu formato de asientos. Si un asiento no cuadra o el IVA no sale, el archivo no se genera.",
+    "h2": "Qué comprueba en contabilidad y qué sigue siendo cosa tuya",
+    "intro": "Un programa rehace las cuentas de cada asiento. Qué asiento corresponde a cada operación lo decides tú: si está mal planteado pero cuadra, el programa no lo detecta.",
+    "comprueba": [
+      "Que cada asiento cuadre, y el conjunto",
+      "IVA igual a base por tipo",
+      "Intereses y cuadro del préstamo francés",
+      "Que la operación escrita dé el importe",
+      "Que las fechas existan"
     ],
-    [
-     "h",
-     "<table class=\"asiento\"><caption class=\"salto\">Asiento de la venta</caption><thead><tr><th scope=\"col\" class=\"n\">Debe</th><th scope=\"col\">Cuenta</th><th scope=\"col\" class=\"n\">Haber</th></tr></thead><tbody><tr><td class=\"n\">2.420,00</td><td>(572) Bancos</td><td class=\"n\"></td></tr><tr><td class=\"n\"></td><td>a (700) Ventas de mercaderías</td><td class=\"n\">2.000,00</td></tr><tr><td class=\"n\"></td><td>a (477) H. P., IVA repercutido</td><td class=\"n\">420,00</td></tr></tbody></table>"
+    "revisas": [
+      "Si el asiento es el adecuado",
+      "El criterio contable y fiscal",
+      "Que los importes coincidan con el enunciado",
+      "Los saldos que pasan de un asiento a otro"
     ],
-    [
-     "v",
-     "✓ IVA: 21 % de 2.000,00 = 420,00"
+    "fuera": [
+      "Recargo de equivalencia",
+      "Préstamos con carencia",
+      "Préstamos que no sean de sistema francés (alemán, americano…)"
     ],
-    [
-     "v",
-     "✓ Cuadra: 2.420,00 = 2.420,00"
-    ],
-    [
-     "r",
-     "✕ Si el IVA no sale, el archivo no se genera."
-    ],
-    [
-     "l",
-     "✎ Si el asiento es el adecuado lo decides tú."
-    ]
-   ]
-  }
- },
- {
-  "id": "economia",
-  "archivo": "economia.html",
-  "nombre": "Economía de la Empresa",
-  "niveles": "Bachillerato y FP",
-  "titulo": "Problemas de Economía de la Empresa con IA · Tinteru Docentes",
-  "descripcion": "Problemas de umbral de rentabilidad, VAN, TIR y ratios para Economía de la Empresa, con la solución rehecha por un programa. Versión de prueba.",
-  "h1": "Problemas de VAN, umbral y ratios con la solución <span class=\"resalte\">rehecha por un programa</span>.",
-  "sub": "Para Empresa y Diseño de Modelos de Negocio, la antigua Economía de la Empresa. Tinteru escribe enunciados nuevos con empresas inventadas y un programa rehace cada resultado.",
-  "h2": "Qué comprueba en Economía de la Empresa y qué decides tú",
-  "intro": "Está hecho para escribir enunciados nuevos, con empresas inventadas. No copia ejercicios de editoriales, de academias ni de exámenes de acceso a la universidad.",
-  "comprueba": [
-   "Productividad y umbral de rentabilidad",
-   "VAN, TIR y plazo de recuperación",
-   "Período medio de maduración",
-   "Ratios y fondo de maniobra",
-   "Amortización lineal",
-   "Existencias por PMP y FIFO"
-  ],
-  "revisas": [
-   "La convención de cada fórmula: si hay dos habituales (360 o 365 días), te pregunta cuál usas",
-   "La teoría, la redacción y cómo clasificas cada partida",
-   "Los criterios de corrección"
-  ],
-  "fuera": [
-   "Leasing",
-   "LIFO",
-   "Amortización degresiva",
-   "TIR con varias soluciones"
-  ],
-  "pides": "«Cuatro problemas de umbral de rentabilidad y VAN para 2.º de Bachillerato, con el desarrollo paso a paso.»",
-  "pregunta": "Por ejemplo, si trabajas con años de 360 o de 365 días.",
-  "rehace": "El resultado de cada problema y los pasos del desarrollo. Si algo no lo puede comprobar, te lo dice.",
-  "hoja": {
-   "titulo": "Boletín 2 · Umbral de rentabilidad",
-   "aria": "Ilustración: un problema de umbral de rentabilidad con las comprobaciones anotadas",
-   "lineas": [
-    [
-     "p",
-     "<strong>1.</strong> Talleres Arnela, S. L. tiene unos costes fijos anuales de 12.000 €. Vende cada unidad a 50 € y su coste variable unitario es de 30 €. Calcula el umbral de rentabilidad."
-    ],
-    [
-     "p",
-     "<strong>Solución.</strong> Q = 12.000 / (50 − 30) = 600 unidades."
-    ],
-    [
-     "v",
-     "✓ 12.000 / (50 − 30) = 600"
-    ],
-    [
-     "v",
-     "✓ 600 × (50 − 30) = 12.000: cubre los costes fijos"
-    ],
-    [
-     "r",
-     "✕ Si el resultado no coincide, dice qué falla."
-    ],
-    [
-     "l",
-     "✎ Si la fórmula tiene dos versiones, eliges tú."
-    ]
-   ]
+    "pides": "«Un boletín de cinco ejercicios de compras y ventas con IVA, con solucionario, en mi plantilla.»",
+    "pregunta": "Por ejemplo, si las fechas van como «20X0» o con el año real.",
+    "rehace": "El cuadre de cada asiento, el IVA y los intereses. Si un cálculo no sale, el archivo no se genera hasta corregirlo.",
+    "hoja": {
+      "titulo": "Boletín 4 · Ventas con IVA",
+      "aria": "Ilustración: un ejercicio de contabilidad con las comprobaciones anotadas",
+      "lineas": [
+        [
+          "p",
+          "<strong>2.</strong> Distribuciones Arnela, S. L. vende mercaderías por 2.000,00 € más el 21 % de IVA. Cobra por banco."
+        ],
+        [
+          "h",
+          "<table class=\"asiento\"><caption class=\"salto\">Asiento de la venta</caption><thead><tr><th scope=\"col\" class=\"n\">Debe</th><th scope=\"col\">Cuenta</th><th scope=\"col\" class=\"n\">Haber</th></tr></thead><tbody><tr><td class=\"n\">2.420,00</td><td>(572) Bancos</td><td class=\"n\"></td></tr><tr><td class=\"n\"></td><td>a (700) Ventas de mercaderías</td><td class=\"n\">2.000,00</td></tr><tr><td class=\"n\"></td><td>a (477) H. P., IVA repercutido</td><td class=\"n\">420,00</td></tr></tbody></table>"
+        ],
+        [
+          "v",
+          "✓ IVA: 21 % de 2.000,00 = 420,00"
+        ],
+        [
+          "v",
+          "✓ Cuadra: 2.420,00 = 2.420,00"
+        ],
+        [
+          "r",
+          "✕ Si el IVA no sale, el archivo no se genera."
+        ],
+        [
+          "l",
+          "✎ Si el asiento es el adecuado lo decides tú."
+        ]
+      ]
+    }
   },
-  "extra": "También puedes pasarle un ejercicio tuyo con tu solución y te dice qué no cuadra. Nunca respuestas de tu alumnado."
- },
- {
-  "id": "matematicas",
-  "archivo": "matematicas.html",
-  "nombre": "Matemáticas",
-  "niveles": "ESO y Bachillerato",
-  "titulo": "Boletines de Matemáticas con IA y solución comprobada · Tinteru",
-  "descripcion": "Boletines y exámenes de Matemáticas para ESO y Bachillerato: un programa rehace el resultado de cada ejercicio de forma exacta. Versión de prueba.",
-  "h1": "Boletines de Matemáticas con cada resultado <span class=\"resalte\">rehecho por un programa</span>.",
-  "sub": "Pides un boletín con solucionario paso a paso o un examen. Tinteru lo redacta y un programa rehace el resultado de cada ejercicio de forma exacta, con fracciones y raíces, antes de dártelo.",
-  "h2": "Qué comprueba en Matemáticas y qué revisas tú",
-  "intro": "El programa comprueba los resultados y los pasos de cálculo marcados como comprobables. El razonamiento escrito con palabras lo revisas tú.",
-  "comprueba": [
-   "Fracciones, decimales, potencias y raíces exactas",
-   "Porcentajes, IVA e interés simple y compuesto",
-   "Proporcionalidad y repartos",
-   "Ecuaciones de primer y segundo grado",
-   "Sistemas lineales de hasta cuatro incógnitas",
-   "Operaciones con polinomios",
-   "Derivadas de polinomios, estadística sin agrupar, probabilidad y combinatoria"
-  ],
-  "revisas": [
-   "El razonamiento escrito con palabras",
-   "Que el planteamiento sea el que pide el problema",
-   "Que el nivel encaje con tu curso"
-  ],
-  "fuera": [
-   "Integrales y límites",
-   "Geometría con figuras y trigonometría",
-   "Logaritmos y exponenciales",
-   "Inecuaciones"
-  ],
-  "pides": "«Un boletín de diez ecuaciones de segundo grado para 3.º de ESO, con las soluciones paso a paso.»",
-  "pregunta": "Por ejemplo, para qué curso es y cuántos ejercicios quieres.",
-  "rehace": "El resultado de cada ejercicio y los pasos de cálculo marcados como comprobables. Si pides algo que no sabe comprobar, te lo dice antes.",
-  "hoja": {
-   "titulo": "Boletín 5 · Ecuaciones de segundo grado",
-   "aria": "Ilustración: una ecuación de segundo grado con las comprobaciones anotadas",
-   "lineas": [
-    [
-     "p",
-     "<strong>3.</strong> Resuelve: x² − 5x + 6 = 0"
+  {
+    "id": "economia",
+    "archivo": "economia.html",
+    "nombre": "Economía de la Empresa",
+    "niveles": "Bachillerato y FP",
+    "titulo": "Problemas de Economía de la Empresa con IA · Tinteru Docentes",
+    "descripcion": "Problemas de umbral de rentabilidad, VAN, TIR y ratios para Economía de la Empresa, con la solución rehecha por un programa. Versión de prueba.",
+    "h1": "Problemas de VAN, umbral y ratios con IA. Cada resultado <span class=\"resalte\">lo rehace un programa</span>.",
+    "sub": "Enunciados nuevos, con empresas inventadas, en Word. Si un resultado no coincide, te dice qué falla.",
+    "h2": "Qué comprueba en Economía de la Empresa y qué decides tú",
+    "intro": "Está hecho para escribir enunciados nuevos, con empresas inventadas. No copia ejercicios de editoriales, de academias ni de exámenes de acceso a la universidad.",
+    "comprueba": [
+      "Productividad y umbral de rentabilidad",
+      "VAN, TIR y plazo de recuperación",
+      "Período medio de maduración",
+      "Ratios y fondo de maniobra",
+      "Amortización lineal",
+      "Existencias por PMP y FIFO"
     ],
-    [
-     "p",
-     "<strong>Solución.</strong> Δ = 25 − 24 = 1, así que x = (5 ± 1) / 2. Las soluciones son x = 3 y x = 2."
+    "revisas": [
+      "La convención de cada fórmula: si hay dos habituales (360 o 365 días), te pregunta cuál usas",
+      "La teoría, la redacción y cómo clasificas cada partida",
+      "Los criterios de corrección"
     ],
-    [
-     "v",
-     "✓ 3² − 5·3 + 6 = 0"
+    "fuera": [
+      "Leasing",
+      "LIFO",
+      "Amortización degresiva",
+      "TIR con varias soluciones"
     ],
-    [
-     "v",
-     "✓ 2² − 5·2 + 6 = 0"
-    ],
-    [
-     "r",
-     "✕ Si una solución no cumple la ecuación, no pasa."
-    ],
-    [
-     "l",
-     "✎ La explicación con palabras la revisas tú."
-    ]
-   ]
-  }
- },
- {
-  "id": "fyq",
-  "archivo": "fisica-quimica.html",
-  "nombre": "Física y Química",
-  "niveles": "ESO y 1.º de Bachillerato",
-  "titulo": "Problemas de Física y Química con IA · Tinteru Docentes",
-  "descripcion": "Relaciones de problemas de Física y Química para ESO y 1.º de Bachillerato: un programa rehace unidades y resultados. Versión de prueba.",
-  "h1": "Problemas de Física y Química con unidades y resultados <span class=\"resalte\">rehechos por un programa</span>.",
-  "sub": "Pides una relación de problemas con solucionario o un examen. Tinteru la redacta y un programa pasa cada dato al SI, mira que las unidades encajen y rehace cada resultado.",
-  "h2": "Qué comprueba en Física y Química y qué decides tú",
-  "intro": "No da por supuestos los valores de g, de R ni de las masas atómicas: te los pregunta.",
-  "comprueba": [
-   "Unidades del SI y cambios de unidad",
-   "Cifras significativas y redondeo",
-   "MRU, MRUA y caída libre",
-   "Fuerzas en plano horizontal, trabajo, potencia y energía",
-   "Presión, gases y disoluciones",
-   "Ajuste de reacciones y estequiometría"
-  ],
-  "revisas": [
-   "Que el modelo sea el que pide el problema",
-   "Los valores de g, de R y de las masas atómicas",
-   "Los dibujos y diagramas, si los añades tú: no los mira"
-  ],
-  "fuera": [
-   "Tiro parabólico y movimiento circular",
-   "Plano inclinado y encuentro de dos móviles",
-   "Electricidad y calorimetría",
-   "pH y redox"
-  ],
-  "pides": "«Una relación de ocho problemas de cinemática para 4.º de ESO, con unidades del SI y solucionario.»",
-  "pregunta": "Por ejemplo, qué valor de g usas en clase.",
-  "rehace": "Los cambios de unidad y el resultado de cada problema. Si no coincide, dice la causa probable.",
-  "hoja": {
-   "titulo": "Relación 2 · Cinemática",
-   "aria": "Ilustración: un problema de cinemática con las comprobaciones anotadas",
-   "lineas": [
-    [
-     "p",
-     "<strong>1.</strong> Un coche circula a 72 km/h con velocidad constante durante 15 s. ¿Qué distancia recorre?"
-    ],
-    [
-     "p",
-     "<strong>Solución.</strong> v = 72 km/h = 20 m/s. Entonces s = v · t = 20 m/s · 15 s = 300 m."
-    ],
-    [
-     "v",
-     "✓ 72 km/h = 20 m/s"
-    ],
-    [
-     "v",
-     "✓ 20 m/s · 15 s = 300 m, y las unidades encajan"
-    ],
-    [
-     "r",
-     "✕ Si dejas 72 sin pasar a m/s, dice la causa probable."
-    ],
-    [
-     "l",
-     "✎ Que sea un movimiento uniforme lo decides tú."
-    ]
-   ]
+    "pides": "«Cuatro problemas de umbral de rentabilidad y VAN para 2.º de Bachillerato, con el desarrollo paso a paso.»",
+    "pregunta": "Por ejemplo, si trabajas con años de 360 o de 365 días.",
+    "rehace": "El resultado de cada problema y los pasos del desarrollo. Si algo no lo puede comprobar, te lo dice.",
+    "hoja": {
+      "titulo": "Boletín 2 · Umbral de rentabilidad",
+      "aria": "Ilustración: un problema de umbral de rentabilidad con las comprobaciones anotadas",
+      "lineas": [
+        [
+          "p",
+          "<strong>1.</strong> Talleres Arnela, S. L. tiene unos costes fijos anuales de 12.000 €. Vende cada unidad a 50 € y su coste variable unitario es de 30 €. Calcula el umbral de rentabilidad."
+        ],
+        [
+          "p",
+          "<strong>Solución.</strong> Q = 12.000 / (50 − 30) = 600 unidades."
+        ],
+        [
+          "v",
+          "✓ 12.000 / (50 − 30) = 600"
+        ],
+        [
+          "v",
+          "✓ 600 × (50 − 30) = 12.000: cubre los costes fijos"
+        ],
+        [
+          "r",
+          "✕ Si el resultado no coincide, dice qué falla."
+        ],
+        [
+          "l",
+          "✎ Si la fórmula tiene dos versiones, eliges tú."
+        ]
+      ]
+    },
+    "extra": "También puedes pasarle un ejercicio tuyo con tu solución y te dice qué no cuadra. Ejercicios tuyos, no respuestas de tu alumnado.",
+    "niveles_sobre": "Economía de la Empresa y Empresa y Diseño de Modelos de Negocio · Bachillerato y FP"
   },
-  "extra": "También puedes pasarle un ejercicio tuyo con tu solución y te dice qué no cuadra. Nunca respuestas de tu alumnado."
- }
+  {
+    "id": "matematicas",
+    "archivo": "matematicas.html",
+    "nombre": "Matemáticas",
+    "niveles": "ESO y Bachillerato",
+    "titulo": "Boletines de Matemáticas con IA y solución comprobada · Tinteru",
+    "descripcion": "Boletines y exámenes de Matemáticas para ESO y Bachillerato: un programa rehace el resultado de cada ejercicio de forma exacta. Versión de prueba.",
+    "h1": "Boletines de Matemáticas con IA. Cada resultado <span class=\"resalte\">lo rehace un programa</span>.",
+    "sub": "Con solucionario paso a paso, en Word. Un programa rehace cada resultado de forma exacta, con fracciones y raíces.",
+    "h2": "Qué comprueba en Matemáticas y qué revisas tú",
+    "intro": "Un programa resuelve cada ejercicio por su cuenta y lo compara con el solucionario: si un resultado no coincide o falta una solución, te lo dice. El razonamiento escrito con palabras lo revisas tú.",
+    "comprueba": [
+      "Fracciones, decimales, potencias y raíces exactas",
+      "Porcentajes, IVA e interés simple y compuesto",
+      "Proporcionalidad y repartos",
+      "Ecuaciones de primer y segundo grado",
+      "Sistemas lineales de hasta cuatro incógnitas",
+      "Operaciones con polinomios",
+      "Derivadas de polinomios, estadística sin agrupar, probabilidad y combinatoria"
+    ],
+    "revisas": [
+      "El razonamiento escrito con palabras",
+      "Que el planteamiento sea el que pide el problema",
+      "Que el nivel encaje con tu curso"
+    ],
+    "fuera": [
+      "Integrales y límites",
+      "Geometría con figuras y trigonometría",
+      "Logaritmos y exponenciales",
+      "Inecuaciones"
+    ],
+    "pides": "«Un boletín de diez ecuaciones de segundo grado para 3.º de ESO, con las soluciones paso a paso.»",
+    "pregunta": "Por ejemplo, para qué curso es y cuántos ejercicios quieres.",
+    "rehace": "El resultado de cada ejercicio y los pasos de cálculo que se pueden comprobar. Si pides algo que no sabe comprobar, te lo dice antes.",
+    "hoja": {
+      "titulo": "Boletín 5 · Ecuaciones de segundo grado",
+      "aria": "Ilustración: una ecuación de segundo grado con las comprobaciones anotadas",
+      "lineas": [
+        [
+          "p",
+          "<strong>3.</strong> Resuelve: x² − 5x + 6 = 0"
+        ],
+        [
+          "p",
+          "<strong>Solución.</strong> Δ = 25 − 24 = 1, así que x = (5 ± 1) / 2. Las soluciones son x = 3 y x = 2."
+        ],
+        [
+          "v",
+          "✓ 3² − 5·3 + 6 = 0"
+        ],
+        [
+          "v",
+          "✓ 2² − 5·2 + 6 = 0"
+        ],
+        [
+          "r",
+          "✕ Si una solución no cumple la ecuación, no pasa."
+        ],
+        [
+          "l",
+          "✎ La explicación con palabras la revisas tú."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "fyq",
+    "archivo": "fisica-quimica.html",
+    "nombre": "Física y Química",
+    "niveles": "ESO y 1.º de Bachillerato",
+    "titulo": "Problemas de Física y Química con IA · Tinteru Docentes",
+    "descripcion": "Relaciones de problemas de Física y Química para ESO y 1.º de Bachillerato: un programa rehace unidades y resultados. Versión de prueba.",
+    "h1": "Problemas de Física y Química con IA. Las unidades y los resultados <span class=\"resalte\">los rehace un programa</span>.",
+    "sub": "Con solucionario, en Word. Un programa pasa cada dato al SI, mira que las unidades encajen y rehace cada resultado.",
+    "h2": "Qué comprueba en Física y Química y qué decides tú",
+    "intro": "No da por supuestos los valores de g, de R ni de las masas atómicas: te los pregunta.",
+    "comprueba": [
+      "Unidades del SI y cambios de unidad",
+      "Cifras significativas y redondeo",
+      "MRU, MRUA y caída libre",
+      "Fuerzas en plano horizontal, trabajo, potencia y energía",
+      "Presión, gases y disoluciones",
+      "Ajuste de reacciones y estequiometría"
+    ],
+    "revisas": [
+      "Que el modelo sea el que pide el problema",
+      "Los valores de g, de R y de las masas atómicas",
+      "Los dibujos y diagramas, si los añades tú: no los mira"
+    ],
+    "fuera": [
+      "Tiro parabólico y movimiento circular",
+      "Plano inclinado y encuentro de dos móviles",
+      "Electricidad y calorimetría",
+      "pH y redox"
+    ],
+    "pides": "«Una relación de ocho problemas de cinemática para 4.º de ESO, con unidades del SI y solucionario.»",
+    "pregunta": "Por ejemplo, qué valor de g usas en clase.",
+    "rehace": "Los cambios de unidad y el resultado de cada problema. Si no coincide, dice la causa probable.",
+    "hoja": {
+      "titulo": "Relación 2 · Cinemática",
+      "aria": "Ilustración: un problema de cinemática con las comprobaciones anotadas",
+      "lineas": [
+        [
+          "p",
+          "<strong>1.</strong> Un coche circula a 72 km/h con velocidad constante durante 15 s. ¿Qué distancia recorre?"
+        ],
+        [
+          "p",
+          "<strong>Solución.</strong> v = 72 km/h = 20 m/s. Entonces s = v · t = 20 m/s · 15 s = 300 m."
+        ],
+        [
+          "v",
+          "✓ 72 km/h = 20 m/s"
+        ],
+        [
+          "v",
+          "✓ 20 m/s · 15 s = 300 m, y las unidades encajan"
+        ],
+        [
+          "r",
+          "✕ Si dejas 72 sin pasar a m/s, dice la causa probable."
+        ],
+        [
+          "l",
+          "✎ Que sea un movimiento uniforme lo decides tú."
+        ]
+      ]
+    },
+    "extra": "También puedes pasarle un ejercicio tuyo con tu solución y te dice qué no cuadra. Ejercicios tuyos, no respuestas de tu alumnado."
+  }
 ]

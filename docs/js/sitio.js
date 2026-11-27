@@ -34,3 +34,12 @@
     document.querySelectorAll("[data-cuenta]").forEach(function (d) { obs.observe(d); });
   } catch (e) { /* sin animación: la cifra ya está escrita */ }
 })();
+
+/* Botón pegado en móvil: se esconde cuando el formulario ya está a la vista. */
+(function () {
+  try {
+    var b = document.querySelector("[data-pegado]"), f = document.getElementById("lista");
+    if (!b || !f || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (e) { b.classList.toggle("fuera", e[0].isIntersecting); }, { threshold: 0.05 }).observe(f);
+  } catch (e) { /* sin esto, el botón se queda visible */ }
+})();

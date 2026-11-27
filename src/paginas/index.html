@@ -8,13 +8,14 @@ lista: si
     <div>
       <p class="sobre">Para profesorado de Secundaria y FP</p>
       <!-- evidencia: F01, F02 (frases_evidencia.md); brand-profile.md «Qué es»; PRODUCTO_SEGMENTOS § 1 (AyF, Economía, Matemáticas, FyQ comprobados por programa, ejecución propia) -->
-      <h1 id="t-portada">Boletines, exámenes y apuntes con las cuentas <span class="resalte">comprobadas por un programa</span>.</h1>
-      <p class="sub">Tinteru es un asistente de IA para profesores de Secundaria y FP. Prepara contigo los materiales de clase dentro de tu cuenta de Claude o ChatGPT: la IA redacta, un programa rehace las cuentas y tú decides qué llega al aula.</p>
+      <h1 id="t-portada">La IA redacta tus boletines y exámenes. <span class="resalte">Un programa rehace las cuentas</span>.</h1>
+      <p class="sub">Tinteru prepara contigo boletines, exámenes, apuntes y presentaciones dentro de tu cuenta de Claude o ChatGPT. Si una cuenta no sale, te avisa. Tú decides qué llega al aula.</p>
       <div class="acciones">
-        <a class="boton" href="#lista">Apuntarme a la lista de espera</a>
+        <a class="boton" href="#lista">Avísame cuando abra la prueba</a>
         <a class="boton claro" href="#como">Ver cómo trabaja</a>
       </div>
-      <p class="hoy">Hoy comprueba cálculos de <a href="administracion-finanzas.html">contabilidad (Administración y Finanzas)</a>, <a href="economia.html">Economía de la Empresa</a>, <a href="matematicas.html">Matemáticas</a> y <a href="fisica-quimica.html">Física y Química</a>. Está en versión de prueba y todavía no se vende.</p>
+      <p class="hoy">Hoy comprueba cálculos de <a href="administracion-finanzas.html">contabilidad (Administración y Finanzas)</a>, <a href="economia.html">Economía de la Empresa</a>, <a href="matematicas.html">Matemáticas</a> y <a href="fisica-quimica.html">Física y Química</a>. Versión de prueba: se abrirá por materias.</p>
+      {{PRUEBA_LINEA}}
     </div>
     <div class="hoja-marco">
       <!-- evidencia: PACK.md AyF § 1 (cuadre, IVA = base × tipo, operación escrita); PRODUCTO_SEGMENTOS § 2.1 (IVA mal puesto → código 1, sin archivos); F14 (no decide si el asiento es el correcto). Cifras comprobadas en web/pruebas/comprobar.py -->
@@ -81,7 +82,7 @@ lista: si
   <div class="ancho">
     <div class="intro">
       <p class="sobre">Por dentro</p>
-      <h2 id="t-dentro">La IA redacta. Un programa hace las cuentas.</h2>
+      <h2 id="t-dentro">Por qué las cuentas no se las dejamos a la IA</h2>
       <p>Los modelos de IA escriben bien y calculan regular. Por eso Tinteru separa los dos trabajos: el texto lo escribe la IA y cada cálculo lo rehace un programa antes de que el documento llegue a ti.</p>
     </div>
     <!-- evidencia: F08; F13 (código 3, sin decir «siempre»); ESTADO 21/11 («con código 1 no se entrega»; fuera de alcance = no genera); CLAUDE.md regla 3 -->
@@ -97,7 +98,7 @@ lista: si
   <div class="ancho">
     <div class="intro">
       <p class="sobre">Cómo trabajamos</p>
-      <h2 id="t-no">Seis reglas que no nos saltamos</h2>
+      <h2 id="t-no">Las reglas que no nos saltamos</h2>
     </div>
     <!-- evidencia: F08, F13; F18, F38; F35, F39; F19; F17; F34, F53 y aviso_independencia.md -->
     <ol class="noes reglas">
@@ -129,7 +130,7 @@ lista: si
           <li><span class="arreglo">Arreglado:</span> ahora un programa hace la cuenta (5 minutos por ejercicio) y te pregunta si te basta antes de generar nada.</li>
           <li><span class="fallo">Falló:</span> al pedir los puntos «a partes iguales», el reparto salió de cabeza y sin comprobar la suma.</li>
           <li><span class="arreglo">Arreglado:</span> el reparto y la suma los hace un programa. En contabilidad, si los puntos no suman, el boletín no se genera. En las materias sin motor propio, ese bloqueo aún no está conectado.</li>
-          <li><span class="fallo">Falló:</span> la batería dio 1 fallo que era de la propia prueba, porque dependía de un tipo de letra que no estaba instalado. Ajustada la prueba, 0 fallos.</li>
+          <li><span class="fallo">Falló:</span> la batería dio 1 fallo que era de la propia prueba, porque dependía de un tipo de letra que no estaba instalado. Ajustada la prueba, 0 fallos. En esa pasada, 44 pasos quedaron sin ejecutar.</li>
         </ul>
       </li>
       <li>
@@ -143,7 +144,7 @@ lista: si
       <li>
         <span class="cuando">Lo siguiente</span>
         <h3>Que lo usen docentes en su día a día</h3>
-        <ul><li>Mediremos los minutos de cada encargo, a mano y con Tinteru. Hasta entonces, aquí no verás cifras de tiempo.</li></ul>
+        <ul><li>Mediremos cada encargo hecho a mano y hecho con Tinteru. Hasta entonces, aquí no verás cifras de tiempo. Si das una de estas materias, apúntate: la prueba se abre por materia.</li></ul>
       </li>
     </ol>
   </div>
@@ -161,17 +162,17 @@ lista: si
   <div class="ancho dos ancha-der">
     <div class="intro fija">
       <p class="sobre">Preguntas</p>
-      <h2 id="t-preguntas">Lo que nos preguntaríamos nosotros</h2>
+      <h2 id="t-preguntas">Lo que te estarás preguntando</h2>
     </div>
     <div class="preguntas">
       <!-- evidencia: F43, F13 -->
       <details><summary>¿La IA no se inventa cosas?</summary><div><p>Puede. Por eso las cuentas no se las dejamos a la IA: las rehace un programa y, si algo no lo puede comprobar, te lo dice. Los textos, las fechas y el enfoque los revisas tú, como harías con el material de un compañero.</p></div></details>
       <!-- evidencia: F34; brand-profile «Precio [S, no publicar]»; PRODUCTO_SEGMENTOS § 2 («cuál basta se está midiendo») -->
-      <details><summary>¿Es otra suscripción?</summary><div><p>Tinteru no se vende todavía y aún no tiene precio. Lo decidiremos después de preguntar a docentes y lo diremos aquí antes de pedirte nada. Lo que sí necesitas es tu propia cuenta de Claude o de ChatGPT, que se contrata aparte con esas empresas. Todavía no hemos medido qué plan basta para el día a día.</p></div></details>
+      <details><summary>¿Es otra suscripción?</summary><div><p>Tinteru no se vende todavía y aún no tiene precio. Lo decidiremos después de preguntar a docentes y lo diremos aquí antes de pedirte nada. Lo que sí necesitas es tu propia cuenta de Claude o de ChatGPT, que se contrata aparte con esas empresas. Qué plan basta para el día a día está por medir: lo sabrás antes de decidir nada.</p></div></details>
       <!-- evidencia: F36, F37, F35 -->
       <details><summary>¿Qué pasa con mis archivos y con los datos de mi alumnado?</summary><div><p>Tinteru funciona dentro de tu cuenta de Claude o ChatGPT. Lo que escribes y subes allí lo tratan esas empresas según sus condiciones; a Tinteru no le llega. No pide datos de tu alumnado y está pensado para trabajar sin ellos.</p></div></details>
       <!-- evidencia: F49 (guía paso a paso; instalación sin ayuda por un docente: pendiente) -->
-      <details><summary>No me llevo bien con la tecnología. ¿Podré usarlo?</summary><div><p>Está pensado para eso: la primera vez, una pregunta cada vez; después, las dudas de cada encargo juntas y numeradas. Y una guía de instalación paso a paso. Aun así, todavía no hemos visto a un docente instalarlo sin ayuda. Es una de las cosas que toca probar.</p></div></details>
+      <details><summary>No me llevo bien con la tecnología. ¿Podré usarlo?</summary><div><p>Está pensado para eso: la primera vez, una pregunta cada vez; después, las dudas de cada encargo juntas y numeradas. Y una guía de instalación paso a paso. Lo que falta por ver es a un docente instalándolo solo con la guía: es una de las cosas que toca probar.</p></div></details>
       <!-- evidencia: F50, F12 (gallego: revisión nativa pendiente); brand-profile «Idiomas» -->
       <details><summary>¿En qué idiomas prepara los materiales?</summary><div><p>En castellano y en gallego. Los términos en gallego ya comprobados llevan su fuente, y falta que los revise una persona nativa. El catalán y el valenciano están en desarrollo.</p></div></details>
       <details><summary>¿Cuándo sale?</summary><div><p>No hay fecha. Abriremos primero plazas de prueba por materia y avisaremos a la lista de espera.</p></div></details>

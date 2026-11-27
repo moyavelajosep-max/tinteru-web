@@ -93,6 +93,8 @@ def formulario(cfg, tipo, raiz):
     if tipo.startswith("materia:"):
         materia, tipo = tipo.split(":", 1)[1], "docentes"
     titulos = {"general": "Apúntate a la lista de espera", "docentes": "Apúntate a la lista de docentes", "opos": "Apúntate a la lista de opositores"}
+    if materia:
+        titulos["docentes"] = "Apúntate a la lista de " + dict(MATERIAS_FORM)[materia].replace(" (FP)", "")
     p = [f'<form class="alta" action="{e(f["action"]) if activo else "#"}" method="post" aria-labelledby="lista-f">',
          f'<h3 id="lista-f">{titulos[tipo]}</h3>']
     if not activo:
@@ -127,8 +129,10 @@ def formulario(cfg, tipo, raiz):
     p.append('<fieldset><legend>Qué quieres recibir</legend>'
              f'<label class="casilla"><input type="checkbox" name="{e(f["campo_consentimiento"])}" value="si" required> <span>{avisos[tipo]} <span class="opcional">(necesaria para apuntarte)</span></span></label>'
              f'{segunda}</fieldset>')
-    p.append(f'<button class="boton" type="submit"{"" if activo else " disabled"}>Apuntarme a la lista</button>')
-    p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>; si no lo confirmas, no te escribimos. Como mucho, un correo cada dos semanas. Te das de baja desde cualquier correo. No pedimos teléfono.</p>')
+    p.append(f'<button class="boton" type="submit"{"" if activo else " disabled"}>{"Avísame de lo que se decida" if tipo == "opos" else "Avísame cuando abra la prueba"}</button>')
+    cierre = "Sin ofertas de cursos ni de temarios." if tipo == "opos" else "No se cede ni se vende y no lleva publicidad de terceros."
+    p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>. Después, como mucho un correo cada dos semanas, y te das de baja desde cualquiera de ellos. '
+             f'Solo te pedimos el correo. {cierre}</p>')
     capa = ('<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: {{titular.nombre}} (Tinteru). '
             'Para qué: escribirte lo que hayas marcado. Base: tu consentimiento, que puedes retirar cuando quieras. '
             'Quién más los trata: el proveedor de correo ({{formulario.proveedor}}), por encargo nuestro. '
@@ -147,7 +151,7 @@ def cabecera(cfg, meta, raiz):
              f'{("<em>" + sub + "</em>") if sub else ""}</a>')
     if meta["plantilla"] == "landing":
         return (f'<header class="cabecera"><div class="ancho">{marca}{etiqueta}'
-                f'<nav class="solo" aria-label="Principal"><ul class="menu"><li><a class="boton" href="#lista">Lista de espera</a></li></ul></nav></div></header>')
+                f'<nav class="solo" aria-label="Principal"><ul class="menu"><li><a class="boton" href="#lista">Avísame</a></li></ul></nav></div></header>')
     enlaces = [("docentes.html", "Docentes"), ("opositores.html", "Opositores"), (f"{inicio}#cuaderno", "Cuaderno<span class=\"largo\"> de pruebas</span>")]
     actual = ' aria-current="page"'
     items = "".join(f'<li><a href="{h if h.startswith(inicio) else raiz + h}"{actual if h == meta["archivo"] else ""}>{t}</a></li>' for h, t in enlaces)
@@ -211,6 +215,7 @@ def vestir(cfg, meta, cuerpo, raiz):
         f'<link rel="stylesheet" href="{raiz}css/sitio.css">',
         '\x00', '</head>', '<body>', '<a class="salto" href="#contenido">Saltar al contenido</a>', aviso,
         cabecera(cfg, meta, raiz), '<main id="contenido">', cuerpo, '</main>', pie(cfg, raiz),
+        ('<a class="pegado boton" href="#lista" data-pegado>' + ("Avísame de lo que se decida" if meta["archivo"] == "opositores.html" else "Avísame cuando abra la prueba") + '</a>') if 'id="lista"' in cuerpo else "",
         f'<script src="{raiz}js/sitio.js" defer></script>', '</body>', '</html>',
     ]
     return "\n".join(x for x in cab if x)
@@ -236,6 +241,16 @@ def marcador(cfg, nombre):
     return '<div class="marcador"><dl class="cifras">' + "".join(filas) + "</dl>" + nota + "</div>"
 
 
+def prueba_linea(cfg):
+    """Las dos cifras medidas, en una línea, para el primer bloque. Sale solo si las dos tienen valor."""
+    cs = {c.get("id"): c for c in (cfg.get("marcador") or {}).get("cifras", [])}
+    a, b = cs.get("comprobaciones"), cs.get("fallos")
+    if not (a and b and str(a.get("valor", "")).strip() and str(b.get("valor", "")).strip()):
+        return ""
+    return (f'<p class="prueba-linea"><a href="./#cuaderno"><strong>{html.escape(a["valor"])}</strong> comprobaciones automáticas en cada versión · '
+            f'<strong>{html.escape(b["valor"])}</strong> fallos en la última pasada, tras ajustar una prueba ({html.escape(b["fecha"])})</a></p>')
+
+
 def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
     texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
 
@@ -253,7 +268,7 @@ def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
             hay = False
         return m.group(3) if hay == (m.group(1) == "SI") else ""
     texto = re.sub(r"\{\{(SI|NO):([a-z_.]+)\}\}(.*?)\{\{FIN\}\}", _cond, texto, flags=re.S)
-    texto = texto.replace("{{MARCADOR}}", marcador(cfg, nombre))
+    texto = texto.replace("{{MARCADOR}}", marcador(cfg, nombre)).replace("{{PRUEBA_LINEA}}", prueba_linea(cfg))
     texto = re.sub(r"\{\{FORMULARIO:([\w:-]+)\}\}", lambda m: formulario(cfg, m.group(1), raiz), texto)
     texto = texto.replace("{{raiz}}", raiz)
 
@@ -287,11 +302,12 @@ def pagina_materia(m):
     cuerpo = f'''
 <section class="portada" aria-labelledby="t-portada"><div class="ancho">
   <div>
-    <p class="sobre">Para profesorado de {m["nombre"]} · {m["niveles"]}</p>
+    <p class="sobre">{m.get("niveles_sobre") or ("Para profesorado de " + m["nombre"] + " · " + m["niveles"])}</p>
     <h1 id="t-portada">{m["h1"]}</h1>
     <p class="sub">{m["sub"]}</p>
-    <div class="acciones"><a class="boton" href="#lista">Apuntarme a la lista de espera</a><a class="boton claro" href="#comprueba">Ver qué comprueba</a></div>
-    <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Está en versión de prueba y todavía no se vende.</p>
+    <div class="acciones"><a class="boton" href="#lista">Avísame cuando abra la prueba</a><a class="boton claro" href="#comprueba">Ver qué comprueba</a></div>
+    <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Versión de prueba: te avisamos cuando abra la de {m["nombre"]}.</p>
+    {{{{PRUEBA_LINEA}}}}
   </div>
   <div class="hoja-marco">{hoja_html(m)}</div>
 </div></section>
@@ -303,7 +319,6 @@ def pagina_materia(m):
     <div class="col x"><h3>✕ Fuera de lo que comprueba</h3><ul class="lista x">{li(m["fuera"])}</ul><p class="rotulo">Si pides algo de esta lista, te lo dice antes de prepararlo.</p></div>
   </div>
   {('<p class="nota">' + m["extra"] + '</p>') if m.get("extra") else ""}
-  <p class="nota"><strong>Dónde estamos.</strong> Lo hemos probado nosotros. Ningún docente de {m["nombre"]} lo ha validado todavía en clase.</p>
 </div></section>
 <section aria-labelledby="t-como"><div class="ancho">
   <div class="intro"><p class="sobre">Cómo trabaja</p><h2 id="t-como">Un encargo de {m["nombre"]}, de principio a fin</h2></div>
@@ -311,18 +326,20 @@ def pagina_materia(m):
     <li><h3>Lo pides con tus palabras</h3><p>{m["pides"]}</p></li>
     <li><h3>Te pregunta lo que no sabe</h3><p>Las dudas del encargo juntas, numeradas y con una propuesta. {m["pregunta"]}</p></li>
     <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>{m["rehace"]}</p></li>
-    <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son editables.</p></li>
+    <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son editables. En la copia del alumnado busca soluciones escondidas en comentarios, propiedades, texto oculto, cabeceras y pies.</p></li>
   </ol>
+  <p class="medio"><span>¿Das {m["nombre"]}? Te avisamos cuando abra la prueba de tu materia.</span> <a class="boton" href="#lista">Avísame cuando abra la prueba</a></p>
 </div></section>
 <section class="blanca" aria-labelledby="t-examen"><div class="ancho dos">
   <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.</p></div>
   {{{{MARCADOR}}}}
 </div></section>
 {{{{PARCIAL:noes-docentes}}}}
-{{{{PARCIAL:necesitas}}}}
+{{{{PARCIAL:preguntas-docentes}}}}
 <section class="lista-espera" id="lista" aria-labelledby="t-lista"><div class="ancho dos">
-  <div><p class="sobre">Lista de espera · {m["nombre"]}</p><h2 id="t-lista">Te avisamos cuando abra la prueba de {m["nombre"]}</h2>{{{{PARCIAL:recibes-docentes}}}}
-  <p><a href="docentes.html">Ver las demás materias</a></p></div>
+  <div><p class="sobre">Lista de espera · {m["nombre"]}</p><h2 id="t-lista">Te avisamos cuando abra la prueba de {m["nombre"]}</h2>
+  <p>Lo hemos probado nosotros. Todavía no lo ha usado en clase ningún docente de {m["nombre"]}: es lo que toca ahora, y por eso la prueba se abre por materia.</p>
+  {{{{PARCIAL:recibes-docentes}}}}</div>
   {{{{FORMULARIO:materia:{m["id"]}}}}}
 </div></section>
 '''
