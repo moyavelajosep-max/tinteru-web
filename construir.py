@@ -216,6 +216,26 @@ def vestir(cfg, meta, cuerpo, raiz):
     return "\n".join(x for x in cab if x)
 
 
+def marcador(cfg, nombre):
+    """Cifras medidas. Cada una necesita valor, fecha y fuente; la que no tiene valor no sale."""
+    m = cfg.get("marcador") or {}
+    filas = []
+    for c in m.get("cifras", []):
+        valor = str(c.get("valor", "")).strip()
+        if not valor:
+            continue
+        if not re.fullmatch(r"\d{1,3}(\.\d{3})*(,\d+)?", valor):
+            raise Fallo(f"{nombre}: la cifra «{c.get('id')}» del marcador no es un número ({valor})")
+        if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", str(c.get("fecha", ""))) or not str(c.get("fuente", "")).strip():
+            raise Fallo(f"{nombre}: la cifra «{c.get('id')}» del marcador no tiene fecha (dd/mm/aaaa) o fuente: una cifra sin medir no se publica")
+        filas.append(f'<div><dt>{html.escape(c["etiqueta"])} <span class="fecha">({html.escape(c["fecha"])})</span></dt>'
+                     f'<dd data-cuenta>{html.escape(valor)}</dd></div>')
+    if not filas:
+        return ""
+    nota = f'<p class="rotulo">{html.escape(m["nota"])}</p>' if m.get("nota") else ""
+    return '<div class="marcador"><dl class="cifras">' + "".join(filas) + "</dl>" + nota + "</div>"
+
+
 def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
     texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
 
@@ -233,6 +253,7 @@ def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
             hay = False
         return m.group(3) if hay == (m.group(1) == "SI") else ""
     texto = re.sub(r"\{\{(SI|NO):([a-z_.]+)\}\}(.*?)\{\{FIN\}\}", _cond, texto, flags=re.S)
+    texto = texto.replace("{{MARCADOR}}", marcador(cfg, nombre))
     texto = re.sub(r"\{\{FORMULARIO:([\w:-]+)\}\}", lambda m: formulario(cfg, m.group(1), raiz), texto)
     texto = texto.replace("{{raiz}}", raiz)
 
@@ -292,6 +313,10 @@ def pagina_materia(m):
     <li class="comprueba"><h3>Un programa rehace las cuentas</h3><p>{m["rehace"]}</p></li>
     <li class="decides"><h3>Revisas y decides</h3><p>Recibes dos Word del mismo original, uno para tu alumnado y otro con las soluciones para ti. Los dos son editables.</p></li>
   </ol>
+</div></section>
+<section class="blanca" aria-labelledby="t-examen"><div class="ancho dos">
+  <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.</p></div>
+  {{{{MARCADOR}}}}
 </div></section>
 {{{{PARCIAL:noes-docentes}}}}
 {{{{PARCIAL:necesitas}}}}

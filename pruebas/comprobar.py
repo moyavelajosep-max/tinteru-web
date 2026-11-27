@@ -143,6 +143,17 @@ caso("publicar sin revisión legal", "legales sin revisar", cambiar_cfg=publicar
 caso("publicar con pendientes en el texto", "pendiente sin resolver", cambiar_cfg=publicar)
 
 
+def cifra_sin_fuente(c):
+    c["marcador"]["cifras"][3].update(valor="120", fecha="", fuente="")
+def cifra_sin_fecha(c):
+    c["marcador"]["cifras"][4].update(valor="35", fecha="", fuente="estimación")
+def cifra_no_numero(c):
+    c["marcador"]["cifras"][2].update(valor="más de 100", fecha="01/12/2026", fuente="x")
+caso("cifra del marcador sin fuente (docentes inventados)", "una cifra sin medir no se publica", cambiar_cfg=cifra_sin_fuente)
+caso("cifra del marcador sin fecha", "una cifra sin medir no se publica", cambiar_cfg=cifra_sin_fecha)
+caso("cifra del marcador que no es un número", "no es un número", cambiar_cfg=cifra_no_numero)
+
+
 def secreto(c):
     c["formulario"]["action"] = "https://example.com/?k=sk_live_abc123"
 caso("clave en la configuración", "clave o secreto", cambiar_cfg=secreto)

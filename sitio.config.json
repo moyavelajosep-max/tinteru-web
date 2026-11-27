@@ -45,5 +45,46 @@
   "_ayuda_quien": "2 o 3 frases en primera persona sobre quién hace Tinteru y por qué. Si se deja vacío, la sección no sale.",
   "actualizado": "28/11/2026",
   "definicion": "Tinteru es un asistente de IA para profesorado de Secundaria y FP: prepara boletines, exámenes, apuntes y presentaciones dentro de la cuenta de Claude o ChatGPT de cada docente, y un programa rehace los cálculos. Está en versión de prueba y todavía no se vende.",
-  "_ayuda_actualizado": "Fecha visible en el pie y en el sitemap (dd/mm/aaaa). Cámbiala cuando cambies textos."
+  "_ayuda_actualizado": "Fecha visible en el pie y en el sitemap (dd/mm/aaaa). Cámbiala cuando cambies textos.",
+  "marcador": {
+    "_ayuda": "Cifras que la web enseña. Solo sale la que tiene valor, fecha y fuente. Si el valor está vacío, no sale. Nunca una cifra sin medir.",
+    "cifras": [
+      {
+        "id": "comprobaciones",
+        "valor": "4.886",
+        "etiqueta": "comprobaciones automáticas pasa cada versión antes de salir",
+        "fecha": "27/11/2026",
+        "fuente": "docs/informes/V048_2026-11-27.md (asistente-docente)"
+      },
+      {
+        "id": "fallos",
+        "valor": "0",
+        "etiqueta": "fallos en la última pasada, tras ajustar una prueba",
+        "fecha": "27/11/2026",
+        "fuente": "docs/informes/V048_2026-11-27.md (asistente-docente)"
+      },
+      {
+        "id": "lista",
+        "valor": "",
+        "etiqueta": "docentes en la lista de espera",
+        "fecha": "",
+        "fuente": ""
+      },
+      {
+        "id": "docentes",
+        "valor": "",
+        "etiqueta": "docentes que lo usan en clase",
+        "fecha": "",
+        "fuente": ""
+      },
+      {
+        "id": "minutos",
+        "valor": "",
+        "etiqueta": "minutos medidos por encargo, a mano y con Tinteru",
+        "fecha": "",
+        "fuente": ""
+      }
+    ],
+    "nota": "44 pasos no se pudieron ejecutar en ese entorno. Son pruebas nuestras: las medidas de uso en clase se publicarán aquí, con su fecha y su método, cuando existan."
+  }
 }

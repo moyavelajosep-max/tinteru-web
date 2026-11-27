@@ -8,3 +8,29 @@
     document.querySelectorAll("input[data-origen]").forEach(function (c) { c.value = origen; });
   } catch (e) { /* sin origen: no pasa nada */ }
 })();
+
+/* Marcador: cuenta desde cero hasta la cifra escrita en la página (la cifra real ya está en el HTML). */
+(function () {
+  try {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, "."); };
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        var fin = e.target.textContent, meta = parseInt(fin.replace(/\./g, ""), 10);
+        if (!/^[\d.]+$/.test(fin) || !meta) return;
+        var t0 = null, dur = 900;
+        var paso = function (t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / dur);
+          e.target.textContent = k < 1 ? fmt(Math.round(meta * (1 - Math.pow(1 - k, 3)))) : fin;
+          if (k < 1) requestAnimationFrame(paso);
+        };
+        e.target.setAttribute("aria-label", fin);
+        requestAnimationFrame(paso);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll("[data-cuenta]").forEach(function (d) { obs.observe(d); });
+  } catch (e) { /* sin animación: la cifra ya está escrita */ }
+})();

@@ -288,3 +288,17 @@ ul.lista.x li::before{content:"✕";position:absolute;left:0;color:var(--rojo);f
 @media(min-width:48rem){.noes.cuatro{grid-template-columns:1fr 1fr}}
 @media(max-width:44rem){.cabecera .solo{display:block;margin-left:auto;width:auto}.cabecera .solo .boton{padding:.45rem .8rem;font-size:.9rem;min-height:44px}.cabecera:has(.solo) .etiqueta{display:none}}
 .hoy a{color:inherit;font-weight:700}
+
+/* v0.4 · reglas en positivo, tres salidas y marcador */
+.noes.reglas{counter-reset:regla}
+.noes.reglas li{counter-increment:regla;position:relative;padding-left:2.6rem}
+.noes.reglas li::before{content:counter(regla);position:absolute;left:0;top:1.05rem;font-family:var(--titulos);font-size:1.5rem;font-weight:500;color:var(--resalte);line-height:1}
+.salidas{list-style:none;padding:0;margin:0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+.salidas li{background:var(--hoja);border:1px solid var(--linea);border-top:3px solid var(--lapiz);border-radius:var(--radio);padding:1.1rem 1.2rem 1rem}
+.salidas li.v{border-top-color:var(--verde)}.salidas li.r{border-top-color:var(--rojo)}
+.salidas h3{margin:0 0 .3rem}.salidas li.v h3{color:var(--verde)}.salidas li.r h3{color:var(--rojo)}
+.salidas p{margin:0}
+.marcador .cifras dd{font-size:3rem}
+.marcador .fecha{white-space:nowrap}
+.marcador .rotulo{margin-top:1rem}
+@media(max-width:40rem){.marcador .cifras dd{font-size:2.3rem}}
