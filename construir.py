@@ -330,6 +330,7 @@ def pagina_materia(m):
   </ol>
   <p class="medio"><span>¿Das {m["nombre"]}? Te avisamos cuando abra la prueba de tu materia.</span> <a class="boton" href="#lista">Avísame cuando abra la prueba</a></p>
 </div></section>
+{"{{PARCIAL:ejemplo-ayf}}" if m["id"] == "ayf" else ""}
 <section class="blanca" aria-labelledby="t-examen"><div class="ancho dos">
   <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.</p></div>
   {{{{MARCADOR}}}}

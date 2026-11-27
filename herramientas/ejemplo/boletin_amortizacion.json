@@ -1,0 +1,55 @@
+{
+  "metadatos": {
+    "titulo": "Boletín de amortización del inmovilizado material",
+    "encabezado": "Boletín de amortización del inmovilizado material",
+    "nombre_archivo": "Boletin_amortizacion",
+    "tipo_operacion": "gastos",
+    "estilo_enunciados": "narrativo"
+  },
+  "ejercicios": [
+    {
+      "titulo": "Ejercicio 1",
+      "enunciado": ["TALLERES ARNELA, SL compró el 01/01/20X0 una máquina por 24.000 €. Le estima una vida útil de 8 años, sin valor residual y le aplica una amortización lineal."],
+      "se_pide": ["Contabiliza la amortización del ejercicio 20X0.", "Elabora el cuadro de amortización de la máquina."],
+      "apartados_son": "operaciones",
+      "cuadro_inmovilizado": {"valor": "24000", "vida": "8", "residual": "0", "meses": "12", "rotulo": "Cuadro de amortización de la máquina"},
+      "apartados": [
+        {"numero": 1, "enunciado": "El 31/12/20X0 registra la amortización de la máquina.",
+         "solucion": [{"fecha": "31/12/20X0", "lineas": [
+            {"lado": "D", "cuenta": "681", "nombre": "Amortización del inmovilizado material", "importe": "3000",
+             "calculo": {"tipo": "amortizacion_lineal", "valor": "24000", "vida": "8", "mostrar": true}},
+            {"lado": "H", "cuenta": "2813", "nombre": "Amortización acumulada de maquinaria", "importe": "3000"}],
+           "explicacion": ["La cuota anual es el valor de la máquina dividido entre los años de vida útil."]}]}
+      ]
+    },
+    {
+      "titulo": "Ejercicio 2",
+      "enunciado": ["GESTORÍA BRETEMA, SL compró el 01/07/20X0 unos ordenadores por 6.000 €. Les estima una vida útil de 4 años, sin valor residual y les aplica una amortización lineal."],
+      "se_pide": ["Contabiliza la amortización del ejercicio 20X0."],
+      "apartados_son": "operaciones",
+      "apartados": [
+        {"numero": 1, "enunciado": "El 31/12/20X0 registra la amortización de los ordenadores.",
+         "solucion": [{"fecha": "31/12/20X0", "lineas": [
+            {"lado": "D", "cuenta": "681", "nombre": "Amortización del inmovilizado material", "importe": "750",
+             "calculo": {"tipo": "amortizacion_lineal", "valor": "6000", "vida": "4", "meses": "6", "mostrar": true}},
+            {"lado": "H", "cuenta": "2817", "nombre": "Amortización acumulada de equipos para procesos de información", "importe": "750"}],
+           "explicacion": ["Los ordenadores se compraron el 1 de julio: en 20X0 solo se amortizan 6 meses."]}]}
+      ]
+    },
+    {
+      "titulo": "Ejercicio 3",
+      "enunciado": ["TRANSPORTES RIBEIRA, SL compró el 01/01/20X0 una furgoneta por 30.000 €. Le estima una vida útil de 6 años y un valor residual de 6.000 € y le aplica una amortización lineal."],
+      "se_pide": ["Contabiliza la amortización del ejercicio 20X0.", "Elabora el cuadro de amortización de la furgoneta."],
+      "apartados_son": "operaciones",
+      "cuadro_inmovilizado": {"valor": "30000", "vida": "6", "residual": "6000", "meses": "12", "rotulo": "Cuadro de amortización de la furgoneta"},
+      "apartados": [
+        {"numero": 1, "enunciado": "El 31/12/20X0 registra la amortización de la furgoneta.",
+         "solucion": [{"fecha": "31/12/20X0", "lineas": [
+            {"lado": "D", "cuenta": "681", "nombre": "Amortización del inmovilizado material", "importe": "4000",
+             "calculo": {"tipo": "amortizacion_lineal", "valor": "30000", "vida": "6", "residual": "6000", "mostrar": true}},
+            {"lado": "H", "cuenta": "2818", "nombre": "Amortización acumulada de elementos de transporte", "importe": "4000"}],
+           "explicacion": ["Se amortiza el valor de la furgoneta menos su valor residual."]}]}
+      ]
+    }
+  ]
+}
