@@ -45,7 +45,7 @@ Qué NO comprueba el motor: el razonamiento escrito con palabras, que el tipo de
     PROFESOR Solución: x = 18; y = 12.
     PROFESOR Respuesta: En la granja hay 18 gallinas y 12 conejos.
   ej. 6:
-    ALUMNO   Divide x³ + 2x² − 5x − 6 entre x + 1 por la regla de Ruffini.
+    ALUMNO   Divide x³ + 2x² − 5x − 6 entre x + 1 por la regla de Ruffini. ¿Es divisible?
     PROFESOR Ruffini con a = −1: coeficientes 1, 2, −5, −6; fila intermedia −1, −1, 6; resultado 1, 1, −6 | resto 0.
     PROFESOR Solución: cociente x² + x − 6; resto 0.
     PROFESOR ¿Es divisible? Sí: el resto es 0.

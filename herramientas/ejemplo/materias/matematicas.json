@@ -165,7 +165,7 @@
    "tipo": "polinomio",
    "operacion": "ruffini",
    "puntos": "2",
-   "enunciado": "Divide {dividendo} entre {divisor} por la regla de Ruffini.",
+   "enunciado": "Divide {dividendo} entre {divisor} por la regla de Ruffini. ¿Es divisible?",
    "dividendo": "x^3 + 2x^2 - 5x - 6",
    "divisor": "x + 1",
    "propuesta": {
