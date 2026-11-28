@@ -4,7 +4,8 @@
     "encabezado": "Boletín de amortización del inmovilizado material",
     "nombre_archivo": "Boletin_amortizacion",
     "tipo_operacion": "mixto",
-    "estilo_enunciados": "narrativo"
+    "estilo_enunciados": "narrativo",
+    "linea_nombre": true
   },
   "ejercicios": [
     {

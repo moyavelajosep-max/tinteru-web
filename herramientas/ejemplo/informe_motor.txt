@@ -9,21 +9,21 @@ Resultado: APTO para generar
 
 COMPROBACIÓN DE Boletin_amortizacion_PROFESOR_varA.docx (versión PROFESOR, variante A)
 ----------------------------------------------------------------------
-  OK  Fuente: 138 tramos de texto del cuerpo y de las tablas en Calibri 11.
+  OK  Fuente: 139 tramos de texto del cuerpo y de las tablas en Calibri 11.
   OK  Encabezado: «Boletín de amortización del inmovilizado material · Solucionario», Calibri 9, a la derecha.
   OK  Título: estilo Título, negrita y centrado.
-  OK  Párrafos: 29 justificados; estilos usados: Apartado largo (6), Enunciado (6), Enunciado se pide (4), Explicación (8), Heading 1 (3), Separador de tablas (2), Title (1), Título asiento (2).
+  OK  Párrafos: 30 justificados; estilos usados: Apartado largo (6), Enunciado (7), Enunciado se pide (4), Explicación (8), Heading 1 (3), Separador de tablas (2), Title (1), Título asiento (2).
   OK  Tablas: 4 de asiento (6 columnas, variante A) y 2 de cuadro; bordes simples negros de grosor ≤ 1 pt, sin sombreado.
 Resultado: CORRECTO
 
 COMPROBACIÓN DE Boletin_amortizacion_ALUMNO_varA.docx (versión ALUMNO, variante A)
 ----------------------------------------------------------------------
-  OK  Fuente: 19 tramos de texto del cuerpo y de las tablas en Calibri 11.
+  OK  Fuente: 20 tramos de texto del cuerpo y de las tablas en Calibri 11.
   OK  Encabezado: «Boletín de amortización del inmovilizado material», Calibri 9, a la derecha.
   OK  Título: estilo Título, negrita y centrado.
-  OK  Párrafos: 17 justificados; estilos usados: Apartado largo (4), Enunciado (6), Enunciado se pide (4), Heading 1 (3), Title (1).
+  OK  Párrafos: 18 justificados; estilos usados: Apartado largo (4), Enunciado (7), Enunciado se pide (4), Heading 1 (3), Title (1).
   OK  Tablas: 0 de asiento (6 columnas, variante A) y 0 de cuadro; bordes simples negros de grosor ≤ 1 pt, sin sombreado.
-  OK  Enunciados: los 18 párrafos de ALUMNO aparecen idénticos y en el mismo orden en PROFESOR.
+  OK  Enunciados: los 19 párrafos de ALUMNO aparecen idénticos y en el mismo orden en PROFESOR.
   OK  Fugas: sin tablas de asiento; sin comentarios, notas, control de cambios, texto oculto, cuadros de texto, imágenes, códigos de campo, hipervínculos, marcadores, variables de documento, tablas anidadas ni controles de contenido; propiedades sin autor, empresa, administrador ni personalizadas, y con el título previsto; cabecera y pie solo con el texto previsto; 8 textos del solucionario buscados y ninguno presente.
 Resultado: CORRECTO
 

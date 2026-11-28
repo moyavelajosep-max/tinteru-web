@@ -8,7 +8,7 @@ verificar_eco.py v0.1.7 · economia.json · 3 ejercicios
     A (estático): 2,50 años ≈ 2 años, 6 meses y 0 días (cobros repartidos por igual dentro del año; meses de 30 días)
     B (estático): 2,33 años ≈ 2 años, 4 meses y 0 días (cobros repartidos por igual dentro del año; meses de 30 días)
 --- Ejercicio 3 (tir): OK
-    TIR: tipo que hace VAN = 0 en −40.000 + 22.000 / (1 + r)^1 + 24.200 / (1 + r)^2 → r = 10 % (bisección, error < 10⁻¹⁰ puntos)
+    TIR: tipo que hace VAN = 0 en −40.000 + 22.000 / (1 + r)^1 + 24.200 / (1 + r)^2 → r = 10 % (calculada por programa)
     Con dos años: ecuación de segundo grado en (1 + r); se toma la raíz positiva.
     Se compara la TIR con el tipo exigido (6 %).
 
@@ -20,8 +20,8 @@ QUÉ COMPRUEBA Y QUÉ NO
   No comprueba: la teoría, la redacción, las interpretaciones, que el enunciado pida exactamente eso ni la clasificación de las partidas: lo revisa el docente. Fórmulas: convención docente habitual (ver PACK.md).
 
 DOCX
-  PROFESOR: /home/claude/regen3/eco/Examen_practico_inversiones_PROFESOR.docx
-  ALUMNO: /home/claude/regen3/eco/Examen_practico_inversiones_ALUMNO.docx
+  PROFESOR: /home/claude/regen4/eco/Examen_practico_inversiones_PROFESOR.docx
+  ALUMNO: /home/claude/regen4/eco/Examen_practico_inversiones_ALUMNO.docx
   Control de fugas del ALUMNO: con el control común de la skill
 
 RESULTADO: código 0 · APTO: todas las soluciones coinciden con el recálculo.

@@ -48,19 +48,20 @@ Qué NO comprueba el motor: el razonamiento escrito con palabras, que el tipo de
     ALUMNO   Divide x³ + 2x² − 5x − 6 entre x + 1 por la regla de Ruffini.
     PROFESOR Ruffini con a = −1: coeficientes 1, 2, −5, −6; fila intermedia −1, −1, 6; resultado 1, 1, −6 | resto 0.
     PROFESOR Solución: cociente x² + x − 6; resto 0.
+    PROFESOR ¿Es divisible? Sí: el resto es 0.
 
 == generar_documento.py (núcleo)
 Operaciones escritas en el texto («a + b = c», «x % de y = z»): 5 recalculadas y correctas.
 AVISO: las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban; solo «calculos» y las operaciones escritas con «=».
 Cálculos declarados: 10 recalculados y correctos.
 Idioma de corrección del Word: es-ES (por defecto: sin metadatos.idioma)
-Escrito /home/claude/regen3/mat/Repaso_3ESO_ALUMNO.docx
-Escrito /home/claude/regen3/mat/Repaso_3ESO_PROFESOR.docx
+Escrito /home/claude/regen4/mat/Repaso_3ESO_ALUMNO.docx
+Escrito /home/claude/regen4/mat/Repaso_3ESO_PROFESOR.docx
 
 == comprobar_documento.py PROFESOR
 COMPROBACIÓN DE Repaso_3ESO_PROFESOR.docx (versión PROFESOR)
 ----------------------------------------------------------------------
-  OK  Fuente: los 41 tramos de texto están en Calibri.
+  OK  Fuente: los 42 tramos de texto están en Calibri.
   OK  Tamaño del cuerpo: 11.0 puntos en todos los párrafos normales y listas.
   OK  Título: uno, con estilo de título.
   OK  Niveles: 6 apartados con estilo de título real (no texto plano en negrita).
@@ -85,7 +86,7 @@ COMPROBACIÓN DE Repaso_3ESO_ALUMNO.docx (versión ALUMNO)
   OK  Operaciones escritas en el texto: 5 recalculadas y correctas.
   OK  Idioma de corrección del Word: es-ES (metadatos.idioma).
   OK  Enunciados: los 16 párrafos de ALUMNO aparecen idénticos y en el mismo orden en PROFESOR.
-  OK  Fugas: sin comentarios, notas, control de cambios, texto oculto, cuadros de texto, imágenes, códigos de campo, hipervínculos, marcadores, variables de documento, tablas anidadas ni controles de contenido; propiedades sin autor, empresa, administrador ni personalizadas, y con el título previsto; cabecera y pie solo con el texto previsto; 24 textos del solucionario buscados y ninguno presente; ningún párrafo ajeno al contenido del alumno.
+  OK  Fugas: sin comentarios, notas, control de cambios, texto oculto, cuadros de texto, imágenes, códigos de campo, hipervínculos, marcadores, variables de documento, tablas anidadas ni controles de contenido; propiedades sin autor, empresa, administrador ni personalizadas, y con el título previsto; cabecera y pie solo con el texto previsto; 25 textos del solucionario buscados y ninguno presente; ningún párrafo ajeno al contenido del alumno.
   ADVERTENCIA [CIFRAS_SUELTAS] Las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban con programas: díselo al docente.
 Resultado: CORRECTO
 
