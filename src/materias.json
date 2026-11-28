@@ -14,6 +14,7 @@
       "Que cada asiento cuadre, y el conjunto",
       "IVA igual a base por tipo",
       "Intereses y cuadro del préstamo francés",
+      "Cuotas y cuadros de amortización lineal",
       "Que la operación escrita dé el importe",
       "Que las fechas existan"
     ],
@@ -129,7 +130,7 @@
     "niveles_sobre": "Economía de la Empresa y Empresa y Diseño de Modelos de Negocio · Bachillerato y FP",
     "ejemplo": {
       "h2": "Un examen de selección de inversiones, tal como sale",
-      "texto": "Tres ejercicios puntuados sobre 10: VAN de dos proyectos, plazo de recuperación y TIR, con una empresa inventada. Son los dos Word que recibirías: el examen para tu alumnado y el solucionario con cada cálculo desarrollado.",
+      "texto": "Tres ejercicios puntuados sobre 10: VAN de dos proyectos, plazo de recuperación y TIR de un proyecto a dos años, con una empresa inventada. Son los dos Word que recibirías: el examen para tu alumnado y el solucionario con el desarrollo y la respuesta razonada.",
       "comprobado": "El programa rehízo los tres ejercicios y los dio por buenos.",
       "a": "ejemplos/economia-examen-alumnado.docx",
       "s": "ejemplos/economia-examen-solucionario.docx",
@@ -142,7 +143,7 @@
     "id": "matematicas",
     "archivo": "matematicas.html",
     "nombre": "Matemáticas",
-    "niveles": "ESO y Bachillerato",
+    "niveles": "ESO y parte de Bachillerato",
     "titulo": "Boletines de Matemáticas con IA y solución comprobada · Tinteru",
     "descripcion": "Boletines y exámenes de Matemáticas para ESO y Bachillerato: un programa rehace el resultado de cada ejercicio de forma exacta. Versión de prueba.",
     "h1": "Boletines de Matemáticas con IA. Cada resultado <span class=\"resalte\">lo rehace un programa</span>.",
@@ -170,7 +171,7 @@
       "Inecuaciones"
     ],
     "pides": "«Un boletín de diez ecuaciones de segundo grado para 3.º de ESO, con las soluciones paso a paso.»",
-    "pregunta": "Por ejemplo, para qué curso es y cuántos ejercicios quieres.",
+    "pregunta": "Por ejemplo, si quieres las soluciones en fracción o con decimales.",
     "rehace": "El resultado de cada ejercicio y los pasos de cálculo que se pueden comprobar. Si pides algo que no sabe comprobar, te lo dice antes.",
     "hoja": {
       "titulo": "Boletín 5 · Ecuaciones de segundo grado",
@@ -208,12 +209,12 @@
     },
     "ejemplo": {
       "h2": "Un boletín de repaso de 3.º de ESO, tal como sale",
-      "texto": "Cinco ejercicios: fracciones, porcentajes encadenados, una ecuación de segundo grado, un sistema con enunciado y un polinomio. Son los dos Word que recibirías: la copia para tu alumnado y el solucionario paso a paso.",
-      "comprobado": "El programa hizo 23 comprobaciones sobre este boletín y lo dio por bueno.",
+      "texto": "Seis ejercicios: fracciones, porcentajes encadenados, dos ecuaciones de segundo grado (una con raíces), un sistema con enunciado y un polinomio por Ruffini. Son los dos Word que recibirías: la copia para tu alumnado y el solucionario paso a paso.",
+      "comprobado": "El programa hizo 28 comprobaciones sobre este boletín y lo dio por bueno.",
       "a": "ejemplos/matematicas-boletin-alumnado.docx",
       "s": "ejemplos/matematicas-boletin-solucionario.docx",
       "img": "img/ejemplo-matematicas.png",
-      "alt": "Primera página del solucionario: operaciones con fracciones, porcentajes encadenados, una ecuación de segundo grado con su discriminante y un sistema de dos ecuaciones, con los pasos de cada ejercicio.",
+      "alt": "Primera página del solucionario: fracciones, porcentajes encadenados y dos ecuaciones de segundo grado, una de ellas con soluciones 2 más raíz de 3 y 2 menos raíz de 3, con los pasos de cada ejercicio.",
       "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados."
     }
   },

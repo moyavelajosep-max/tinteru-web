@@ -2,14 +2,14 @@ INFORME DE VALIDACIÓN — Boletín de amortización del inmovilizado material
 ======================================================================
 Asientos revisados: 4   Descuadrados: 0
 Cuadros de amortización recalculados: 0
-Total DEBE: 27.822,50   Total HABER: 27.822,50   Cuadre global: SÍ
+Total DEBE: 29.082,00   Total HABER: 29.082,00   Cuadre global: SÍ
 Errores: 0   Advertencias: 0   Notas: 0
 Resultado: APTO para generar
 
 
 COMPROBACIÓN DE Boletin_amortizacion_PROFESOR_varA.docx (versión PROFESOR, variante A)
 ----------------------------------------------------------------------
-  OK  Fuente: 148 tramos de texto del cuerpo y de las tablas en Calibri 11.
+  OK  Fuente: 140 tramos de texto del cuerpo y de las tablas en Calibri 11.
   OK  Encabezado: «Boletín de amortización del inmovilizado material · Solucionario», Calibri 9, a la derecha.
   OK  Título: estilo Título, negrita y centrado.
   OK  Párrafos: 31 justificados; estilos usados: Apartado largo (8), Enunciado (6), Enunciado se pide (4), Explicación (8), Heading 1 (3), Separador de tablas (2), Title (1), Título asiento (2).

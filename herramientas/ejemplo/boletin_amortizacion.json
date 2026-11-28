@@ -11,7 +11,7 @@
       "titulo": "Ejercicio 1",
       "tipo_operacion": "compras",
       "enunciado": [
-        "TALLERES ARNELA, SL compra el 01/04/20X0 una máquina por 18.500 €, más el 21 % de IVA, que entra en funcionamiento ese mismo día. Le estima una vida útil de 10 años, sin valor residual, y la amortiza de forma lineal, por meses completos."
+        "TALLERES ARNELA, SL compra el 01/04/20X0 una máquina por 19.200 €, más el 21 % de IVA. La máquina entra en funcionamiento ese mismo día. Le estima una vida útil de 8 años, sin valor residual, y la amortiza de forma lineal, por meses completos."
       ],
       "se_pide": [
         "Contabiliza las operaciones en el libro diario.",
@@ -19,8 +19,8 @@
       ],
       "apartados_son": "operaciones",
       "cuadro_inmovilizado": {
-        "valor": "18500",
-        "vida": "10",
+        "valor": "19200",
+        "vida": "8",
         "residual": "0",
         "meses": "9",
         "rotulo": "Cuadro de amortización de la máquina",
@@ -33,9 +33,7 @@
           "20X5",
           "20X6",
           "20X7",
-          "20X8",
-          "20X9",
-          "20Y0"
+          "20X8"
         ]
       },
       "apartados": [
@@ -50,17 +48,17 @@
                   "lado": "D",
                   "cuenta": "213",
                   "nombre": "Maquinaria",
-                  "importe": "18500"
+                  "importe": "19200"
                 },
                 {
                   "lado": "D",
                   "cuenta": "472",
                   "nombre": "H.P. IVA soportado",
-                  "importe": "3885",
+                  "importe": "4032",
                   "calculo": {
                     "tipo": "iva",
                     "porcentaje": "21",
-                    "base": "18500",
+                    "base": "19200",
                     "mostrar": true
                   }
                 },
@@ -68,7 +66,7 @@
                   "lado": "H",
                   "cuenta": "572",
                   "nombre": "Bancos e instituciones de crédito c/c vista, euros",
-                  "importe": "22385"
+                  "importe": "23232"
                 }
               ],
               "explicacion": [
@@ -88,11 +86,11 @@
                   "lado": "D",
                   "cuenta": "681",
                   "nombre": "Amortización del inmovilizado material",
-                  "importe": "1387.50",
+                  "importe": "1800",
                   "calculo": {
                     "tipo": "amortizacion_lineal",
-                    "valor": "18500",
-                    "vida": "10",
+                    "valor": "19200",
+                    "vida": "8",
                     "meses": "9",
                     "mostrar": true
                   }
@@ -101,11 +99,11 @@
                   "lado": "H",
                   "cuenta": "2813",
                   "nombre": "Amortización acumulada de maquinaria",
-                  "importe": "1387.50"
+                  "importe": "1800"
                 }
               ],
               "explicacion": [
-                "En 20X0 la máquina solo funciona 9 meses, de abril a diciembre."
+                "La cuota de un año completo es 19.200 / 8 = 2.400 €. En 20X0 la máquina solo funciona 9 meses, de abril a diciembre; los 3 meses que faltan se amortizan en 20X8."
               ]
             }
           ]
@@ -116,7 +114,7 @@
       "titulo": "Ejercicio 2",
       "tipo_operacion": "gastos",
       "enunciado": [
-        "GESTORÍA BRETEMA, SL puso en funcionamiento el 01/07/20X0 unos ordenadores que le costaron 6.000 €. Les estima una vida útil de 4 años, sin valor residual, y los amortiza de forma lineal, por meses completos."
+        "GESTORÍA BRETEMA, SL puso en funcionamiento el 01/07/20X0 unos ordenadores que le costaron 6.000 €, sin IVA. Les estima una vida útil de 4 años, sin valor residual, y los amortiza de forma lineal, por meses completos."
       ],
       "se_pide": [
         "Contabiliza la operación en el libro diario."
@@ -162,7 +160,7 @@
       "titulo": "Ejercicio 3",
       "tipo_operacion": "gastos",
       "enunciado": [
-        "TRANSPORTES RIBEIRA, SL puso en funcionamiento el 01/01/20X0 una furgoneta que le costó 31.400 €. Le estima una vida útil de 8 años y un valor residual de 5.000 €, y la amortiza de forma lineal."
+        "TRANSPORTES RIBEIRA, SL puso en funcionamiento el 01/01/20X0 una furgoneta que le costó 31.400 €, sin IVA. Le estima una vida útil de 8 años y un valor residual de 5.000 €, y la amortiza de forma lineal."
       ],
       "se_pide": [
         "Contabiliza la operación en el libro diario.",

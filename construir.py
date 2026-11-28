@@ -133,6 +133,9 @@ def formulario(cfg, tipo, raiz):
     cierre = "Sin ofertas de cursos ni de temarios." if tipo == "opos" else "No se cede ni se vende y no lleva publicidad de terceros."
     p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>. Después, como mucho un correo cada dos semanas, y te das de baja desde cualquiera de ellos. '
              f'Solo te pedimos el correo. {cierre}</p>')
+    if tipo == "opos":
+        p[-1] = ('<p class="micro">Te llegará un correo para <strong>confirmar</strong>. Después te escribiremos solo cuando haya algo que contar, como mucho cada dos semanas, '
+                 'y te das de baja desde cualquier correo. Solo te pedimos el correo. Sin ofertas de cursos ni de temarios.</p>')
     capa = ('<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: {{titular.nombre}} (Tinteru). '
             'Para qué: escribirte lo que hayas marcado. Base: tu consentimiento, que puedes retirar cuando quieras. '
             'Quién más los trata: el proveedor de correo ({{formulario.proveedor}}), por encargo nuestro. '
@@ -324,7 +327,7 @@ def pagina_materia(m):
     <h1 id="t-portada">{m["h1"]}</h1>
     <p class="sub">{m["sub"]}</p>
     <div class="acciones"><a class="boton" href="#lista">Avísame cuando abra la prueba</a><a class="boton claro" href="#comprueba">Ver qué comprueba</a></div>
-    <p class="hoy">Funciona dentro de tu cuenta de Claude o ChatGPT. Versión de prueba: te avisamos cuando abra la de {m["nombre"]}.</p>
+    <p class="hoy">Versión de prueba: te avisamos cuando abra la de {m["nombre"]}. Para apuntarte basta tu correo; para usarlo hará falta una cuenta de Claude o ChatGPT.</p>
     {{{{PRUEBA_LINEA}}}}
   </div>
   <div class="hoja-marco">{hoja_html(m)}</div>

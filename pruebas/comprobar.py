@@ -197,7 +197,7 @@ _f = lambda x: 6 * x * x + x - 2
 paso("6x² + x − 2 se anula en 1/2 y en −2/3, y en 2/3 vale 4/3", _f(Fr(1, 2)) == 0 and _f(Fr(-2, 3)) == 0 and _f(Fr(2, 3)) == Fr(4, 3) and 1 + 48 == 49)
 from decimal import Decimal as _D, ROUND_HALF_UP as _R
 _r = lambda x: x.quantize(_D("0.01"), _R)
-paso("ejemplo de amortización: 1.387,50 · 750,00 · 3.300,00 · IVA 3.885,00", _r(_D(18500) / 10 * 9 / 12) == _D("1387.50") and _r(_D(6000) / 4 * 6 / 12) == _D("750.00") and _r((_D(31400) - 5000) / 8) == _D("3300.00") and _r(_D(18500) * 21 / 100) == _D("3885.00"))
+paso("ejemplo de amortización: 1.800,00 · 750,00 · 3.300,00 · IVA 4.032,00", _r(_D(19200) / 8 * 9 / 12) == _D("1800.00") and _r(_D(6000) / 4 * 6 / 12) == _D("750.00") and _r((_D(31400) - 5000) / 8) == _D("3300.00") and _r(_D(19200) * 21 / 100) == _D("4032.00"))
 
 for texto in ("210,00", "1.210,00", "600 unidades", "x = 1/2 y x = −2/3", "72 km/h = 20 m/s", "5 minutos por ejercicio", "420,00", "2.420,00", "= 300 m", "600 × (50 − 30) = 12.000"):
     paso(f"la web dice «{texto}»", texto in todo)

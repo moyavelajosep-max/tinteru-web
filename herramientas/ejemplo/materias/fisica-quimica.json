@@ -1,28 +1,161 @@
-{"metadatos": {"titulo": "Relación de problemas: cinemática (MRU, MRUA y caída libre)", "subtitulo": "Ejemplo con datos inventados",
-  "nombre_archivo": "Problemas_cinematica", "encabezado": "Física y Química 4.º ESO · Ejemplo con datos inventados",
-  "instrucciones": "Datos: g = 9,8 m/s². Da los resultados con tres cifras significativas. Criterio de signos: sentido del movimiento positivo; en vertical, hacia arriba positivo.",
-  "opciones": {"g": "9.8", "cifras": 3}},
+{
+ "metadatos": {
+  "titulo": "Relación de problemas: cinemática (MRU, MRUA y caída libre)",
+  "nombre_archivo": "Problemas_cinematica",
+  "encabezado": "Física y Química 4.º ESO · Ejemplo con datos inventados",
+  "instrucciones": "Datos: g = 9,8 m/s². Redondea los resultados a tres cifras significativas. Criterio de signos: sentido del movimiento positivo; en vertical, hacia arriba positivo. Se desprecia el rozamiento con el aire.",
+  "opciones": {
+   "g": "9.8",
+   "cifras": 3
+  }
+ },
  "ejercicios_fq": [
-  {"tipo": "conversion", "enunciado": "Un tren de alta velocidad circula a {valor}. Expresa su velocidad en m/s.", "datos": {"valor": "108 km/h"}, "a": "m/s",
-   "pasos": [{"texto": "Factores de conversión:", "calculo": "108*1000/3600", "resultado": "30", "unidad": "m/s"}],
-   "propuesta": {"resultado": "30.0 m/s"}},
-  {"tipo": "mru", "enunciado": "Un autobús de línea recorre 240 km por autovía a una velocidad constante de 80 km/h. ¿Cuánto tarda en horas?", "datos": {"x": "240 km", "v": "80 km/h"},
-   "unidades": {"t": "h"}, "pasos": [{"texto": "t = Δx / v:", "calculo": "240/80", "resultado": "3", "unidad": "h"}],
-   "propuesta": {"t": "3.00 h"}},
-  {"tipo": "mrua", "enunciado": "Un coche circula a {v0} y frena de forma uniforme hasta pararse en {t}. Calcula la aceleración y la distancia que recorre mientras frena.", "datos": {"v0": "25 m/s", "v": "0 m/s", "t": "5 s"},
-   "pasos": [{"texto": "a = (v − v₀) / t:", "calculo": "(0-25)/5", "resultado": "-5", "unidad": "m/s²"},
-             {"texto": "x = v₀ · t + a · t² / 2:", "calculo": "25*5 + (-5)*5^2/2", "resultado": "62.5", "unidad": "m"}],
-   "propuesta": {"a": "-5.00 m/s^2", "x": "62.5 m"}},
-  {"tipo": "mrua", "enunciado": "Una moto parte del reposo y alcanza {v} en {t}. Calcula su aceleración y el espacio recorrido en ese tiempo.", "datos": {"v0": "0 m/s", "v": "20 m/s", "t": "8 s"},
-   "pasos": [{"texto": "a = (v − v₀) / t:", "calculo": "20/8", "resultado": "2.5", "unidad": "m/s²"},
-             {"texto": "x = a · t² / 2:", "calculo": "2.5*8^2/2", "resultado": "80", "unidad": "m"}],
-   "propuesta": {"a": "2.50 m/s^2", "x": "80.0 m"}},
-  {"tipo": "caida_libre", "enunciado": "Una maceta cae desde una terraza situada a {h} de altura. ¿Cuánto tarda en llegar al suelo y con qué velocidad llega?", "datos": {"h": "45 m", "v0": "0 m/s"},
-   "pasos": [{"texto": "t = √(2h / g):", "calculo": "sqrt(2*45/9.8)", "resultado": "3.03", "unidad": "s"},
-             {"texto": "v = −g · t:", "calculo": "-9.8*sqrt(2*45/9.8)", "resultado": "-29.7", "unidad": "m/s"}],
-   "propuesta": {"t": "3.03 s", "v": "-29.7 m/s"}},
-  {"tipo": "caida_libre", "enunciado": "Se lanza una pelota verticalmente hacia arriba desde el suelo con una velocidad de {v0}. Calcula la altura máxima que alcanza y el tiempo que tarda en llegar a ella.", "datos": {"h": "0 m", "v0": "15 m/s"},
-   "pasos": [{"texto": "Tiempo de subida, t = v₀ / g:", "calculo": "15/9.8", "resultado": "1.53", "unidad": "s"},
-             {"texto": "h máx = v₀² / (2g):", "calculo": "15^2/(2*9.8)", "resultado": "11.5", "unidad": "m"}],
-   "propuesta": {"hmax": "11.5 m", "tsub": "1.53 s"}}
- ]}
+  {
+   "tipo": "conversion",
+   "enunciado": "Un tren regional circula a {valor}. Expresa su velocidad en m/s.",
+   "datos": {
+    "valor": "108 km/h"
+   },
+   "a": "m/s",
+   "pasos": [
+    {
+     "texto": "Factores de conversión:",
+     "calculo": "108*1000/3600",
+     "resultado": "30",
+     "unidad": "m/s"
+    }
+   ],
+   "propuesta": {
+    "resultado": "30.0 m/s"
+   }
+  },
+  {
+   "tipo": "mru",
+   "enunciado": "Un autobús de línea recorre 240 km por autovía a una velocidad constante de 80 km/h. ¿Cuánto tiempo tarda? Exprésalo en horas.",
+   "datos": {
+    "x": "240 km",
+    "v": "80 km/h"
+   },
+   "unidades": {
+    "t": "h"
+   },
+   "pasos": [
+    {
+     "texto": "t = Δx / v:",
+     "calculo": "240/80",
+     "resultado": "3",
+     "unidad": "h"
+    }
+   ],
+   "propuesta": {
+    "t": "3.00 h"
+   }
+  },
+  {
+   "tipo": "mrua",
+   "enunciado": "Un coche circula a {v0} y frena de forma uniforme hasta pararse en {t}. Calcula la aceleración y la distancia que recorre mientras frena.",
+   "datos": {
+    "v0": "25 m/s",
+    "v": "0 m/s",
+    "t": "5 s"
+   },
+   "pasos": [
+    {
+     "texto": "a = (v − v₀) / t:",
+     "calculo": "(0-25)/5",
+     "resultado": "-5",
+     "unidad": "m/s²"
+    },
+    {
+     "texto": "x = v₀ · t + a · t² / 2:",
+     "calculo": "25*5 + (-5)*5^2/2",
+     "resultado": "62.5",
+     "unidad": "m"
+    }
+   ],
+   "propuesta": {
+    "a": "-5.00 m/s^2",
+    "x": "62.5 m"
+   }
+  },
+  {
+   "tipo": "mrua",
+   "enunciado": "Una moto parte del reposo y alcanza {v} en {t}. Calcula su aceleración y el espacio recorrido en ese tiempo.",
+   "datos": {
+    "v0": "0 m/s",
+    "v": "20 m/s",
+    "t": "8 s"
+   },
+   "pasos": [
+    {
+     "texto": "a = (v − v₀) / t:",
+     "calculo": "20/8",
+     "resultado": "2.5",
+     "unidad": "m/s²"
+    },
+    {
+     "texto": "x = a · t² / 2:",
+     "calculo": "2.5*8^2/2",
+     "resultado": "80",
+     "unidad": "m"
+    }
+   ],
+   "propuesta": {
+    "a": "2.50 m/s^2",
+    "x": "80.0 m"
+   }
+  },
+  {
+   "tipo": "caida_libre",
+   "enunciado": "Una maceta se cae, sin velocidad inicial, desde una terraza situada a {h} de altura. ¿Cuánto tarda en llegar al suelo y con qué velocidad llega?",
+   "datos": {
+    "h": "45 m",
+    "v0": "0 m/s"
+   },
+   "pasos": [
+    {
+     "texto": "t = √(2h / g):",
+     "calculo": "sqrt(2*45/9.8)",
+     "resultado": "3.03",
+     "unidad": "s"
+    },
+    {
+     "texto": "v = −g · t:",
+     "calculo": "-9.8*sqrt(2*45/9.8)",
+     "resultado": "-29.7",
+     "unidad": "m/s"
+    }
+   ],
+   "propuesta": {
+    "t": "3.03 s",
+    "v": "-29.7 m/s"
+   }
+  },
+  {
+   "tipo": "caida_libre",
+   "enunciado": "Se lanza una pelota verticalmente hacia arriba desde el suelo con una velocidad de {v0}. Calcula la altura máxima que alcanza y el tiempo que tarda en llegar a ella.",
+   "datos": {
+    "h": "0 m",
+    "v0": "15 m/s"
+   },
+   "pasos": [
+    {
+     "texto": "Tiempo de subida, t = v₀ / g:",
+     "calculo": "15/9.8",
+     "resultado": "1.53",
+     "unidad": "s"
+    },
+    {
+     "texto": "h máx = v₀² / (2g):",
+     "calculo": "15^2/(2*9.8)",
+     "resultado": "11.5",
+     "unidad": "m"
+    }
+   ],
+   "propuesta": {
+    "hmax": "11.5 m",
+    "tsub": "1.53 s"
+   }
+  }
+ ]
+}

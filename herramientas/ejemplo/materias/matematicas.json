@@ -3,12 +3,12 @@
   "titulo": "Boletín de repaso · 3.º ESO",
   "nombre_archivo": "Repaso_3ESO",
   "encabezado": "Matemáticas 3.º ESO",
-  "instrucciones": "Resuelve los ejercicios en tu cuaderno y explica cada paso."
+  "instrucciones": "Explica cada paso."
  },
  "ejercicios_mat": [
   {
    "tipo": "operacion",
-   "puntos": "2",
+   "puntos": "1",
    "enunciado": "Calcula y simplifica el resultado: {expresion}",
    "expresion": "(2/3 - 1/4) * 6/5 + 1/2",
    "opciones": {
@@ -38,7 +38,7 @@
   {
    "tipo": "porcentaje",
    "calculo": "variaciones",
-   "puntos": "2",
+   "puntos": "1",
    "dinero": true,
    "enunciado": "Unas zapatillas cuestan 64 €. En enero se rebajan un 25 % y en febrero se rebaja otro 10 % sobre el precio de enero. ¿Cuánto cuestan en febrero? ¿Qué porcentaje se ha rebajado en total?",
    "inicial": "64",
@@ -97,10 +97,36 @@
    }
   },
   {
+   "tipo": "ecuacion",
+   "puntos": "2",
+   "enunciado": "Resuelve la ecuación y deja las soluciones en forma exacta: {ecuacion}",
+   "ecuacion": "x^2 - 4x + 1 = 0",
+   "pasos": [
+    {
+     "texto": "Coeficientes: a = 1, b = −4, c = 1."
+    },
+    {
+     "texto": "Discriminante:",
+     "calculo": "(-4)^2 - 4*1*1",
+     "resultado": "12"
+    },
+    {
+     "texto": "Como √12 = 2√3, las soluciones son (4 ± 2√3)/2."
+    }
+   ],
+   "propuesta": {
+    "discriminante": "12",
+    "soluciones": [
+     "2 + sqrt(3)",
+     "2 - sqrt(3)"
+    ]
+   }
+  },
+  {
    "tipo": "sistema",
    "puntos": "2",
    "enunciado": [
-    "En una granja hay gallinas y conejos. Si se cuentan las cabezas hay 30 y si se cuentan las patas hay 84. Plantea el sistema (x gallinas, y conejos) y resuélvelo:",
+    "En una granja hay gallinas y conejos. Si se cuentan las cabezas hay 30 y si se cuentan las patas hay 84. Si x son las gallinas e y los conejos, el sistema es este. Resuélvelo y di cuántos animales hay de cada clase:",
     "{ecuaciones}"
    ],
    "incognitas": [
@@ -113,8 +139,17 @@
    ],
    "pasos": [
     {
-     "texto": "Despejamos x en la primera y sustituimos:",
+     "texto": "Despejamos x en la primera: x = 30 − y. Sustituimos en la segunda:",
      "ecuacion": "2(30 - y) + 4y = 84"
+    },
+    {
+     "texto": "Quitamos el paréntesis y agrupamos:",
+     "ecuacion": "2y = 24"
+    },
+    {
+     "texto": "Así que y vale 12, y x vale:",
+     "calculo": "30 - 12",
+     "resultado": "18"
     }
    ],
    "propuesta": {
@@ -130,7 +165,7 @@
    "tipo": "polinomio",
    "operacion": "ruffini",
    "puntos": "2",
-   "enunciado": "Divide {dividendo} entre {divisor} por la regla de Ruffini. ¿Es divisible?",
+   "enunciado": "Divide {dividendo} entre {divisor} por la regla de Ruffini.",
    "dividendo": "x^3 + 2x^2 - 5x - 6",
    "divisor": "x + 1",
    "propuesta": {
