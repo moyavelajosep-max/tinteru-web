@@ -87,7 +87,8 @@ MATERIAS_FORM = [("ayf", "Administración y Finanzas (FP)"), ("economia", "Econo
 
 def formulario(cfg, tipo, raiz):
     f = cfg["formulario"]
-    activo = bool(f["action"])
+    activo = bool(f["action"]) and f.get("activo", True)
+    extra = f.get("campos_extra", True)
     e = html.escape
     materia = None
     if tipo.startswith("materia:"):
@@ -95,18 +96,24 @@ def formulario(cfg, tipo, raiz):
     titulos = {"general": "Apúntate a la lista de espera", "docentes": "Apúntate a la lista de docentes", "opos": "Apúntate a la lista de opositores"}
     if materia:
         titulos["docentes"] = "Apúntate a la lista de " + dict(MATERIAS_FORM)[materia].replace(" (FP)", "")
-    p = [f'<form class="alta" action="{e(f["action"]) if activo else "#"}" method="post" aria-labelledby="lista-f">',
+    p = [f'<form class="alta" action="{e(f["action"]) if f["action"] else "#"}" method="post" aria-labelledby="lista-f">',
          f'<h3 id="lista-f">{titulos[tipo]}</h3>']
-    if not activo:
+    if not f["action"]:
         p.append('<p class="rotulo">[[P: el formulario todavía no envía nada; falta conectar el proveedor de correo]]</p>')
+    elif not activo:
+        p.append('<p class="rotulo">[[P: formulario conectado al proveedor pero desactivado: falta activar la doble confirmación y hacer la prueba de alta]]</p>')
     p.append(f'<label for="correo">Tu correo</label><input id="correo" name="{e(f["campo_correo"])}" type="email" autocomplete="email" required>')
-    if tipo == "general":
+    if not extra:
+        pass
+    elif tipo == "general":
         p.append(f'<label for="interes">¿Qué te interesa?</label><select id="interes" name="{e(f["campo_interes"])}" required>'
                  '<option value="">Elige una opción</option><option value="docentes">1 · Doy clase (Tinteru Docentes)</option>'
                  '<option value="opos">2 · Preparo oposiciones (Tinteru Opos)</option><option value="ambos">3 · Las dos cosas</option></select>')
     else:
         p.append(f'<input type="hidden" name="{e(f["campo_interes"])}" value="{tipo}">')
-    if materia:
+    if not extra:
+        pass
+    elif materia:
         p.append(f'<input type="hidden" name="{e(f["campo_especialidad"])}" value="{e(materia)}">')
     elif tipo == "docentes":
         ops = "".join(f'<option value="{k}">{i} · {t}</option>' for i, (k, t) in enumerate(MATERIAS_FORM, 1))
@@ -117,14 +124,17 @@ def formulario(cfg, tipo, raiz):
                  f'<input id="esp" name="{e(f["campo_especialidad"])}" type="text" maxlength="60" autocomplete="off">')
         p.append(f'<label for="cuesta">¿Qué parte de la oposición te cuesta más? <span class="opcional">(opcional)</span></label>'
                  f'<input id="cuesta" name="{e(f["campo_comentario"])}" type="text" maxlength="200" autocomplete="off">')
-    p.append(f'<input type="hidden" name="{e(f["campo_origen"])}" value="" data-origen>')
-    p.append('<div class="trampa" aria-hidden="true"><label for="web2">No rellenes este campo</label><input id="web2" name="web2" type="text" tabindex="-1" autocomplete="off"></div>')
+    if extra:
+        p.append(f'<input type="hidden" name="{e(f["campo_origen"])}" value="" data-origen>')
+    for k, v in f.get("ocultos", {}).items():
+        p.append(f'<input type="hidden" name="{e(k)}" value="{e(v)}">')
+    p.append(f'<div class="trampa" aria-hidden="true"><label for="web2">No rellenes este campo</label><input id="web2" name="{e(f.get("campo_trampa", "web2"))}" type="text" tabindex="-1" autocomplete="off"></div>')
     avisos = {
         "general": "Quiero que Tinteru me avise por correo cuando abra la versión de prueba y me mande las notas del cuaderno de pruebas.",
         "docentes": "Quiero que Tinteru me avise por correo cuando abra la versión de prueba de mi materia y me mande las notas del cuaderno de pruebas.",
         "opos": "Quiero que Tinteru me escriba por correo para contarme qué decide hacer con Tinteru Opos.",
     }
-    segunda = "" if tipo == "opos" else (f'<label class="casilla"><input type="checkbox" name="{e(f["campo_ofertas"])}" value="si"> '
+    segunda = "" if tipo == "opos" or not extra else (f'<label class="casilla"><input type="checkbox" name="{e(f["campo_ofertas"])}" value="si"> '
                                           '<span>Avísame también cuando haya plazas de prueba. <span class="opcional">(opcional)</span></span></label>')
     p.append('<fieldset><legend>Qué quieres recibir</legend>'
              f'<label class="casilla"><input type="checkbox" name="{e(f["campo_consentimiento"])}" value="si" required> <span>{avisos[tipo]} <span class="opcional">(necesaria para apuntarte)</span></span></label>'
@@ -550,6 +560,8 @@ def controles(cfg, paginas, salida, src, problemas):
     if not cfg["borrador"]:
         if not cfg["formulario"]["action"]:
             problemas.append("configuración: modo publicado sin dirección de envío del formulario")
+        elif not cfg["formulario"].get("activo", True):
+            problemas.append("configuración: modo publicado con el formulario desactivado (falta la doble confirmación y la prueba de alta)")
         if not cfg.get("legal_revisado"):
             problemas.append("configuración: modo publicado con los textos legales sin revisar (legal_revisado: false)")
         for k in ("nombre", "nif", "domicilio", "correo"):

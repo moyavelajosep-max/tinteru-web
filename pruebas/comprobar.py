@@ -73,7 +73,8 @@ with tempfile.TemporaryDirectory() as t:
     paso("ninguna petición a otros sitios (script, hoja, imagen, fuente)", not re.search(r'<(script|img|iframe)\b[^>]*src="https?:', todo) and "fonts.googleapis" not in todo)
     paso("la imagen para compartir mide 1200 × 630 y pesa menos de 300 KB", (out / "img" / "compartir.png").stat().st_size < 300_000)
     paso("gracias y 404 no llevan canónica ni entran en el sitemap", all('rel="canonical"' not in paginas[n] and n not in (out / "sitemap.xml").read_text() for n in ("gracias.html", "404.html")))
-    paso("cada landing de materia manda su materia en un campo oculto", all(f'value="{m}"' in paginas[a] for m, a in (("ayf", "administracion-finanzas.html"), ("economia", "economia.html"), ("matematicas", "matematicas.html"), ("fyq", "fisica-quimica.html"))))
+    _extra = json.loads((WEB / "sitio.config.json").read_text(encoding="utf-8"))["formulario"].get("campos_extra", True)
+    paso("cada landing de materia manda su materia en un campo oculto (solo si el proveedor admite campos extra)", (not _extra) or all(f'value="{m}"' in paginas[a] for m, a in (("ayf", "administracion-finanzas.html"), ("economia", "economia.html"), ("matematicas", "matematicas.html"), ("fyq", "fisica-quimica.html"))))
     paso("la portada lleva datos estructurados válidos", json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', paginas["index.html"], re.S).group(1).replace("<\\/", "</"))["@graph"][0]["name"] == "Tinteru")
     paso("ninguna página alude a la docente piloto", not re.search(r"piloto|una docente", todo, re.I))
     css = (out / "css" / "sitio.css").read_text(encoding="utf-8")
@@ -138,7 +139,11 @@ caso("dominio con ruta", "sin ruta", cambiar_cfg=ruta)
 def publicar(c):
     c["borrador"] = False
 caso("publicar sin datos del titular", "sin titular.nif", cambiar_cfg=publicar)
-caso("publicar sin formulario conectado", "sin dirección de envío", cambiar_cfg=publicar)
+def publicar_sin_form(c):
+    c["borrador"] = False
+    c["formulario"]["action"] = ""
+caso("publicar sin formulario conectado", "sin dirección de envío", cambiar_cfg=publicar_sin_form)
+caso("publicar con el formulario desactivado", "formulario desactivado", cambiar_cfg=publicar)
 caso("publicar sin revisión legal", "legales sin revisar", cambiar_cfg=publicar)
 caso("publicar con pendientes en el texto", "pendiente sin resolver", cambiar_cfg=publicar)
 

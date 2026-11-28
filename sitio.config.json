@@ -21,15 +21,24 @@
   },
   "formulario": {
     "_ayuda": "action = dirección de envío del formulario que da el proveedor de correo (con doble confirmación activada). Los nombres de campo se ajustan a los del proveedor.",
-    "proveedor": "",
-    "action": "",
-    "campo_correo": "fields[email]",
+    "proveedor": "Brevo",
+    "action": "https://8e814c6c.sibforms.com/serve/MUIFAJ5SRcMEe-ND1w1sLRMwWgUW0iCq1uKFhudfcl8spxK5sgHq5RYyZ7cXRnDEGPas_f4mwq5sa2xGdgILlaM5W6TQ0Mir69Ls7_6N-Epq0F6ZqiYZ2wU7aH4yj7DNhbdIVxjuXfCtuCoMZynEdC7LHAH1MlxUIRIyRndrpzv3j7wizBPo-8vJVeAYK607x6NolJQWljFu8Rvwng==",
+    "campo_correo": "EMAIL",
     "campo_interes": "fields[interes]",
     "campo_especialidad": "fields[especialidad]",
     "campo_origen": "fields[origen]",
     "campo_ofertas": "fields[ofertas]",
     "campo_consentimiento": "consentimiento",
-    "campo_comentario": "fields[cuesta]"
+    "campo_comentario": "fields[cuesta]",
+    "activo": false,
+    "_ayuda_activo": "false = el formulario sale desactivado aunque haya dirección de envío. Solo se pone true cuando la doble confirmación está activa en Brevo y la prueba de alta ha salido bien. Publicar con false da error.",
+    "campos_extra": false,
+    "_ayuda_campos_extra": "false = solo se envía el correo (Brevo aún no tiene los atributos INTERES, MATERIA, ORIGEN y CUESTA). true = se muestran y envían los demás campos.",
+    "campo_trampa": "email_address_check",
+    "ocultos": {
+      "locale": "es",
+      "html_type": "simple"
+    }
   },
   "encuestas": {
     "docentes": "https://docs.google.com/forms/d/e/1FAIpQLSeqQR3ZG0SMeuMr5T7iWXxjZ6yrX8hfmBwVdMrDvi9Slolo4w/viewform",
