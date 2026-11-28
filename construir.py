@@ -313,7 +313,7 @@ def ejemplo_html(m):
     <p class="acciones"><a class="boton claro" href="{e["a"]}" download>Abrir la copia del alumnado (Word)</a><a class="boton claro" href="{e["s"]}" download>Abrir el solucionario (Word)</a></p>
     <p class="rotulo">{e["pie"]} El enfoque y los textos revísalos como harías con el material de un compañero.</p>
   </div>
-  <figure class="muestra"><a href="{e["img"]}"><img src="{e["img"]}" width="815" height="970" loading="lazy" alt="{html.escape(e["alt"])}"></a><figcaption>Primera página del solucionario. Tócala para verla grande.</figcaption></figure>
+  <figure class="muestra"><a href="{e["img"]}"><img src="{e["img"]}" width="{e.get("ancho", 790)}" height="970" loading="lazy" alt="{html.escape(e["alt"])}"></a><figcaption>Primera página del solucionario. Tócala para verla grande.</figcaption></figure>
 </div></section>'''
 
 

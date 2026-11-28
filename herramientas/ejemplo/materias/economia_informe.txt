@@ -13,7 +13,6 @@ verificar_eco.py v0.1.7 · economia.json · 3 ejercicios
     Se compara la TIR con el tipo exigido (6 %).
 
 HALLAZGOS
-  ADVERTENCIA [DATO_NO_EN_ENUNCIADO] ejercicio 2: estas cifras de «datos» no se ven en el enunciado: proyectos[0].desembolso_inicial = 60.000; proyectos[0].flujos[0] = 20.000; proyectos[0].flujos[1] = 25.000; proyectos[0].flujos[2] = 30.000; proyectos[1].desembolso_inicial = 60.000 …. Coteja datos y enunciado
   NOTA [SUMA_PUNTOS] los puntos suman 10 = puntuacion_total (recalculado)
 
 QUÉ COMPRUEBA Y QUÉ NO
@@ -21,8 +20,8 @@ QUÉ COMPRUEBA Y QUÉ NO
   No comprueba: la teoría, la redacción, las interpretaciones, que el enunciado pida exactamente eso ni la clasificación de las partidas: lo revisa el docente. Fórmulas: convención docente habitual (ver PACK.md).
 
 DOCX
-  PROFESOR: /home/claude/regen/eco/Examen_practico_inversiones_PROFESOR.docx
-  ALUMNO: /home/claude/regen/eco/Examen_practico_inversiones_ALUMNO.docx
+  PROFESOR: /home/claude/regen3/eco/Examen_practico_inversiones_PROFESOR.docx
+  ALUMNO: /home/claude/regen3/eco/Examen_practico_inversiones_ALUMNO.docx
   Control de fugas del ALUMNO: con el control común de la skill
 
 RESULTADO: código 0 · APTO: todas las soluciones coinciden con el recálculo.

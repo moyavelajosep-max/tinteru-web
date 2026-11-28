@@ -45,8 +45,8 @@ Operaciones escritas en el texto («a + b = c», «x % de y = z»): 3 recalculad
 AVISO: las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban; solo «calculos» y las operaciones escritas con «=».
 Cálculos declarados: 5 recalculados y correctos.
 Idioma de corrección del Word: es-ES (por defecto: sin metadatos.idioma)
-Escrito /home/claude/regen/fq/Problemas_cinematica_ALUMNO.docx
-Escrito /home/claude/regen/fq/Problemas_cinematica_PROFESOR.docx
+Escrito /home/claude/regen3/fq/Problemas_cinematica_ALUMNO.docx
+Escrito /home/claude/regen3/fq/Problemas_cinematica_PROFESOR.docx
 
 == comprobar_documento.py PROFESOR
 COMPROBACIÓN DE Problemas_cinematica_PROFESOR.docx (versión PROFESOR)

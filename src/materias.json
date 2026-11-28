@@ -136,7 +136,8 @@
       "s": "ejemplos/economia-examen-solucionario.docx",
       "img": "img/ejemplo-economia.png",
       "alt": "Primera página del solucionario del examen: el VAN de dos hornos con su desarrollo y el plazo de recuperación de cada uno en años, meses y días.",
-      "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados."
+      "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados.",
+      "ancho": 815
     }
   },
   {
@@ -215,7 +216,8 @@
       "s": "ejemplos/matematicas-boletin-solucionario.docx",
       "img": "img/ejemplo-matematicas.png",
       "alt": "Primera página del solucionario: fracciones, porcentajes encadenados y dos ecuaciones de segundo grado, una de ellas con soluciones 2 más raíz de 3 y 2 menos raíz de 3, con los pasos de cada ejercicio.",
-      "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados."
+      "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados.",
+      "ancho": 790
     }
   },
   {
@@ -290,7 +292,8 @@
       "s": "ejemplos/fisica-quimica-problemas-solucionario.docx",
       "img": "img/ejemplo-fisica-quimica.png",
       "alt": "Primera página del solucionario: problemas de cinemática con la fórmula, la sustitución y el resultado con tres cifras significativas y sus unidades.",
-      "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados."
+      "pie": "Preparado por nosotros el 28/11/2026 con la versión 0.4.9-alfa. Datos inventados.",
+      "ancho": 790
     }
   }
 ]

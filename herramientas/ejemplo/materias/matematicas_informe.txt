@@ -54,8 +54,8 @@ Operaciones escritas en el texto («a + b = c», «x % de y = z»): 5 recalculad
 AVISO: las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban; solo «calculos» y las operaciones escritas con «=».
 Cálculos declarados: 10 recalculados y correctos.
 Idioma de corrección del Word: es-ES (por defecto: sin metadatos.idioma)
-Escrito /home/claude/regen/mat/Repaso_3ESO_ALUMNO.docx
-Escrito /home/claude/regen/mat/Repaso_3ESO_PROFESOR.docx
+Escrito /home/claude/regen3/mat/Repaso_3ESO_ALUMNO.docx
+Escrito /home/claude/regen3/mat/Repaso_3ESO_PROFESOR.docx
 
 == comprobar_documento.py PROFESOR
 COMPROBACIÓN DE Repaso_3ESO_PROFESOR.docx (versión PROFESOR)
