@@ -131,7 +131,7 @@ def formulario(cfg, tipo, raiz):
              f'{segunda}</fieldset>')
     p.append(f'<button class="boton" type="submit"{"" if activo else " disabled"}>{"Avísame de lo que se decida" if tipo == "opos" else "Avísame cuando abra la prueba"}</button>')
     cierre = "Sin ofertas de cursos ni de temarios." if tipo == "opos" else "No se cede ni se vende y no lleva publicidad de terceros."
-    p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>. Después, como mucho un correo cada dos semanas, y te das de baja desde cualquiera de ellos. '
+    p.append('<p class="micro">Te llegará un correo para <strong>confirmar</strong>. Los primeros ocho días recibirás tres correos cortos de bienvenida; después, como mucho uno cada dos semanas. Te das de baja desde cualquiera de ellos. '
              f'Solo te pedimos el correo. {cierre}</p>')
     if tipo == "opos":
         p[-1] = ('<p class="micro">Te llegará un correo para <strong>confirmar</strong>. Después te escribiremos solo cuando haya algo que contar, como mucho cada dos semanas, '
@@ -357,6 +357,7 @@ def pagina_materia(m):
   {{{{MARCADOR}}}}
 </div></section>
 {{{{PARCIAL:noes-docentes}}}}
+{{{{PARCIAL:quien-corto}}}}
 {{{{PARCIAL:preguntas-docentes}}}}
 <section class="lista-espera" id="lista" aria-labelledby="t-lista"><div class="ancho dos">
   <div><p class="sobre">Lista de espera · {m["nombre"]}</p><h2 id="t-lista">Te avisamos cuando abra la prueba de {m["nombre"]}</h2>

@@ -325,3 +325,14 @@ ul.lista.x li::before{content:"✕";position:absolute;left:0;color:var(--rojo);f
 .muestra img{display:block;width:100%;height:auto;max-height:34rem;object-fit:cover;object-position:top;border:1px solid var(--linea);border-radius:var(--radio);box-shadow:0 14px 34px rgba(15,23,54,.14);background:#fff}
 .muestra figcaption{font-size:.82rem;color:var(--lapiz);margin-top:.5rem}
 .muestra a{display:block}
+
+/* v0.7 · quién lo hace */
+.quien{display:grid;gap:2rem;align-items:start}
+@media(min-width:56rem){.quien{grid-template-columns:17rem 1fr;gap:3.2rem}}
+.retrato{margin:0;max-width:17rem}
+.retrato img,.hueco-foto{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+.hueco-foto{background:#ece7dc;border:1px dashed #9a927f;display:grid;place-items:center;padding:1rem;text-align:center;font-size:.85rem}
+.retrato figcaption{font-size:.88rem;margin-top:.6rem}
+.pruebas{padding-left:1.2rem;margin:0 0 1.2rem}
+.pruebas li{margin:.45rem 0}
+.firma{font-weight:600}
