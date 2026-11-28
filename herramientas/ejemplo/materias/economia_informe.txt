@@ -1,0 +1,27 @@
+verificar_eco.py v0.1.7 · examen.json · 3 ejercicios
+
+--- Ejercicio 1 (van): OK
+    VAN de A = −60.000 + 20.000 / (1 + 0,05)^1 + 25.000 / (1 + 0,05)^2 + 30.000 / (1 + 0,05)^3 = 7.638,48 €
+    VAN de B = −60.000 + 35.000 / (1 + 0,05)^1 + 20.000 / (1 + 0,05)^2 + 15.000 / (1 + 0,05)^3 = 4.431,49 €
+    Preferido por VAN: A (mayor VAN positivo)
+--- Ejercicio 2 (plazo_recuperacion): OK
+    A (estático): 2,50 años ≈ 2 años, 6 meses y 0 días (cobros repartidos por igual dentro del año; meses de 30 días)
+    B (estático): 2,33 años ≈ 2 años, 4 meses y 0 días (cobros repartidos por igual dentro del año; meses de 30 días)
+--- Ejercicio 3 (tir): OK
+    TIR: tipo que hace VAN = 0 en −40.000 + 15.000 / (1 + r)^1 + 15.000 / (1 + r)^2 + 18.000 / (1 + r)^3 → r = 9,39 % (bisección, error < 10⁻¹⁰ puntos)
+    Se compara la TIR con el tipo exigido (6 %).
+
+HALLAZGOS
+  ADVERTENCIA [DATO_NO_EN_ENUNCIADO] ejercicio 2: estas cifras de «datos» no se ven en el enunciado: proyectos[0].desembolso_inicial = 60.000; proyectos[0].flujos[0] = 20.000; proyectos[0].flujos[1] = 25.000; proyectos[0].flujos[2] = 30.000; proyectos[1].desembolso_inicial = 60.000 …. Coteja datos y enunciado
+  NOTA [SUMA_PUNTOS] los puntos suman 10 = puntuacion_total (recalculado)
+
+QUÉ COMPRUEBA Y QUÉ NO
+  Comprueba: la aritmética de cada resultado pedido con los datos del JSON, las conclusiones numéricas (realizar/rechazar, preferido, apalancamiento) y que las cifras de «datos» se vean en el enunciado (aviso).
+  No comprueba: la teoría, la redacción, las interpretaciones, que el enunciado pida exactamente eso ni la clasificación de las partidas: lo revisa el docente. Fórmulas: convención docente habitual (ver PACK.md).
+
+DOCX
+  PROFESOR: <tmp>/o_eco/Examen_practico_inversiones_PROFESOR.docx
+  ALUMNO: <tmp>/o_eco/Examen_practico_inversiones_ALUMNO.docx
+  Control de fugas del ALUMNO: con el control común de la skill
+
+RESULTADO: código 0 · APTO: todas las soluciones coinciden con el recálculo.

@@ -1,0 +1,112 @@
+{
+ "metadatos": {
+  "titulo": "Examen práctico: selección de inversiones",
+  "encabezado": "Economía de la Empresa 2.º Bachillerato · Ejemplo con datos inventados",
+  "nombre_archivo": "Examen_practico_inversiones",
+  "materia": "Economía de la Empresa",
+  "nivel": "2.º Bachillerato",
+  "idioma": "es-ES",
+  "tipo_documento": "examen",
+  "linea_nombre": true,
+  "puntuacion_total": "10"
+ },
+ "ejercicios_eco": [
+  {
+   "id": "1",
+   "puntos": "4",
+   "tipo": "van",
+   "enunciado": "Ejemplo con datos inventados. Panadería Lamas, S. L. (empresa ficticia) duda entre dos hornos. Cada uno exige un desembolso inicial de 60.000 €. Flujos netos de caja esperados: horno A, 20.000 €, 25.000 € y 30.000 €; horno B, 35.000 €, 20.000 € y 15.000 € (años 1, 2 y 3). El tipo de descuento es del 5 % anual.\na) Calcula el VAN de cada horno.\nb) ¿Qué horno elegirías según el VAN? Razona tu respuesta.",
+   "datos": {
+    "proyectos": [
+     {
+      "nombre": "A",
+      "desembolso_inicial": "60000",
+      "flujos": [
+       "20000",
+       "25000",
+       "30000"
+      ]
+     },
+     {
+      "nombre": "B",
+      "desembolso_inicial": "60000",
+      "flujos": [
+       "35000",
+       "20000",
+       "15000"
+      ]
+     }
+    ],
+    "tasa_pct": "5"
+   },
+   "solucion": {
+    "van": {
+     "A": "7638.48",
+     "B": "4431.49"
+    },
+    "preferido": "A"
+   },
+   "explicacion": "Los dos VAN son positivos, pero el de A es mayor: según el VAN, se elige A.",
+   "lineas_respuesta": 8
+  },
+  {
+   "id": "2",
+   "puntos": "3",
+   "tipo": "plazo_recuperacion",
+   "enunciado": "Con los datos del ejercicio 1:\na) Calcula el plazo de recuperación (método estático) de cada horno, en años, meses y días.\nb) ¿Qué horno se elegiría con este criterio? ¿Coincide con el VAN? Explica por qué puede no coincidir.",
+   "datos": {
+    "proyectos": [
+     {
+      "nombre": "A",
+      "desembolso_inicial": "60000",
+      "flujos": [
+       "20000",
+       "25000",
+       "30000"
+      ]
+     },
+     {
+      "nombre": "B",
+      "desembolso_inicial": "60000",
+      "flujos": [
+       "35000",
+       "20000",
+       "15000"
+      ]
+     }
+    ],
+    "metodo": "estatico"
+   },
+   "solucion": {
+    "anios": {
+     "A": "2.5",
+     "B": "2.33"
+    },
+    "preferido": "B"
+   },
+   "explicacion": "B se recupera antes, pero el plazo de recuperación no tiene en cuenta el valor del dinero en el tiempo ni los flujos posteriores a la recuperación: por eso no coincide con el VAN.",
+   "lineas_respuesta": 8
+  },
+  {
+   "id": "3",
+   "puntos": "3",
+   "tipo": "tir",
+   "enunciado": "Panadería Lamas, S. L. (empresa ficticia) estudia además abrir una cafetería: desembolso inicial de 40.000 € y flujos netos de caja de 15.000 €, 15.000 € y 18.000 € en los años 1, 2 y 3.\na) Calcula la TIR del proyecto.\nb) Si el coste del dinero para la empresa es del 6 %, ¿conviene invertir?",
+   "datos": {
+    "desembolso_inicial": "40000",
+    "flujos": [
+     "15000",
+     "15000",
+     "18000"
+    ],
+    "tasa_pct": "6"
+   },
+   "solucion": {
+    "tir_pct": "9.39",
+    "decision": "realizar"
+   },
+   "explicacion": "La TIR (9,39 %) es mayor que el coste del dinero (6 %): conviene invertir.",
+   "lineas_respuesta": 8
+  }
+ ]
+}

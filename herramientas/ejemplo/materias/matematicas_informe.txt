@@ -1,0 +1,83 @@
+verificar_mat.py 0.1.5-alfa · boletin_es.json
+RESULTADO: APTO (código 0)
+Ejercicios: 5 · comprobaciones correctas: 23
+sympy: no está (no hace falta en esta versión)
+
+Qué comprueba: los resultados de la propuesta y los pasos declarados como comprobables, recalculados de forma exacta (fracciones y raíces exactas; los redondeos, solo al final y con ROUND_HALF_UP).
+Qué NO comprueba el motor: el razonamiento escrito con palabras, que el tipo de ejercicio (directa o inversa, variaciones o combinaciones, la condición de un suceso) sea el que pide la historia del enunciado, la adecuación al curso y al currículo, y los pasos que no estén declarados como comprobables en el JSON. Eso lo revisa el docente.
+
+== NOTA (1)
+  ej. 4 · RESPUESTA_PROBLEMA: la respuesta del problema es texto tuyo: sus cifras no se recalculan; mira que cuadren con las soluciones comprobadas
+
+== Texto comprobado por ejercicio (lo que irá en el documento)
+  ej. 1:
+    ALUMNO   Calcula y simplifica el resultado: (2/3 − 1/4) · 6/5 + 1/2
+    PROFESOR Restamos dentro del paréntesis: 8/12 − 3/12 = 5/12
+    PROFESOR Multiplicamos: 5/12 · 6/5 = 1/2
+    PROFESOR Sumamos: 1/2 + 1/2 = 1
+    PROFESOR Solución: 1.
+  ej. 2:
+    ALUMNO   Unas zapatillas cuestan 64 €. En enero se rebajan un 25 % y en febrero se rebaja otro 10 % sobre el precio de enero. ¿Cuánto cuestan en febrero? ¿Qué porcentaje se ha rebajado en total?
+    PROFESOR Índice de variación total: 0,75 · 0,9 = 0,675
+    PROFESOR Precio en febrero: 64 · 0,675 = 43,2
+    PROFESOR Cantidad final: 43,20 €.
+    PROFESOR Variación total: disminución del 32,5 %.
+  ej. 3:
+    ALUMNO   Resuelve la ecuación: 2x² − 3x − 2 = 0
+    PROFESOR Coeficientes: a = 2, b = −3, c = −2.
+    PROFESOR Discriminante: (−3)² − 4 · 2 · (−2) = 25
+    PROFESOR Primera solución: (3 + 5)/4 = 2
+    PROFESOR Segunda solución: (3 − 5)/4 = −1/2
+    PROFESOR Soluciones: x₁ = 2; x₂ = −1/2.
+  ej. 4:
+    ALUMNO   En una granja hay gallinas y conejos. Si se cuentan las cabezas hay 30 y si se cuentan las patas hay 84. Plantea el sistema (x gallinas, y conejos) y resuélvelo:
+    ALUMNO   x + y = 30
+    ALUMNO   2x + 4y = 84
+    PROFESOR Despejamos x en la primera y sustituimos: 2(30 − y) + 4y = 84
+    PROFESOR Solución: x = 18; y = 12.
+    PROFESOR Respuesta: En la granja hay 18 gallinas y 12 conejos.
+  ej. 5:
+    ALUMNO   Divide x³ + 2x² − 5x − 6 entre x + 1 por la regla de Ruffini. ¿Es divisible?
+    PROFESOR Ruffini con a = −1: coeficientes 1, 2, −5, −6; fila intermedia −1, −1, 6; resultado 1, 1, −6 | resto 0.
+    PROFESOR Solución: cociente x² + x − 6; resto 0.
+
+== generar_documento.py (núcleo)
+Operaciones escritas en el texto («a + b = c», «x % de y = z»): 3 recalculadas y correctas.
+AVISO: las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban; solo «calculos» y las operaciones escritas con «=».
+Cálculos declarados: 9 recalculados y correctos.
+Idioma de corrección del Word: es-ES (por defecto: sin metadatos.idioma)
+Escrito /home/claude/demos_web/matematicas/es2/Repaso_3ESO_ALUMNO.docx
+Escrito /home/claude/demos_web/matematicas/es2/Repaso_3ESO_PROFESOR.docx
+
+== comprobar_documento.py PROFESOR
+COMPROBACIÓN DE Repaso_3ESO_PROFESOR.docx (versión PROFESOR)
+----------------------------------------------------------------------
+  OK  Fuente: los 33 tramos de texto están en Calibri.
+  OK  Tamaño del cuerpo: 11.0 puntos en todos los párrafos normales y listas.
+  OK  Título: uno, con estilo de título.
+  OK  Niveles: 5 apartados con estilo de título real (no texto plano en negrita).
+  OK  Sin párrafos vacíos seguidos.
+  OK  Encabezado de página: correcto.
+  OK  Cálculos: 9 operaciones declaradas, recalculadas y correctas.
+  OK  Operaciones escritas en el texto: 3 recalculadas y correctas.
+  OK  Idioma de corrección del Word: es-ES (metadatos.idioma).
+  ADVERTENCIA [CIFRAS_SUELTAS] Las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban con programas: díselo al docente.
+Resultado: CORRECTO
+
+== comprobar_documento.py ALUMNO
+COMPROBACIÓN DE Repaso_3ESO_ALUMNO.docx (versión ALUMNO)
+----------------------------------------------------------------------
+  OK  Fuente: los 35 tramos de texto están en Calibri.
+  OK  Tamaño del cuerpo: 11.0 puntos en todos los párrafos normales y listas.
+  OK  Título: uno, con estilo de título.
+  OK  Niveles: 5 apartados con estilo de título real (no texto plano en negrita).
+  OK  Sin párrafos vacíos seguidos.
+  OK  Encabezado de página: correcto.
+  OK  Cálculos: 9 operaciones declaradas, recalculadas y correctas.
+  OK  Operaciones escritas en el texto: 3 recalculadas y correctas.
+  OK  Idioma de corrección del Word: es-ES (metadatos.idioma).
+  OK  Enunciados: los 14 párrafos de ALUMNO aparecen idénticos y en el mismo orden en PROFESOR.
+  OK  Fugas: sin comentarios, notas, control de cambios, texto oculto, cuadros de texto, imágenes, códigos de campo, hipervínculos, marcadores, variables de documento, tablas anidadas ni controles de contenido; propiedades sin autor, empresa, administrador ni personalizadas, y con el título previsto; cabecera y pie solo con el texto previsto; 18 textos del solucionario buscados y ninguno presente; ningún párrafo ajeno al contenido del alumno.
+  ADVERTENCIA [CIFRAS_SUELTAS] Las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban con programas: díselo al docente.
+Resultado: CORRECTO
+

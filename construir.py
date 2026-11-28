@@ -297,6 +297,23 @@ def hoja_html(m):
             '{{PARCIAL:leyenda}}<p class="rotulo">Ilustración con datos inventados.</p>')
 
 
+def ejemplo_html(m):
+    e = m.get("ejemplo")
+    if not e:
+        return ""
+    return f'''<section id="ejemplo" aria-labelledby="t-ejemplo"><div class="ancho dos">
+  <div>
+    <p class="sobre">Un ejemplo para abrir</p>
+    <h2 id="t-ejemplo">{e["h2"]}</h2>
+    <p>{e["texto"]}</p>
+    <p>{e["comprobado"]} Están tal como salieron. Ábrelos y juzga tú.</p>
+    <p class="acciones"><a class="boton claro" href="{e["a"]}" download>Abrir la copia del alumnado (Word)</a><a class="boton claro" href="{e["s"]}" download>Abrir el solucionario (Word)</a></p>
+    <p class="rotulo">{e["pie"]} El enfoque y los textos revísalos como harías con el material de un compañero.</p>
+  </div>
+  <figure class="muestra"><a href="{e["img"]}"><img src="{e["img"]}" width="815" height="970" loading="lazy" alt="{html.escape(e["alt"])}"></a><figcaption>Primera página del solucionario. Tócala para verla grande.</figcaption></figure>
+</div></section>'''
+
+
 def pagina_materia(m):
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
     cab = (f'titulo: {m["titulo"]}\ndescripcion: {m["descripcion"]}\nplantilla: landing\nproducto: Docentes\n---\n')
@@ -331,9 +348,9 @@ def pagina_materia(m):
   </ol>
   <p class="medio"><span>¿Das {m["nombre"]}? Te avisamos cuando abra la prueba de tu materia.</span> <a class="boton" href="#lista">Avísame cuando abra la prueba</a></p>
 </div></section>
-{"{{PARCIAL:ejemplo-ayf}}" if m["id"] == "ayf" else ""}
+{"{{PARCIAL:ejemplo-ayf}}" if m["id"] == "ayf" else ejemplo_html(m)}
 <section class="blanca" aria-labelledby="t-examen"><div class="ancho dos">
-  <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.{"" if m["id"] == "ayf" else ' Y hay un <a href="./#ejemplo">boletín de contabilidad de ejemplo</a> para abrir, con sus dos Word.'}</p></div>
+  <div class="intro"><p class="sobre">Cuaderno de pruebas</p><h2 id="t-examen">Cada versión se examina antes de salir</h2><p>Lo que falla lo apuntamos con su arreglo en el <a href="./#cuaderno">cuaderno de pruebas</a>.</p></div>
   {{{{MARCADOR}}}}
 </div></section>
 {{{{PARCIAL:noes-docentes}}}}

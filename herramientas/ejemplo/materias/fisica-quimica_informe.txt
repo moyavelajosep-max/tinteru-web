@@ -1,0 +1,82 @@
+verificar_fq.py 0.1.3-alfa · boletin.json
+RESULTADO: APTO (código 0)
+Ejercicios: 6 · comprobaciones correctas: 20
+
+Qué comprueba: los resultados de la propuesta y los pasos declarados como comprobables, con los datos pasados a unidades del SI de forma exacta (fracciones), la coherencia de unidades (dimensiones) y las cifras significativas declaradas (redondeo solo al final, la mitad hacia arriba). En química: masas molares con la tabla declarada, ajuste por álgebra exacta, reactivo limitante y estequiometría.
+Qué NO comprueba el motor: que el modelo elegido (MRU o MRUA, sin rozamiento, gas ideal, el eje y el signo de cada sentido) sea el que pide la historia del enunciado; el razonamiento escrito con palabras; los dibujos y diagramas de fuerzas; la adecuación al curso; los pasos que no estén declarados como comprobables. Eso lo revisa el docente.
+
+
+== Texto comprobado por ejercicio (lo que irá en el documento)
+  ej. 1:
+    ALUMNO   Un tren de alta velocidad circula a 108 km/h. Expresa su velocidad en m/s.
+    PROFESOR Factores de conversión: 108 · 1000 / 3600 = 30 m/s
+    PROFESOR Resultado: 108 km/h = 30,0 m/s
+  ej. 2:
+    ALUMNO   Un autobús de línea recorre 240 km por autovía a una velocidad constante de 80 km/h. ¿Cuánto tarda en horas?
+    PROFESOR t = Δx / v: 240 / 80 = 3 h
+    PROFESOR Tiempo: t = 3,00 h
+  ej. 3:
+    ALUMNO   Un coche circula a 25 m/s y frena de forma uniforme hasta pararse en 5 s. Calcula la aceleración y la distancia que recorre mientras frena.
+    PROFESOR a = (v − v₀) / t: (0 − 25) / 5 = −5 m/s²
+    PROFESOR x = v₀ · t + a · t² / 2: 25 · 5 + (−5) · 5² / 2 = 62,5 m
+    PROFESOR Aceleración: a = −5,00 m/s²
+    PROFESOR Desplazamiento: Δx = 62,5 m
+  ej. 4:
+    ALUMNO   Una moto parte del reposo y alcanza 20 m/s en 8 s. Calcula su aceleración y el espacio recorrido en ese tiempo.
+    PROFESOR a = (v − v₀) / t: 20 / 8 = 2,5 m/s²
+    PROFESOR x = a · t² / 2: 2,5 · 8² / 2 = 80 m
+    PROFESOR Aceleración: a = 2,50 m/s²
+    PROFESOR Desplazamiento: Δx = 80,0 m
+  ej. 5:
+    ALUMNO   Una maceta cae desde una terraza situada a 45 m de altura. ¿Cuánto tarda en llegar al suelo y con qué velocidad llega?
+    PROFESOR t = √(2h / g): √(2 · 45 / 9,8) ≈ 3,03 s
+    PROFESOR v = −g · t: −9,8 · √(2 · 45 / 9,8) ≈ −29,7 m/s
+    PROFESOR Tiempo hasta el suelo: t ≈ 3,03 s
+    PROFESOR Velocidad al llegar al suelo (+ hacia arriba): v ≈ −29,7 m/s
+  ej. 6:
+    ALUMNO   Se lanza una pelota verticalmente hacia arriba desde el suelo con una velocidad de 15 m/s. Calcula la altura máxima que alcanza y el tiempo que tarda en llegar a ella.
+    PROFESOR Tiempo de subida, t = v₀ / g: 15 / 9,8 ≈ 1,53 s
+    PROFESOR h máx = v₀² / (2g): 15² / (2 · 9,8) ≈ 11,5 m
+    PROFESOR Altura máxima: h máx. ≈ 11,5 m
+    PROFESOR Tiempo de subida: t subida ≈ 1,53 s
+
+== generar_documento.py (núcleo)
+Operaciones escritas en el texto («a + b = c», «x % de y = z»): 3 recalculadas y correctas.
+AVISO: las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban; solo «calculos» y las operaciones escritas con «=».
+Cálculos declarados: 5 recalculados y correctos.
+Idioma de corrección del Word: es-ES (por defecto: sin metadatos.idioma)
+Escrito <tmp>/o_fq/Problemas_cinematica_ALUMNO.docx
+Escrito <tmp>/o_fq/Problemas_cinematica_PROFESOR.docx
+
+== comprobar_documento.py PROFESOR
+COMPROBACIÓN DE Problemas_cinematica_PROFESOR.docx (versión PROFESOR)
+----------------------------------------------------------------------
+  OK  Fuente: los 36 tramos de texto están en Calibri.
+  OK  Tamaño del cuerpo: 11.0 puntos en todos los párrafos normales y listas.
+  OK  Título: uno, con estilo de título.
+  OK  Niveles: 6 apartados con estilo de título real (no texto plano en negrita).
+  OK  Sin párrafos vacíos seguidos.
+  OK  Encabezado de página: correcto.
+  OK  Cálculos: 5 operaciones declaradas, recalculadas y correctas.
+  OK  Operaciones escritas en el texto: 3 recalculadas y correctas.
+  OK  Idioma de corrección del Word: es-ES (metadatos.idioma).
+  ADVERTENCIA [CIFRAS_SUELTAS] Las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban con programas: díselo al docente.
+Resultado: CORRECTO
+
+== comprobar_documento.py ALUMNO
+COMPROBACIÓN DE Problemas_cinematica_ALUMNO.docx (versión ALUMNO)
+----------------------------------------------------------------------
+  OK  Fuente: los 40 tramos de texto están en Calibri.
+  OK  Tamaño del cuerpo: 11.0 puntos en todos los párrafos normales y listas.
+  OK  Título: uno, con estilo de título.
+  OK  Niveles: 6 apartados con estilo de título real (no texto plano en negrita).
+  OK  Sin párrafos vacíos seguidos.
+  OK  Encabezado de página: correcto.
+  OK  Cálculos: 5 operaciones declaradas, recalculadas y correctas.
+  OK  Operaciones escritas en el texto: 3 recalculadas y correctas.
+  OK  Idioma de corrección del Word: es-ES (metadatos.idioma).
+  OK  Enunciados: los 15 párrafos de ALUMNO aparecen idénticos y en el mismo orden en PROFESOR.
+  OK  Fugas: sin comentarios, notas, control de cambios, texto oculto, cuadros de texto, imágenes, códigos de campo, hipervínculos, marcadores, variables de documento, tablas anidadas ni controles de contenido; propiedades sin autor, empresa, administrador ni personalizadas, y con el título previsto; cabecera y pie solo con el texto previsto; 20 textos del solucionario buscados y ninguno presente; ningún párrafo ajeno al contenido del alumno.
+  ADVERTENCIA [CIFRAS_SUELTAS] Las cifras sueltas del texto y de las tablas (datos, totales) no se comprueban con programas: díselo al docente.
+Resultado: CORRECTO
+

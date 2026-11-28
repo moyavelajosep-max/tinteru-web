@@ -1,0 +1,148 @@
+{
+ "metadatos": {
+  "titulo": "Boletín de repaso · 3.º ESO",
+  "nombre_archivo": "Repaso_3ESO",
+  "encabezado": "Matemáticas 3.º ESO",
+  "instrucciones": "Resuelve los ejercicios en tu cuaderno y explica cada paso."
+ },
+ "ejercicios_mat": [
+  {
+   "tipo": "operacion",
+   "puntos": "2",
+   "enunciado": "Calcula y simplifica el resultado: {expresion}",
+   "expresion": "(2/3 - 1/4) * 6/5 + 1/2",
+   "opciones": {
+    "forma": "fraccion_irreducible"
+   },
+   "pasos": [
+    {
+     "texto": "Restamos dentro del paréntesis:",
+     "calculo": "8/12 - 3/12",
+     "resultado": "5/12"
+    },
+    {
+     "texto": "Multiplicamos:",
+     "calculo": "5/12 * 6/5",
+     "resultado": "1/2"
+    },
+    {
+     "texto": "Sumamos:",
+     "calculo": "1/2 + 1/2",
+     "resultado": "1"
+    }
+   ],
+   "propuesta": {
+    "resultado": "1"
+   }
+  },
+  {
+   "tipo": "porcentaje",
+   "calculo": "variaciones",
+   "puntos": "2",
+   "dinero": true,
+   "enunciado": "Unas zapatillas cuestan 64 €. En enero se rebajan un 25 % y en febrero se rebaja otro 10 % sobre el precio de enero. ¿Cuánto cuestan en febrero? ¿Qué porcentaje se ha rebajado en total?",
+   "inicial": "64",
+   "variaciones": [
+    "-25",
+    "-10"
+   ],
+   "pasos": [
+    {
+     "texto": "Índice de variación total:",
+     "calculo": "0.75 * 0.90",
+     "resultado": "0.675"
+    },
+    {
+     "texto": "Precio en febrero:",
+     "calculo": "64 * 0.675",
+     "resultado": "43.2"
+    }
+   ],
+   "propuesta": {
+    "final": "43.20",
+    "variacion_total": "-32.5"
+   }
+  },
+  {
+   "tipo": "ecuacion",
+   "puntos": "2",
+   "enunciado": "Resuelve la ecuación: {ecuacion}",
+   "ecuacion": "2x^2 - 3x - 2 = 0",
+   "pasos": [
+    {
+     "texto": "Coeficientes: a = 2, b = −3, c = −2."
+    },
+    {
+     "texto": "Discriminante:",
+     "calculo": "(-3)^2 - 4*2*(-2)",
+     "resultado": "25"
+    },
+    {
+     "texto": "Primera solución:",
+     "calculo": "(3 + 5)/4",
+     "resultado": "2"
+    },
+    {
+     "texto": "Segunda solución:",
+     "calculo": "(3 - 5)/4",
+     "resultado": "-1/2"
+    }
+   ],
+   "propuesta": {
+    "discriminante": "25",
+    "soluciones": [
+     "2",
+     "-1/2"
+    ]
+   }
+  },
+  {
+   "tipo": "sistema",
+   "puntos": "2",
+   "enunciado": [
+    "En una granja hay gallinas y conejos. Si se cuentan las cabezas hay 30 y si se cuentan las patas hay 84. Plantea el sistema (x gallinas, y conejos) y resuélvelo:",
+    "{ecuaciones}"
+   ],
+   "incognitas": [
+    "x",
+    "y"
+   ],
+   "ecuaciones": [
+    "x + y = 30",
+    "2x + 4y = 84"
+   ],
+   "pasos": [
+    {
+     "texto": "Despejamos x en la primera y sustituimos:",
+     "ecuacion": "2(30 - y) + 4y = 84"
+    }
+   ],
+   "propuesta": {
+    "clasificacion": "compatible determinado",
+    "solucion": {
+     "x": "18",
+     "y": "12"
+    }
+   },
+   "respuesta_problema": "En la granja hay 18 gallinas y 12 conejos."
+  },
+  {
+   "tipo": "polinomio",
+   "operacion": "ruffini",
+   "puntos": "2",
+   "enunciado": "Divide {dividendo} entre {divisor} por la regla de Ruffini. ¿Es divisible?",
+   "dividendo": "x^3 + 2x^2 - 5x - 6",
+   "divisor": "x + 1",
+   "propuesta": {
+    "cociente": "x^2 + x - 6",
+    "resto": "0",
+    "fila_intermedia": [
+     "-1",
+     "-1",
+     "6"
+    ],
+    "divisible": true
+   }
+  }
+ ]
+}
