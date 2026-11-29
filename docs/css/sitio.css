@@ -336,3 +336,9 @@ ul.lista.x li::before{content:"✕";position:absolute;left:0;color:var(--rojo);f
 .pruebas{padding-left:1.2rem;margin:0 0 1.2rem}
 .pruebas li{margin:.45rem 0}
 .firma{font-weight:600}
+
+/* v0.7 · aviso tras apuntarse */
+dialog.enviado{border:0;border-radius:10px;padding:2rem 1.8rem 1.6rem;max-width:min(30rem,calc(100vw - 2rem));box-shadow:0 20px 60px rgba(10,16,40,.35);color:var(--tinta,#141833);background:#fff}
+dialog.enviado::backdrop{background:rgba(10,16,40,.55)}
+dialog.enviado h2{margin:0 0 .8rem;font-size:1.7rem;line-height:1.15}
+dialog.enviado .boton{margin-top:.6rem;width:100%}

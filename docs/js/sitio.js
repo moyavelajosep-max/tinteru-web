@@ -60,7 +60,18 @@
       if (!aviso) { aviso = document.createElement("p"); aviso.className = "aviso-envio micro"; aviso.setAttribute("role", "status"); b.insertAdjacentElement("afterend", aviso); }
       b.disabled = true; aviso.textContent = "Enviando…";
       fetch(f.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(f)) })
-        .then(function () { window.location.href = f.getAttribute("data-gracias"); })
+        .then(function () {
+          var d = document.createElement("dialog");
+          if (!d.showModal) { window.location.href = f.getAttribute("data-gracias"); return; }
+          d.className = "enviado"; d.setAttribute("aria-labelledby", "t-enviado");
+          var h = document.createElement("h2"); h.id = "t-enviado"; h.textContent = "Revisa tu correo para confirmar";
+          var p1 = document.createElement("p"); p1.textContent = "Te hemos mandado un correo con un enlace. Púlsalo y ya estás en la lista. Si no lo pulsas, no te escribiremos.";
+          var p2 = document.createElement("p"); p2.className = "micro"; p2.textContent = "Si no lo ves, mira en la carpeta de correo no deseado.";
+          var c = document.createElement("button"); c.type = "button"; c.className = "boton"; c.textContent = "Entendido";
+          c.addEventListener("click", function () { d.close(); });
+          d.append(h, p1, p2, c); document.body.appendChild(d); d.showModal();
+          aviso.textContent = "Enviado. Revisa tu correo para confirmar."; f.reset();
+        })
         .catch(function () { b.disabled = false; aviso.textContent = "No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo."; });
     });
   });
