@@ -157,6 +157,7 @@ ul.x li::before{content:"✕";position:absolute;left:0;color:var(--rojo);font-we
 .salida{background:var(--noche);color:#e9ecf7;font-family:var(--mono);font-size:.88rem;line-height:1.55;border-radius:var(--radio);padding:1.2rem 1.3rem;white-space:pre-wrap;overflow-x:auto;margin:0}
 .salida b{color:#ff9d8c;font-weight:700}
 .dos{display:grid;gap:2rem;align-items:start}
+.dos+.dos{margin-top:3.2rem}
 @media(min-width:56rem){.dos{grid-template-columns:1fr 1fr;gap:3.2rem}}
 ul.lista{list-style:none;padding:0;margin:0 0 1em}
 ul.lista li{padding-left:1.6rem;position:relative;margin-bottom:.55rem}

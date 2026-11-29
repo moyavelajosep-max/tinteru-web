@@ -10,7 +10,6 @@
   "ejercicios": [
     {
       "titulo": "Ejercicio 1",
-      "tipo_operacion": "compras",
       "enunciado": [
         "TALLERES ARNELA, SL compra el 01/04/20X0 una máquina por 19.200 €, más el 21 % de IVA. La máquina entra en funcionamiento ese mismo día. Le estima una vida útil de 8 años, sin valor residual, y la amortiza de forma lineal, por meses completos."
       ],
@@ -113,7 +112,6 @@
     },
     {
       "titulo": "Ejercicio 2",
-      "tipo_operacion": "gastos",
       "enunciado": [
         "GESTORÍA BRETEMA, SL puso en funcionamiento el 01/07/20X0 unos ordenadores que le costaron 6.000 €, sin IVA. Les estima una vida útil de 4 años, sin valor residual, y los amortiza de forma lineal, por meses completos."
       ],
@@ -159,7 +157,6 @@
     },
     {
       "titulo": "Ejercicio 3",
-      "tipo_operacion": "gastos",
       "enunciado": [
         "TRANSPORTES RIBEIRA, SL puso en funcionamiento el 01/01/20X0 una furgoneta que le costó 31.400 €, sin IVA. Le estima una vida útil de 8 años y un valor residual de 5.000 €, y la amortiza de forma lineal."
       ],
