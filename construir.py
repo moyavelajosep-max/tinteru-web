@@ -96,7 +96,7 @@ def formulario(cfg, tipo, raiz):
     titulos = {"general": "Apúntate a la lista de espera", "docentes": "Apúntate a la lista de docentes", "opos": "Apúntate a la lista de opositores"}
     if materia:
         titulos["docentes"] = "Apúntate a la lista de " + dict(MATERIAS_FORM)[materia].replace(" (FP)", "")
-    p = [f'<form class="alta" action="{e(f["action"]) if f["action"] else "#"}" method="post" aria-labelledby="lista-f">',
+    p = [f'<form class="alta" action="{e(f["action"]) if f["action"] else "#"}" method="post" aria-labelledby="lista-f" data-gracias="{raiz}gracias.html">',
          f'<h3 id="lista-f">{titulos[tipo]}</h3>']
     if not f["action"]:
         p.append('<p class="rotulo">[[P: el formulario todavía no envía nada; falta conectar el proveedor de correo]]</p>')
@@ -549,6 +549,8 @@ def controles(cfg, paginas, salida, src, problemas):
     # 7. hojas de estilo y scripts propios: nada de fuera
     for f in list(salida.rglob("*.css")) + list(salida.rglob("*.js")):
         s = f.read_text(encoding="utf-8")
+        # única salida permitida: el envío del propio formulario de alta a su «action»
+        s = s.replace('fetch(f.action, { method: "POST", mode: "no-cors"', "", 1)
         if re.search(r"@import|url\(\s*[\"']?\s*(https?:)?//|https?://|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage", s, re.I):
             problemas.append(f"{f.name}: carga algo de fuera o guarda datos en el navegador")
         escrito = " ".join(re.findall(r"content:\s*[\"']([^\"']*)[\"']", s))

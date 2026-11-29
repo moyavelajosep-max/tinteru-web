@@ -48,3 +48,20 @@
     zonas.forEach(function (z) { obs.observe(z); });
   } catch (e) { /* sin esto, el botón se queda visible */ }
 })();
+
+/* Alta en la lista: el proveedor contesta con un texto técnico, así que el envío se hace desde aquí
+   y después se lleva a la página «Revisa tu correo». Sin JavaScript, el formulario se envía igual. */
+(function () {
+  document.querySelectorAll("form.alta[data-gracias]").forEach(function (f) {
+    if (!/^https:/.test(f.getAttribute("action") || "") || !window.fetch || !window.URLSearchParams) return;
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var b = f.querySelector("button[type=submit]"), aviso = f.querySelector(".aviso-envio");
+      if (!aviso) { aviso = document.createElement("p"); aviso.className = "aviso-envio micro"; aviso.setAttribute("role", "status"); b.insertAdjacentElement("afterend", aviso); }
+      b.disabled = true; aviso.textContent = "Enviando…";
+      fetch(f.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(f)) })
+        .then(function () { window.location.href = f.getAttribute("data-gracias"); })
+        .catch(function () { b.disabled = false; aviso.textContent = "No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo."; });
+    });
+  });
+})();

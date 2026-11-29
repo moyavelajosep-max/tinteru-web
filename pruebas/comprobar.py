@@ -113,6 +113,7 @@ caso("etiqueta sin cerrar", "mal cerrada", anadir("index.html", "<div><p>x</div>
 caso("enlace roto con comillas simples", "enlace roto", anadir("index.html", "<p><a href='precios.html'>Precios</a></p>"))
 caso("casilla marcada con el atributo delante", "casilla marcada", anadir("index.html", '<input checked type="checkbox" name="x">'))
 caso("alusión a hoja de estilos externa en el CSS", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "css" / "sitio.css").write_text((src / "estatico" / "css" / "sitio.css").read_text(encoding="utf-8") + '@import url("https://example.com/x.css");', encoding="utf-8"))
+caso("el script llama a otra dirección", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "js" / "sitio.js").write_text((src / "estatico" / "js" / "sitio.js").read_text(encoding="utf-8") + "\nfetch('/otra')", encoding="utf-8"))
 caso("el script guarda algo en el navegador", "carga algo de fuera", cambiar_src=lambda src: (src / "estatico" / "js" / "sitio.js").write_text("localStorage.setItem('a','b')", encoding="utf-8"))
 
 caso("promesa en materias.json", "expresión no permitida", cambiar_src=lambda src: (src / "materias.json").write_text((src / "materias.json").read_text(encoding="utf-8").replace("Sale en Word, con tu formato", "En la mitad de tiempo sale en Word, con tu formato"), encoding="utf-8"))
