@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory() as t:
     paso("la web se construye en modo borrador", cod == 0 and "0 fallos de control" in sal, sal)
     out = Path(t) / "out"
     paginas = {p.name: p.read_text(encoding="utf-8") for p in out.glob("*.html")}
-    paso("hay 12 páginas (8 fijas y 4 landings de materia)", len(paginas) == 12, str(sorted(paginas)))
+    paso("hay 13 páginas (9 fijas y 4 landings de materia)", len(paginas) == 13, str(sorted(paginas)))
     paso("borrador: robots.txt lo bloquea todo", (out / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n")
     paso("borrador: todas las páginas llevan noindex", all('content="noindex, nofollow"' in d for d in paginas.values()))
     paso("borrador: no se escribe CNAME", not (out / "CNAME").exists())
