@@ -68,7 +68,9 @@ with tempfile.TemporaryDirectory() as t:
     paso("borrador: todas las páginas llevan noindex", all('content="noindex, nofollow"' in d for d in paginas.values()))
     paso("borrador: no se escribe CNAME", not (out / "CNAME").exists())
     paso("los comentarios de evidencia no salen", not any("<!--" in d for d in paginas.values()))
-    paso("formulario desactivado mientras no haya proveedor", all("disabled" in d for n, d in paginas.items() if "<form" in d))
+    _f = json.loads((WEB / "sitio.config.json").read_text(encoding="utf-8"))["formulario"]
+    _on = bool(_f["action"]) and _f.get("activo", True)
+    paso("formulario desactivado salvo que haya proveedor y esté activo", all(("disabled" in d) != _on for n, d in paginas.items() if "<form" in d))
     todo = " ".join(paginas.values())
     paso("ninguna petición a otros sitios (script, hoja, imagen, fuente)", not re.search(r'<(script|img|iframe)\b[^>]*src="https?:', todo) and "fonts.googleapis" not in todo)
     paso("la imagen para compartir mide 1200 × 630 y pesa menos de 300 KB", (out / "img" / "compartir.png").stat().st_size < 300_000)
@@ -143,7 +145,10 @@ def publicar_sin_form(c):
     c["borrador"] = False
     c["formulario"]["action"] = ""
 caso("publicar sin formulario conectado", "sin dirección de envío", cambiar_cfg=publicar_sin_form)
-caso("publicar con el formulario desactivado", "formulario desactivado", cambiar_cfg=publicar)
+def publicar_apagado(c):
+    c["borrador"] = False
+    c["formulario"]["activo"] = False
+caso("publicar con el formulario desactivado", "formulario desactivado", cambiar_cfg=publicar_apagado)
 caso("publicar sin revisión legal", "legales sin revisar", cambiar_cfg=publicar)
 caso("publicar con pendientes en el texto", "pendiente sin resolver", cambiar_cfg=publicar)
 

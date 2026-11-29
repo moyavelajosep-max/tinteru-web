@@ -30,7 +30,7 @@
     "campo_ofertas": "fields[ofertas]",
     "campo_consentimiento": "consentimiento",
     "campo_comentario": "fields[cuesta]",
-    "activo": false,
+    "activo": true,
     "_ayuda_activo": "false = el formulario sale desactivado aunque haya dirección de envío. Solo se pone true cuando la doble confirmación está activa en Brevo y la prueba de alta ha salido bien. Publicar con false da error.",
     "campos_extra": false,
     "_ayuda_campos_extra": "false = solo se envía el correo (Brevo aún no tiene los atributos INTERES, MATERIA, ORIGEN y CUESTA). true = se muestran y envían los demás campos.",
