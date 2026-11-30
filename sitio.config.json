@@ -50,8 +50,6 @@
     "TikTok": "https://www.tiktok.com/@tinteru",
     "YouTube": "https://www.youtube.com/@tinteru"
   },
-  "quien": "",
-  "_ayuda_quien": "2 o 3 frases en primera persona sobre quién hace Tinteru y por qué. Si se deja vacío, la sección no sale.",
   "actualizado": "28/11/2026",
   "definicion": "Tinteru es un asistente de IA para profesorado de Secundaria y FP: prepara boletines, exámenes, apuntes y presentaciones dentro de la cuenta de Claude o ChatGPT de cada docente, y un programa rehace los cálculos. Está en versión de prueba y todavía no se vende.",
   "_ayuda_actualizado": "Fecha visible en el pie y en el sitemap (dd/mm/aaaa). Cámbiala cuando cambies textos.",
@@ -95,5 +93,7 @@
       }
     ],
     "nota": "Son pruebas nuestras. Las medidas de uso en clase se publicarán aquí, con fecha y método, cuando existan."
-  }
+  },
+  "mostrar_quien": false,
+  "_ayuda_mostrar_quien": "false = la sección «Quién lo hace» no sale. El titular la aparcó el 30/11/2026: se reescribe con copywriter y visitantes simulados cuando el producto esté pulido."
 }

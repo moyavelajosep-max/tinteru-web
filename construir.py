@@ -367,7 +367,7 @@ def pagina_materia(m):
   {{{{MARCADOR}}}}
 </div></section>
 {{{{PARCIAL:noes-docentes}}}}
-{{{{PARCIAL:quien-corto}}}}
+{{{{SI:mostrar_quien}}}}{{{{PARCIAL:quien-corto}}}}{{{{FIN}}}}
 {{{{PARCIAL:preguntas-docentes}}}}
 <section class="lista-espera" id="lista" aria-labelledby="t-lista"><div class="ancho dos">
   <div><p class="sobre">Lista de espera · {m["nombre"]}</p><h2 id="t-lista">Te avisamos cuando abra la prueba de {m["nombre"]}</h2>
