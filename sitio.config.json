@@ -51,7 +51,7 @@
     "YouTube": "https://www.youtube.com/@tinteru"
   },
   "actualizado": "28/11/2026",
-  "definicion": "Tinteru es un asistente de IA para profesorado de Secundaria y FP: prepara boletines, exámenes, apuntes y presentaciones dentro de la cuenta de Claude o ChatGPT de cada docente, y un programa rehace los cálculos. Está en versión de prueba y todavía no se vende.",
+  "definicion": "Tinteru es un asistente de IA para profesorado de Secundaria y FP: prepara boletines, exámenes, apuntes y presentaciones en una web a la que se entra con el correo, y un programa rehace los cálculos. Está en versión de prueba y todavía no se vende.",
   "_ayuda_actualizado": "Fecha visible en el pie y en el sitemap (dd/mm/aaaa). Cámbiala cuando cambies textos.",
   "marcador": {
     "_ayuda": "Cifras que la web enseña. Solo sale la que tiene valor, fecha y fuente. Si el valor está vacío, no sale. Nunca una cifra sin medir.",
