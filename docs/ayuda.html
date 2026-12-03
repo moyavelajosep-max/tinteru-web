@@ -87,10 +87,10 @@
 
 <h2>¿No encuentras lo que buscas?</h2>
 <p>Escribe a <a href="mailto:hola@tinteru.es">hola@tinteru.es</a> o usa el formulario.</p>
-<form class="alta soporte" id="contacto" action="#" method="post" aria-labelledby="t-contacto" data-sin-envio>
+<form class="alta soporte" id="contacto" action="https://tinteru-web.onrender.com/api/contacto" method="post" aria-labelledby="t-contacto" data-sin-envio>
 <h3 id="t-contacto">Escribe a una persona</h3>
 <p class="micro">Te contestamos por correo. Pagos, bajas y datos personales los atiende siempre una persona.</p>
-<p class="rotulo"><span class="pendiente">[Pendiente: el formulario de ayuda todavía no envía nada; falta elegir el servicio que lo manda al correo del titular]</span></p>
+<p class="rotulo"><span class="pendiente">[Pendiente: formulario de ayuda conectado pero desactivado: falta probar que el correo llega]</span></p>
 <label for="s-correo">Tu correo</label><input id="s-correo" name="email" type="email" autocomplete="email" required>
 <label for="s-tipo">¿Sobre qué es?</label><select id="s-tipo" name="tipo" required><option value="">Elige una opción</option><option value="Una duda sobre Tinteru">1 · Una duda sobre Tinteru</option><option value="Algo no ha salido bien">2 · Algo no ha salido bien</option><option value="Pagos, facturas o cancelaciones">3 · Pagos, facturas o cancelaciones</option><option value="Baja o mis datos">4 · Baja o mis datos</option><option value="Otra cosa">5 · Otra cosa</option></select>
 <label for="s-mensaje">Tu mensaje</label><textarea id="s-mensaje" name="mensaje" rows="5" maxlength="1200" required></textarea>
@@ -98,7 +98,7 @@
 <div class="trampa" aria-hidden="true"><label for="s-web">No rellenes este campo</label><input id="s-web" name="web_check" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="casilla"><input type="checkbox" name="consentimiento" value="si" required> <span>Acepto que Tinteru use mi correo y mi mensaje solo para responderme. <span class="opcional">(necesaria para enviarlo)</span></span></label>
 <button class="boton" type="submit" disabled>Enviar mensaje</button>
-<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: <span class="pendiente">[Pendiente: nombre y apellidos del titular]</span> (Tinteru). Para qué: responderte. Base: tu consentimiento. Quién más los trata: el servicio que envía este formulario al correo del titular (<span class="pendiente">[Pendiente: servicio que envía el formulario de ayuda al correo del titular]</span>), por encargo nuestro. Tus derechos: hola@tinteru.es. Más detalle en la <a href="privacidad.html">política de privacidad</a>. <span class="pendiente">[Pendiente: capa informativa del formulario de ayuda, para el abogado]</span></p></form>
+<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: <span class="pendiente">[Pendiente: nombre y apellidos del titular]</span> (Tinteru). Para qué: responderte. Base: tu consentimiento. Quién más los trata: el servicio que envía este formulario al correo del titular (Brevo, a través del servidor de Tinteru en Render), por encargo nuestro. Tus derechos: hola@tinteru.es. Más detalle en la <a href="privacidad.html">política de privacidad</a>. <span class="pendiente">[Pendiente: capa informativa del formulario de ayuda, para el abogado]</span></p></form>
 <p class="micro">También puedes escribir a <a href="mailto:hola@tinteru.es">hola@tinteru.es</a>. Pagos, bajas y datos personales los atiende siempre una persona, no el asistente.</p>
 </div></div>
 </main>

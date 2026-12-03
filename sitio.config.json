@@ -97,9 +97,9 @@
   "mostrar_quien": false,
   "_ayuda_mostrar_quien": "false = la sección «Quién lo hace» no sale. El titular la aparcó el 30/11/2026: se reescribe con copywriter y visitantes simulados cuando el producto esté pulido.",
   "soporte": {
-    "_ayuda": "Formulario de la página de ayuda. action = dirección HTTPS de un servicio que reenvía el mensaje al correo del titular; elegirlo y probarlo exige el sí de Josep. Sin él, el formulario sale desactivado y publicar falla. activo = true solo tras probar que el correo llega.",
-    "proveedor": "",
-    "action": "",
+    "_ayuda": "Formulario de la página de ayuda. action = POST /api/contacto del servidor de Tinteru (rama code/atencion-cliente-correo de asistente-docente), que lo reenvía por Brevo a hola@tinteru.es. activo = true solo cuando esa rama esté desplegada en Render y una prueba real haya llegado a hola@.",
+    "proveedor": "Brevo, a través del servidor de Tinteru en Render",
+    "action": "https://tinteru-web.onrender.com/api/contacto",
     "activo": false,
     "campo_correo": "email",
     "campo_tipo": "tipo",
