@@ -60,6 +60,7 @@ PENDIENTES_TITULAR = {
     "titular.domicilio": "domicilio profesional",
     "titular.correo": "correo de contacto",
     "formulario.proveedor": "proveedor de correo",
+    "soporte.proveedor": "servicio que envía el formulario de ayuda al correo del titular",
 }
 
 
@@ -156,6 +157,66 @@ def formulario(cfg, tipo, raiz):
     return "\n".join(p)
 
 
+def cargar_ayuda(src):
+    f = src / "ayuda.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else []
+
+
+def ayuda_lista(src, raiz):
+    """Preguntas frecuentes agrupadas por categoría, desde src/ayuda.json (la misma fuente que usa el asistente)."""
+    e = html.escape
+    out, actual = [], None
+    for q in cargar_ayuda(src):
+        if q["categoria"] != actual:
+            if actual is not None:
+                out.append("</div>")
+            actual = q["categoria"]
+            out.append(f'<h3>{e(actual)}</h3><div class="preguntas">')
+        enlace = ""
+        if q.get("enlace"):
+            enlace = f' <a href="{raiz}{e(q["enlace"][0])}">{e(q["enlace"][1])} →</a>'
+        pend = f' [[P: {q["pendiente"]}]]' if q.get("pendiente") else ""
+        out.append(f'<details id="p-{e(q["id"])}"><summary>{e(q["pregunta"])}</summary><div><p>{e(q["respuesta"])}{pend}{enlace}</p></div></details>')
+    if actual is not None:
+        out.append("</div>")
+    return "\n".join(out)
+
+
+def datos_asistente(src):
+    """Contenido del asistente: exactamente las respuestas de la página, nada más."""
+    d = [{"id": q["id"], "pregunta": q["pregunta"], "respuesta": q["respuesta"], "claves": q["claves"],
+          "sensible": bool(q.get("sensible")), "enlace": q.get("enlace")} for q in cargar_ayuda(src)]
+    return "window.TINTERU_AYUDA = " + json.dumps(d, ensure_ascii=False, indent=1) + ";\n"
+
+
+def formulario_soporte(cfg, raiz):
+    s = cfg["soporte"]
+    e = html.escape
+    p = [f'<form class="alta soporte" id="contacto" action="{e(s["action"]) if s["action"] else "#"}" method="post" aria-labelledby="t-contacto"'
+         f'{" data-sin-envio" if not (s["action"] and s.get("activo")) else ""}>',
+         '<h3 id="t-contacto">Escribe a una persona</h3>',
+         '<p class="micro">Te contestamos por correo. Pagos, bajas y datos personales los atiende siempre una persona.</p>']
+    if not s["action"]:
+        p.append('<p class="rotulo">[[P: el formulario de ayuda todavía no envía nada; falta elegir el servicio que lo manda al correo del titular]]</p>')
+    elif not s.get("activo"):
+        p.append('<p class="rotulo">[[P: formulario de ayuda conectado pero desactivado: falta probar que el correo llega]]</p>')
+    p.append(f'<label for="s-correo">Tu correo</label><input id="s-correo" name="{e(s["campo_correo"])}" type="email" autocomplete="email" required>')
+    ops = ["Una duda sobre Tinteru", "Algo no ha salido bien", "Pagos, facturas o cancelaciones", "Baja o mis datos", "Otra cosa"]
+    p.append(f'<label for="s-tipo">¿Sobre qué es?</label><select id="s-tipo" name="{e(s["campo_tipo"])}" required><option value="">Elige una opción</option>'
+             + "".join(f'<option value="{e(o)}">{i} · {e(o)}</option>' for i, o in enumerate(ops, 1)) + "</select>")
+    p.append(f'<label for="s-mensaje">Tu mensaje</label><textarea id="s-mensaje" name="{e(s["campo_mensaje"])}" rows="5" maxlength="1200" required></textarea>')
+    p.append('<p class="micro"><strong>No escribas datos de tu alumnado</strong> (nombres, notas ni nada que los identifique), ni datos de pago.</p>')
+    p.append(f'<div class="trampa" aria-hidden="true"><label for="s-web">No rellenes este campo</label><input id="s-web" name="{e(s["campo_trampa"])}" type="text" tabindex="-1" autocomplete="off"></div>')
+    p.append(f'<label class="casilla"><input type="checkbox" name="{e(s["campo_consentimiento"])}" value="si" required> <span>Acepto que Tinteru use mi correo y mi mensaje solo para responderme. '
+             f'<span class="opcional">(necesaria para enviarlo)</span></span></label>')
+    p.append(f'<button class="boton" type="submit"{"" if (s["action"] and s.get("activo")) else " disabled"}>Enviar mensaje</button>')
+    p.append('<p class="capa"><strong>Protección de datos, en corto.</strong> Responsable: {{titular.nombre}} (Tinteru). Para qué: responderte. '
+             'Base: tu consentimiento. Quién más los trata: el servicio que envía este formulario al correo del titular ({{soporte.proveedor}}), por encargo nuestro. '
+             f'Tus derechos: {{{{titular.correo}}}}. Más detalle en la <a href="{raiz}privacidad.html">política de privacidad</a>.'
+             + ('' if cfg.get("legal_revisado") else ' [[P: capa informativa del formulario de ayuda, para el abogado]]') + '</p></form>')
+    return "\n".join(p)
+
+
 def cabecera(cfg, meta, raiz):
     inicio = raiz or "./"
     etiqueta = f'<span class="etiqueta">{html.escape(meta.get("etiqueta", "Versión de prueba"))}</span>'
@@ -186,7 +247,7 @@ def pie(cfg, raiz):
             f'<nav aria-label="Pie"><ul><li><a href="{raiz}docentes.html">Docentes</a></li><li><a href="{raiz}opositores.html">Opositores</a></li>'
             f'<li><a href="{inicio}#cuaderno">Cuaderno de pruebas</a></li>'
             f'<li><a href="{raiz}aviso-legal.html">Aviso legal</a></li><li><a href="{raiz}privacidad.html">Privacidad</a></li>'
-            f'<li><a href="{raiz}independencia.html">Aviso de independencia</a></li></ul>{redes}</nav></div>'
+            f'<li><a href="{raiz}independencia.html">Aviso de independencia</a></li><li><a href="{raiz}ayuda.html">Ayuda y contacto</a></li></ul>{redes}</nav></div>'
             f'<p class="pie-fin">Proyecto independiente: no pertenece a Anthropic ni a OpenAI. El contenido lo revisas tú antes de usarlo en clase. No subas datos de tu alumnado.<br>'
             f'Responsable: {{{{titular.nombre}}}} · {{{{titular.correo}}}} · Esta web no usa cookies ni analítica. · Actualizada el {{{{actualizado}}}}.</p>'
             f'</div></footer>')
@@ -230,7 +291,9 @@ def vestir(cfg, meta, cuerpo, raiz):
         cabecera(cfg, meta, raiz), '<main id="contenido">', cuerpo, '</main>', pie(cfg, raiz),
         ((f'<a class="pegado boton" href="{html.escape(cfg["encuestas"]["opositores"])}" rel="noopener" data-pegado>Responder el cuestionario</a>' if cfg.get("encuestas", {}).get("opositores") else '<a class="pegado boton" href="#lista-f" data-pegado>Avísame de lo que se decida</a>')
          if meta["archivo"] == "opositores.html" else '<a class="pegado boton" href="#lista-f" data-pegado>Avísame cuando abra la prueba</a>') if 'id="lista"' in cuerpo else "",
-        f'<script src="{raiz}js/sitio.js" defer></script>', '</body>', '</html>',
+        f'<script src="{raiz}js/sitio.js" defer></script>',
+        (f'<script src="{raiz}js/ayuda-datos.js" defer></script>\n<script src="{raiz}js/ayuda.js" defer></script>' if meta.get("scripts") == "ayuda" else ""),
+        '</body>', '</html>',
     ]
     return "\n".join(x for x in cab if x)
 
@@ -284,6 +347,7 @@ def sustituir(cfg, texto, raiz, problemas, nombre, src, escapar=html.escape):
     texto = re.sub(r"\{\{(SI|NO):([a-z_.]+)\}\}(.*?)\{\{FIN\}\}", _cond, texto, flags=re.S)
     texto = texto.replace("{{MARCADOR}}", marcador(cfg, nombre)).replace("{{PRUEBA_LINEA}}", prueba_linea(cfg))
     texto = re.sub(r"\{\{FORMULARIO:([\w:-]+)\}\}", lambda m: formulario(cfg, m.group(1), raiz), texto)
+    texto = texto.replace("{{AYUDA_LISTA}}", ayuda_lista(src, raiz)).replace("{{FORMULARIO_AYUDA}}", formulario_soporte(cfg, raiz) if "{{FORMULARIO_AYUDA}}" in texto else "")
     texto = texto.replace("{{raiz}}", raiz)
 
     def _dato(m):
@@ -550,7 +614,7 @@ def controles(cfg, paginas, salida, src, problemas):
     for f in list(salida.rglob("*.css")) + list(salida.rglob("*.js")):
         s = f.read_text(encoding="utf-8")
         # única salida permitida: el envío del propio formulario de alta a su «action»
-        s = s.replace('fetch(f.action, { method: "POST", mode: "no-cors"', "", 1)
+        s = s.replace('fetch(f.action, { method: "POST", mode: "no-cors"', "", 1)  # alta en la lista y formulario de ayuda
         if re.search(r"@import|url\(\s*[\"']?\s*(https?:)?//|https?://|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|localStorage|sessionStorage", s, re.I):
             problemas.append(f"{f.name}: carga algo de fuera o guarda datos en el navegador")
         escrito = " ".join(re.findall(r"content:\s*[\"']([^\"']*)[\"']", s))
@@ -558,8 +622,26 @@ def controles(cfg, paginas, salida, src, problemas):
             m = re.search(patron, escrito, flags=re.I)
             if m:
                 problemas.append(f"{f.name}: expresión no permitida «{m.group(0)}» en un texto de la hoja de estilos")
+    # 7b. ayuda: ids únicos, claves suficientes y categoría de lo sensible
+    ids_ayuda = set()
+    for q in cargar_ayuda(src):
+        qi = q.get("id", "?")
+        if qi in ids_ayuda:
+            problemas.append(f"ayuda.json: id repetido «{qi}»")
+        ids_ayuda.add(qi)
+        if len(q.get("claves", [])) < 5 or not q.get("respuesta", "").strip() or not q.get("pregunta", "").strip():
+            problemas.append(f"ayuda.json: «{qi}» necesita pregunta, respuesta y al menos 5 claves")
+        if len(q.get("respuesta", "")) > 700:
+            problemas.append(f"ayuda.json: la respuesta «{qi}» es demasiado larga (máximo 700 caracteres)")
+        if re.search(r"https?://|\bhttp", q.get("respuesta", ""), re.I):
+            problemas.append(f"ayuda.json: la respuesta «{qi}» no debe llevar enlaces escritos (usa «enlace»)")
+    for k in ("action", "proveedor", "campo_correo", "campo_tipo", "campo_mensaje", "campo_consentimiento", "campo_trampa"):
+        if k not in cfg.get("soporte", {}):
+            problemas.append(f"configuración: falta soporte.{k}")
     # 8. modo publicado: nada a medias
     if not cfg["borrador"]:
+        if not cfg.get("soporte", {}).get("action") or not cfg.get("soporte", {}).get("activo"):
+            problemas.append("configuración: modo publicado sin formulario de ayuda conectado y activo (soporte.action / soporte.activo)")
         if not cfg["formulario"]["action"]:
             problemas.append("configuración: modo publicado sin dirección de envío del formulario")
         elif not cfg["formulario"].get("activo", True):
@@ -596,6 +678,8 @@ def construir(src, config, out):
         if fm.is_file():
             for m in json.loads(fm.read_text(encoding="utf-8")):
                 fuentes[m["archivo"]] = pagina_materia(m)
+        (tmp / "js").mkdir(exist_ok=True)
+        (tmp / "js" / "ayuda-datos.js").write_text(datos_asistente(src), encoding="utf-8")
         paginas = {}
         for nombre, texto in fuentes.items():
             meta, cuerpo = leer_pagina(nombre, texto)

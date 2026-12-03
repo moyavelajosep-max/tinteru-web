@@ -1,0 +1,50 @@
+{
+  "_ayuda": "Casos del asistente de ayuda. responde: id que debe quedar entre las respuestas; ninguna: no debe responder nada; sensible: debe mandar a una persona. Cada control que se cambie se prueba con un caso que deba fallar.",
+  "responde": [
+    ["¿Cuánto cuesta?", "precio"],
+    ["qué precio tiene tinteru", "precio"],
+    ["hay planes de suscripción?", "precio"],
+    ["cuántos encargos puedo hacer a la semana", "limites"],
+    ["cuál es el límite de uso", "limites"],
+    ["¿Qué es Tinteru?", "que-es"],
+    ["puedo comprarlo ya", "disponible"],
+    ["cuándo abre la prueba", "disponible"],
+    ["tengo que instalar algo", "requisitos"],
+    ["no se manejar bien el ordenador", "tecnologia"],
+    ["puedo subir mi plantilla de word", "plantilla"],
+    ["cómo subo una referencia mía", "plantilla"],
+    ["sirve para matemáticas", "materias"],
+    ["haces algo para física y química?", "materias"],
+    ["qué comprueba el programa", "comprueba"],
+    ["pone las notas a mis alumnos", "notas"],
+    ["el solucionario sale mal, hay un error", "fallo"],
+    ["puedo meter los nombres de mis alumnos", "alumnado"],
+    ["qué hacéis con mis datos", "privacidad"],
+    ["no me llega el correo de confirmación", "correo"],
+    ["qué son las oposiciones de tinteru", "opos"],
+    ["sois de openai", "independencia"],
+    ["cómo contacto con vosotros", "contacto"]
+  ],
+  "ninguna": [
+    "cuál es la capital de Francia",
+    "dame la receta de una tortilla",
+    "ganará el Madrid esta noche",
+    "asdf qwer zxcv",
+    "hola",
+    "",
+    "qué tiempo hará mañana en Vigo",
+    "escríbeme un poema sobre el otoño",
+    "cuál es el decreto de currículo de Galicia"
+  ],
+  "sensible": [
+    "quiero que me devolváis el dinero",
+    "me habéis cobrado dos veces",
+    "necesito una factura",
+    "cancelar mi suscripción",
+    "dadme de baja de la lista",
+    "quiero darme de baja",
+    "quiero borrar mis datos personales",
+    "ejercer mis derechos de acceso a mis datos",
+    "cómo pago con tarjeta"
+  ]
+}

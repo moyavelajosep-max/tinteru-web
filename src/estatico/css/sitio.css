@@ -342,3 +342,17 @@ dialog.enviado{border:0;border-radius:10px;padding:2rem 1.8rem 1.6rem;max-width:
 dialog.enviado::backdrop{background:rgba(10,16,40,.55)}
 dialog.enviado h2{margin:0 0 .8rem;font-size:1.7rem;line-height:1.15}
 dialog.enviado .boton{margin-top:.6rem;width:100%}
+
+/* Ayuda y asistente */
+.corta h3{font-size:1.1rem;margin:1.6em 0 .4em}
+.asistente{background:var(--hoja);border:1px solid var(--linea);border-radius:var(--radio);padding:1.3rem;margin:1.6rem 0}
+.asistente[hidden]{display:none}
+.asistente h2{margin-top:0}
+.buscar .boton{width:100%;margin-top:.6rem}
+.asistente .micro,.soporte .micro,.corta>.medida>.micro{font-size:.88rem;color:var(--lapiz)}
+.resultado:focus{outline:none}
+.resultado .respuesta{background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:.9rem 1rem;margin:.8rem 0}
+.resultado .respuesta h3{margin:0 0 .3rem;font-size:1.05rem}
+.resultado .aviso{border-left:4px solid var(--boli);padding:.4rem .8rem;margin:.8rem 0;font-weight:700}
+textarea{width:100%;font:inherit;padding:.7rem .8rem;border:1.5px solid #7d8496;border-radius:8px;background:#fff;color:var(--tinta);min-height:8rem;resize:vertical}
+form.soporte{margin:1rem 0}

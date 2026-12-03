@@ -11,6 +11,12 @@ Web estática de [tinteru.es](https://tinteru.es): portada con lista de espera, 
 2. `python3 construir.py` genera `docs/` y pasa los controles. Si uno falla, no construye y dice por qué.
 3. `python3 pruebas/comprobar.py` comprueba los controles con casos que deben fallar, las cifras de los ejemplos y el contraste.
 
+## Ayuda y contacto (`ayuda.html`)
+
+- Preguntas y respuestas: `src/ayuda.json` (una sola fuente: genera la lista de la página y los datos del asistente). Cada respuesta ≤ 700 caracteres, sin enlaces escritos, con ≥ 5 claves. Las de pagos, bajas y datos personales llevan `"sensible": true` y mandan siempre a una persona.
+- El asistente (`src/estatico/js/ayuda.js`) no es un modelo de IA: busca por palabras clave entre esas respuestas, así que no puede inventar. Si nada encaja, lo dice. Funciona en el navegador, sin servidor. Pruebas: `node pruebas/asistente.js` (casos en `pruebas/casos_asistente.json`; también las lanza `comprobar.py`).
+- Formulario: `soporte` en `sitio.config.json`. Falta elegir el servicio que lo manda al correo del titular (`soporte.action`, `soporte.proveedor`, `soporte.activo`); publicar falla mientras falte. Elegirlo y activar correos reales exige el sí del titular.
+
 ## Controles que bloquean la construcción
 
 Palabras que la marca no usa (promesas de tiempo, de aprobados, «oficial», testimonios…), enlaces y anclas rotos, recursos externos, imágenes sin texto alternativo, casillas marcadas de antemano, descripciones repetidas o fuera de medida, más de un `h1`, falta de «versión de prueba» y claves en la configuración. Una frase de límite que contenga una palabra vigilada se añade, literal, a `src/frases_permitidas.txt`.

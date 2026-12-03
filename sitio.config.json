@@ -95,5 +95,16 @@
     "nota": "Son pruebas nuestras. Las medidas de uso en clase se publicarán aquí, con fecha y método, cuando existan."
   },
   "mostrar_quien": false,
-  "_ayuda_mostrar_quien": "false = la sección «Quién lo hace» no sale. El titular la aparcó el 30/11/2026: se reescribe con copywriter y visitantes simulados cuando el producto esté pulido."
+  "_ayuda_mostrar_quien": "false = la sección «Quién lo hace» no sale. El titular la aparcó el 30/11/2026: se reescribe con copywriter y visitantes simulados cuando el producto esté pulido.",
+  "soporte": {
+    "_ayuda": "Formulario de la página de ayuda. action = dirección HTTPS de un servicio que reenvía el mensaje al correo del titular; elegirlo y probarlo exige el sí de Josep. Sin él, el formulario sale desactivado y publicar falla. activo = true solo tras probar que el correo llega.",
+    "proveedor": "",
+    "action": "",
+    "activo": false,
+    "campo_correo": "email",
+    "campo_tipo": "tipo",
+    "campo_mensaje": "mensaje",
+    "campo_consentimiento": "consentimiento",
+    "campo_trampa": "web_check"
+  }
 }

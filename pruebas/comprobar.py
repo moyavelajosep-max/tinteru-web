@@ -63,14 +63,14 @@ with tempfile.TemporaryDirectory() as t:
     paso("la web se construye en modo borrador", cod == 0 and "0 fallos de control" in sal, sal)
     out = Path(t) / "out"
     paginas = {p.name: p.read_text(encoding="utf-8") for p in out.glob("*.html")}
-    paso("hay 13 páginas (9 fijas y 4 landings de materia)", len(paginas) == 13, str(sorted(paginas)))
+    paso("hay 14 páginas (10 fijas y 4 landings de materia)", len(paginas) == 14, str(sorted(paginas)))
     paso("borrador: robots.txt lo bloquea todo", (out / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n")
     paso("borrador: todas las páginas llevan noindex", all('content="noindex, nofollow"' in d for d in paginas.values()))
     paso("borrador: no se escribe CNAME", not (out / "CNAME").exists())
     paso("los comentarios de evidencia no salen", not any("<!--" in d for d in paginas.values()))
     _f = json.loads((WEB / "sitio.config.json").read_text(encoding="utf-8"))["formulario"]
     _on = bool(_f["action"]) and _f.get("activo", True)
-    paso("formulario desactivado salvo que haya proveedor y esté activo", all(("disabled" in d) != _on for n, d in paginas.items() if "<form" in d))
+    paso("formulario desactivado salvo que haya proveedor y esté activo", all(("disabled" in d) != _on for n, d in paginas.items() if "<form" in d and n != "ayuda.html"))
     todo = " ".join(paginas.values())
     paso("ninguna petición a otros sitios (script, hoja, imagen, fuente)", not re.search(r'<(script|img|iframe)\b[^>]*src="https?:', todo) and "fonts.googleapis" not in todo)
     paso("la imagen para compartir mide 1200 × 630 y pesa menos de 300 KB", (out / "img" / "compartir.png").stat().st_size < 300_000)
@@ -150,6 +150,24 @@ def publicar_apagado(c):
     c["borrador"] = False
     c["formulario"]["activo"] = False
 caso("publicar con el formulario desactivado", "formulario desactivado", cambiar_cfg=publicar_apagado)
+def publicar_sin_soporte(c):
+    c["borrador"] = False
+    c["soporte"]["action"] = ""
+caso("publicar sin formulario de ayuda conectado", "formulario de ayuda", cambiar_cfg=publicar_sin_soporte)
+
+
+def _ayuda(mod):
+    def f(src):
+        p = src / "ayuda.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        mod(d)
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    return f
+caso("ayuda con id repetido", "id repetido", cambiar_src=_ayuda(lambda d: d[1].update(id=d[0]["id"])))
+caso("ayuda con pocas claves", "al menos 5 claves", cambiar_src=_ayuda(lambda d: d[0].update(claves=["tinteru"])))
+caso("ayuda con respuesta con enlace escrito", "no debe llevar enlaces", cambiar_src=_ayuda(lambda d: d[0].update(respuesta="Mira https://ejemplo.es")))
+caso("ayuda con palabra que la marca no usa", "expresión no permitida", cambiar_src=_ayuda(lambda d: d[0].update(respuesta="Con garantía total de resultados.")))
+caso("ayuda con promesa de tiempo", "expresión no permitida", cambiar_src=_ayuda(lambda d: d[0].update(respuesta="Lo tienes en segundos.")))
 caso("publicar sin revisión legal", "legales sin revisar", cambiar_cfg=publicar)
 caso("publicar con pendientes en el texto", "pendiente sin resolver", cambiar_cfg=publicar)
 
@@ -212,6 +230,15 @@ paso("ejemplo de amortización: 1.800,00 · 750,00 · 3.300,00 · IVA 4.032,00",
 
 for texto in ("210,00", "1.210,00", "600 unidades", "x = 1/2 y x = −2/3", "72 km/h = 20 m/s", "5 minutos por ejercicio", "420,00", "2.420,00", "= 300 m", "600 × (50 − 30) = 12.000"):
     paso(f"la web dice «{texto}»", texto in todo)
+
+# 3b. Asistente de ayuda (necesita node; si no está, se dice y se omite)
+if shutil.which("node"):
+    r = subprocess.run(["node", str(WEB / "pruebas" / "asistente.js")], capture_output=True, text=True)
+    for l in r.stdout.splitlines():
+        if l.startswith(("OK", "FALLO")):
+            paso("asistente · " + l.split(" ", 1)[1].strip(), l.startswith("OK"))
+else:
+    print("OMITIDO asistente de ayuda: no hay node")
 
 # 4. Contraste (WCAG 2.x)
 def lum(h):

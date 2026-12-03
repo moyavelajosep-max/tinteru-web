@@ -1,0 +1,27 @@
+titulo: Ayuda y contacto · Tinteru
+descripcion: Preguntas frecuentes sobre Tinteru, un asistente que responde solo con esta página y un formulario para escribir a una persona. Versión de prueba.
+plantilla: corta
+scripts: ayuda
+---
+<!-- evidencia: respuestas de src/ayuda.json, tomadas de docentes.html, index.html, opositores.html, independencia.html y privacidad.html; LSSI art. 10.1 (contacto visible, en el pie y en el aviso legal); ESTADO § 1 (consumo por encargo sin medir) -->
+<p class="sobre">Ayuda</p>
+<h1>Ayuda y contacto</h1>
+<p>Escribe tu duda y el asistente te enseña la respuesta de esta página que mejor encaja. Si no la tiene, te lo dice y puedes escribir a una persona.</p>
+
+<section class="asistente" id="asistente" aria-labelledby="t-asistente" hidden>
+  <h2 id="t-asistente">Pregunta al asistente de ayuda</h2>
+  <form class="buscar" role="search" novalidate>
+    <label for="duda">Tu duda</label>
+    <input id="duda" type="text" maxlength="200" autocomplete="off" placeholder="Por ejemplo: ¿cuánto cuesta?">
+    <button class="boton" type="submit">Buscar respuesta</button>
+  </form>
+  <p class="micro">Esto no es una IA que improvise: busca entre las respuestas de esta misma página, así que no se inventa nada. No escribas datos de tu alumnado. Lo que escribes aquí no sale de tu navegador ni se guarda.</p>
+  <div class="resultado" id="resultado" aria-live="polite" tabindex="-1"></div>
+</section>
+
+<h2>Preguntas frecuentes</h2>
+{{AYUDA_LISTA}}
+
+<h2>¿No encuentras lo que buscas?</h2>
+{{FORMULARIO_AYUDA}}
+<p class="micro">También puedes escribir a {{titular.correo}}. Pagos, bajas y datos personales los atiende siempre una persona, no el asistente.</p>
