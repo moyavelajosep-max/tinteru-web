@@ -17,7 +17,7 @@
     "nombre": "",
     "nif": "",
     "domicilio": "",
-    "correo": ""
+    "correo": "hola@tinteru.es"
   },
   "formulario": {
     "_ayuda": "action = dirección de envío del formulario que da el proveedor de correo (con doble confirmación activada). Los nombres de campo se ajustan a los del proveedor.",

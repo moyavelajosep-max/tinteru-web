@@ -249,7 +249,7 @@ def pie(cfg, raiz):
             f'<li><a href="{raiz}aviso-legal.html">Aviso legal</a></li><li><a href="{raiz}privacidad.html">Privacidad</a></li>'
             f'<li><a href="{raiz}independencia.html">Aviso de independencia</a></li><li><a href="{raiz}ayuda.html">Ayuda y contacto</a></li></ul>{redes}</nav></div>'
             f'<p class="pie-fin">Proyecto independiente: no pertenece a Anthropic ni a OpenAI. El contenido lo revisas tú antes de usarlo en clase. No subas datos de tu alumnado.<br>'
-            f'Responsable: {{{{titular.nombre}}}} · {{{{titular.correo}}}} · Esta web no usa cookies ni analítica. · Actualizada el {{{{actualizado}}}}.</p>'
+            f'Responsable: {{{{titular.nombre}}}} · <a href="mailto:{{{{titular.correo}}}}">{{{{titular.correo}}}}</a> · Esta web no usa cookies ni analítica. · Actualizada el {{{{actualizado}}}}.</p>'
             f'</div></footer>')
 
 
