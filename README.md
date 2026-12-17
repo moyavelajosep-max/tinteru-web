@@ -2,6 +2,14 @@
 
 Web estática de [tinteru.es](https://tinteru.es): portada con lista de espera, página de docentes, cuatro landings por materia (`src/materias.json`), página de opositores, gracias, 404 y textos legales. **Estado: borrador, sin publicar.**
 
+## Qué es Tinteru
+
+Tinteru es un asistente de IA para profesorado de Secundaria y FP en España: prepara boletines, exámenes, apuntes y presentaciones en una web a la que se entra con el correo, y un programa rehace los cálculos. Está en versión de prueba (v0.4.8-alfa) y todavía no se vende.
+
+Hoy comprueba cálculos de contabilidad (Administración y Finanzas), Economía de la Empresa, Matemáticas y Física y Química. También hay una página para opositores. No guarda datos del alumnado.
+
+*Ficha informativa, actualizada el 17/12/2026. Este repositorio contiene el código y los textos de la web de [tinteru.es](https://tinteru.es), que está en borrador y aún no se ha publicado.*
+
 - Sin cookies, sin analítica y sin recursos de otros sitios. Los tipos de letra (Fraunces, Atkinson Hyperlegible y Caveat, licencia OFL) están en `src/estatico/fuentes/`.
 - Sin dependencias: solo Python 3.
 
